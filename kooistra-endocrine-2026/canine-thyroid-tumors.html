@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>犬甲狀腺腫瘤｜Kooistra 小動物內分泌學研討會</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('kooistraEndoGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #4338CA;
+    --primary-light: #E0E7FF;
+    --secondary: #0891b2;
+    --accent: #4338ca;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #1E1B4B;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #A5B4FC; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #312E81;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #A5B4FC; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #A5B4FC;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #312E81;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #8B8FC7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #312E81 0%, #4338CA 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  h3.sub { font-size: 15px; font-weight: 700; color: var(--primary); margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--primary-light); }
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #1E1B4B; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #312E81; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #fce7f3; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #C7D2FE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #eef2ff; }
+</style>
+</head>
+<style>
+  .fig.live img { border-color: #C7D2FE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<a class="home-link-fab" href="index.html">← Kooistra 內分泌</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← Kooistra 小動物內分泌學研討會</a>
+  <div class="logo">
+    <h2>04｜犬甲狀腺腫瘤</h2>
+    <p>Thyroid tumors in dogs｜2026-11-29 15:30–17:00｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">場次資訊</a>
+    <a href="#s1">1. 犬 vs 貓、流行病學</a>
+    <a href="#s2">2. 有甲亢 vs 沒有甲亢</a>
+    <a href="#s3">3. 頸部腫塊的診斷流程</a>
+    <a href="#s4">4. 侵襲性腫瘤與組織學</a>
+    <a href="#s5">5. 治療</a>
+    <a href="#s6">6. BARF 造成的食源性甲亢</a>
+  </nav>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <div class="page-header">
+    <h1>犬甲狀腺腫瘤</h1>
+    <p>Thyroid tumors in dogs｜講者：Prof. Hans S. Kooistra（DVM, PhD, Dipl. ECVIM-CA；荷蘭烏特勒支大學伴侶動物內科）</p>
+    <p>2026-11-29 15:30–17:00｜中華民國獸醫內科醫學會 2026 年第四次研討會（與台灣貓科醫學會合辦）</p>
+    <div class="tags">
+      <span class="tag">犬甲狀腺癌</span><span class="tag">濾泡細胞癌</span><span class="tag">髓質癌</span><span class="tag">WHO 分期</span><span class="tag">FNAB</span><span class="tag">閃爍掃描</span><span class="tag">CT</span><span class="tag">toceranib</span><span class="tag">BARF</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 講義</span> 講義投影片（翻譯／解釋）
+    <span class="src src-hand">✍️ 筆記</span> 你的課堂筆記
+    <span class="src src-rec">🎤 錄音</span> 講者口述
+    <span class="src src-add">💡 補充</span> 整理者補充（教科書知識，非講者內容）
+    <br><span class="muted">課前講義版：講義（6 張／頁）裡本場所有投影片依序放入並逐張翻譯；上課後可再補 ✍️ 筆記與 🎤 錄音。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li>犬甲狀腺腫瘤：<strong>約 10% 雙側、90% 惡性、只有 15–20% 伴甲亢</strong>（和貓剛好相反）</li>
+      <li>好發 <strong>Boxer、Beagle、黃金獵犬</strong>，多 &gt;7 歲；<strong>2/3 濾泡細胞癌、1/3 髓質癌（C 細胞）</strong></li>
+      <li>多數狗甲狀腺功能正常；雙側癌可能<strong>甲狀腺低下（低 T4）</strong>；狗甲亢的表現以<strong>多尿多渴</strong>為主</li>
+      <li>頸部腫塊流程：觸診＋局部淋巴結 → <strong>FNAB（常血液稀釋）</strong> → <strong>胸腔 X 光找肺轉移</strong> → 閃爍掃描（hot／cold、異位、轉移、可否 I-131）→ <strong>CT/MRI</strong>（大小、異位、轉移、能否切除）</li>
+      <li>免疫組化 <strong>calcitonin 染色</strong>區分濾泡細胞癌與髓質癌</li>
+      <li>治療：先查肺轉移 → <strong>儘快甲狀腺切除</strong>（小心血管、喉返神經、副甲狀腺）；hot scan 可加 I-131 處理殘餘</li>
+      <li>無法手術：I-131（hot scan）、直線加速器放療、化療（效果差）、<strong>toceranib 2.8 mg/kg q48h（有希望）</strong></li>
+      <li>預後：小而有包膜者佳、肺轉移者長期差；<strong>L-thyroxine 抑制 TSH</strong> 可能減緩濾泡細胞癌生長</li>
+      <li>吃生肉飲食（<strong>BARF</strong>）可能吃進甲狀腺組織 → <strong>食源性甲亢</strong></li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0e7ff">🎯</div>
+      <h2>場次資訊</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p40-1.jpg" alt="投影片 1：封面：Thyroid tumors in dogs" loading="lazy"><figcaption>📄 投影片 1｜封面：Thyroid tumors in dogs</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 講題：犬甲狀腺腫瘤。講者 Hans S. Kooistra。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">🐕</div>
+      <h2>1. 犬 vs 貓、流行病學</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p40-2.jpg" alt="投影片 2：甲狀腺腫瘤：犬 vs 貓" loading="lazy"><figcaption>📄 投影片 2｜甲狀腺腫瘤：犬 vs 貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>狗</strong>：10% 雙側、<strong>90% 惡性</strong>、<strong>15–20% 甲亢</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>貓</strong>：70% 雙側、&lt;5% 惡性、95% 甲亢。</li>
+</ul>
+<figure class="fig"><img src="photos/p40-3.jpg" alt="投影片 3：甲亢症狀：犬 vs 貓" loading="lazy"><figcaption>📄 投影片 3｜甲亢症狀：犬 vs 貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 狗：<strong>100% 多尿多渴</strong>、75% 體重減輕、60% 多食。</li>
+<li><span class="src src-slide">📄</span> 貓：50% 多尿多渴、95% 體重減輕、75% 多食。</li>
+</ul>
+<figure class="fig"><img src="photos/p40-4.jpg" alt="投影片 4：好發品種與組織型" loading="lazy"><figcaption>📄 投影片 4｜好發品種與組織型</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 好發品種：<strong>Boxer、Beagle、黃金獵犬</strong>。</li>
+<li><span class="src src-slide">📄</span> 通常 <strong>&gt;7 歲</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>2/3 濾泡細胞甲狀腺癌</strong>；<strong>1/3 髓質甲狀腺癌（C 細胞腫瘤）</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p40-5.jpg" alt="投影片 5：WHO 臨床分期（犬甲狀腺腫瘤）" loading="lazy"><figcaption>📄 投影片 5｜WHO 臨床分期（犬甲狀腺腫瘤）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> T：<strong>T1 &lt;2 cm、T2 2–5 cm、T3 &gt;5 cm</strong>；a＝可自由移動、b＝固定。</li>
+<li><span class="src src-slide">📄</span> N：N0 無淋巴結；N1 同側；N2 雙側。M0／M1 有無遠端轉移。</li>
+<li><span class="src src-slide">📄</span> Stage I：T1 N0 M0；Stage II：T0 N1 或 T1 N1 或 T2 N0/N1a；Stage III：T3 或 N1b/N2b；<strong>Stage IV：任何 M1</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p40-6.jpg" alt="投影片 6：診斷項目" loading="lazy"><figcaption>📄 投影片 6｜診斷項目</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>頸部觸診＋局部淋巴結</strong>。</li>
+<li><span class="src src-slide">📄</span> 細胞學（FNAB）；組織學（切片或手術後）。</li>
+<li><span class="src src-slide">📄</span> 影像：閃爍掃描、X 光、CT/MRI。</li>
+<li><span class="src src-slide">📄</span> 血漿 <strong>T4</strong>：</li>
+<li>雙側癌 → 可能<strong>甲狀腺低下（T4 低）</strong>。</li>
+<li>功能性腫瘤 → 甲亢（T4 高）。</li>
+<li>甲狀腺低下與甲狀腺腫瘤之間有關聯。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">🔥</div>
+      <h2>2. 有甲亢 vs 沒有甲亢</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p41-1.jpg" alt="投影片 7：腫瘤分泌 vs 正常組織分泌示意" loading="lazy"><figcaption>📄 投影片 7｜腫瘤分泌 vs 正常組織分泌示意</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 上：<strong>功能性腫瘤</strong>越長越大，激素分泌從正常組織轉移到腫瘤（正常組織被抑制）。</li>
+<li><span class="src src-slide">📄</span> 下：<strong>非功能性腫瘤</strong>，激素仍由正常組織分泌；腫瘤破壞正常組織時反而可能低下。</li>
+</ul>
+<figure class="fig"><img src="photos/p41-2.jpg" alt="投影片 8：有甲亢的甲狀腺腫瘤：臨床表現" loading="lazy"><figcaption>📄 投影片 8｜有甲亢的甲狀腺腫瘤：臨床表現</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 甲狀腺：單側、小到中等大小的腫瘤。</li>
+<li><span class="src src-slide">📄</span> 代謝：食慾好卻體重減輕｜較少：怕熱。</li>
+<li><span class="src src-slide">📄</span> 呼吸心血管：喘｜較少：心搏過速、心跳強。</li>
+<li><span class="src src-slide">📄</span> 胃腸／腎：<strong>多渴多尿</strong>｜較少：下痢。</li>
+<li><span class="src src-slide">📄</span> 神經肌肉：虛弱、疲倦、嗜睡｜較少：躁動、肌肉萎縮。</li>
+</ul>
+<figure class="fig"><img src="photos/p41-3.jpg" alt="投影片 9：甲亢犬：術前" loading="lazy"><figcaption>📄 投影片 9｜甲亢犬：術前</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 一隻 Boxer 術前：<strong>嚴重消瘦、肌肉萎縮</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p41-4.jpg" alt="投影片 10：甲亢犬：術後" loading="lazy"><figcaption>📄 投影片 10｜甲亢犬：術後</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 同一隻狗術後：體態恢復。</li>
+</ul>
+<figure class="fig"><img src="photos/p41-5.jpg" alt="投影片 11：沒有甲亢的甲狀腺腫瘤：臨床表現" loading="lazy"><figcaption>📄 投影片 11｜沒有甲亢的甲狀腺腫瘤：臨床表現</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 甲狀腺：<strong>單側（偏大）腫瘤</strong>｜較少：雙側、形狀不規則、可摸到局部淋巴結。</li>
+<li><span class="src src-slide">📄</span> 較少：體重減輕、<strong>呼吸窘迫</strong>、<strong>吞嚥困難、厭食</strong>、<strong>頸部疼痛</strong>。</li>
+<li><span class="src src-add">💡</span> 大多數犬甲狀腺腫瘤是「飼主摸到頸部腫塊」才來，而不是因為甲亢症狀。</li>
+</ul>
+<figure class="fig"><img src="photos/p41-6.jpg" alt="投影片 12：沒有甲亢的甲狀腺腫瘤（Boxer 流口水）" loading="lazy"><figcaption>📄 投影片 12｜沒有甲亢的甲狀腺腫瘤（Boxer 流口水）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 頸部腫塊壓迫 → 流口水、吞嚥困難。</li>
+</ul>
+<figure class="fig"><img src="photos/p42-1.jpg" alt="投影片 13：頸腹側腫塊" loading="lazy"><figcaption>📄 投影片 13｜頸腹側腫塊</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 頸部腹側明顯腫大。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">🔬</div>
+      <h2>3. 頸部腫塊的診斷流程</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p42-2.jpg" alt="投影片 14：細胞學（FNAB）" loading="lazy"><figcaption>📄 投影片 14｜細胞學（FNAB）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 第一步：<strong>細針抽吸</strong>：可見成群的甲狀腺上皮細胞。</li>
+</ul>
+<figure class="fig"><img src="photos/p42-3.jpg" alt="投影片 15：犬甲狀腺腫瘤切面（1）" loading="lazy"><figcaption>📄 投影片 15｜犬甲狀腺腫瘤切面（1）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腫瘤切面：中央出血。</li>
+</ul>
+<figure class="fig"><img src="photos/p42-4.jpg" alt="投影片 16：犬甲狀腺腫瘤切面（2）" loading="lazy"><figcaption>📄 投影片 16｜犬甲狀腺腫瘤切面（2）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腫瘤切面：分葉、出血壞死。</li>
+<li><span class="src src-add">💡</span> 甲狀腺腫瘤<strong>血管非常豐富</strong>，FNAB 常只抽到血；粗針切片有出血風險。</li>
+</ul>
+<figure class="fig"><img src="photos/p42-5.jpg" alt="投影片 17：FNAB 的其他鑑別（1）" loading="lazy"><figcaption>📄 投影片 17｜FNAB 的其他鑑別（1）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 頸部腫塊 FNAB 要區分：血液稀釋、淋巴結（反應性／淋巴瘤）、發炎等。</li>
+</ul>
+<figure class="fig"><img src="photos/p42-6.jpg" alt="投影片 18：FNAB 的其他鑑別（2）" loading="lazy"><figcaption>📄 投影片 18｜FNAB 的其他鑑別（2）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 上皮細胞團（甲狀腺）、混合發炎細胞、圓形細胞等。</li>
+</ul>
+<figure class="fig"><img src="photos/p43-1.jpg" alt="投影片 19：FNAB 的其他鑑別（3）" loading="lazy"><figcaption>📄 投影片 19｜FNAB 的其他鑑別（3）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 唾液腺（泡沫狀分泌物）、其他細胞型態。</li>
+<li><span class="src src-add">💡</span> 頸部腫塊鑑別：甲狀腺癌、唾液腺（囊腫／黏液囊腫）、淋巴結（淋巴瘤、轉移）、膿瘍、頸動脈體瘤等。</li>
+</ul>
+<figure class="fig"><img src="photos/p43-2.jpg" alt="投影片 20：胸腔 X 光：肺轉移" loading="lazy"><figcaption>📄 投影片 20｜胸腔 X 光：肺轉移</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>胸腔 X 光</strong>找肺轉移（右：肺臟多發轉移結節的剖檢）。</li>
+</ul>
+<figure class="fig"><img src="photos/p43-3.jpg" alt="投影片 21：閃爍掃描（99mTcO4⁻）能回答的問題" loading="lazy"><figcaption>📄 投影片 21｜閃爍掃描（99mTcO4⁻）能回答的問題</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 是甲狀腺（腫瘤）組織嗎？</li>
+<li><span class="src src-slide">📄</span> 有<strong>異位甲狀腺腫瘤</strong>組織嗎？</li>
+<li><span class="src src-slide">📄</span> 有轉移嗎？</li>
+<li><span class="src src-slide">📄</span> 是否適合 <strong>I-131 治療</strong>？</li>
+</ul>
+<figure class="fig"><img src="photos/p43-4.jpg" alt="投影片 22：沒甲亢的腫瘤：Hot scan" loading="lazy"><figcaption>📄 投影片 22｜沒甲亢的腫瘤：Hot scan</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腫瘤<strong>強烈攝取</strong>（hot），即使沒有甲亢。</li>
+</ul>
+<figure class="fig"><img src="photos/p43-5.jpg" alt="投影片 23：沒甲亢的腫瘤：Cold scan（攝取差）" loading="lazy"><figcaption>📄 投影片 23｜沒甲亢的腫瘤：Cold scan（攝取差）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腫瘤<strong>攝取差</strong>（cold，箭頭處）；兩側正常甲狀腺仍可見。</li>
+</ul>
+<figure class="fig"><img src="photos/p43-6.jpg" alt="投影片 24：異位（無功能）甲狀腺腫瘤組織" loading="lazy"><figcaption>📄 投影片 24｜異位（無功能）甲狀腺腫瘤組織</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 異位、無功能的甲狀腺腫瘤組織。</li>
+</ul>
+<figure class="fig"><img src="photos/p44-1.jpg" alt="投影片 25：異位（功能性）甲狀腺腫瘤組織：心基部" loading="lazy"><figcaption>📄 投影片 25｜異位（功能性）甲狀腺腫瘤組織：心基部</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 掃描見腫瘤位於<strong>心基部（hartbasis）</strong>；側面像可見胃（maag）攝取。</li>
+<li><span class="src src-add">💡</span> 心基部腫瘤要和化學受器瘤（主動脈體瘤）鑑別。</li>
+</ul>
+<figure class="fig"><img src="photos/p44-2.jpg" alt="投影片 26：CT/MRI 頸部與胸腔" loading="lazy"><figcaption>📄 投影片 26｜CT/MRI 頸部與胸腔</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>決定腫瘤大小（預後）</strong>；有無異位甲狀腺腫瘤組織？有無轉移？<strong>能否手術切除？</strong></li>
+</ul>
+<figure class="fig"><img src="photos/p44-3.jpg" alt="投影片 27：CT：腫瘤與掃描對照" loading="lazy"><figcaption>📄 投影片 27｜CT：腫瘤與掃描對照</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 掃描與 CT 對照：頸部大腫塊、與氣管和血管的關係。</li>
+</ul>
+<figure class="fig"><img src="photos/p44-4.jpg" alt="投影片 28：CT：頸部橫切面" loading="lazy"><figcaption>📄 投影片 28｜CT：頸部橫切面</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 頸部 CT 橫切面。</li>
+</ul>
+<figure class="fig"><img src="photos/p44-5.jpg" alt="投影片 29：CT：胸腔（看肺轉移）" loading="lazy"><figcaption>📄 投影片 29｜CT：胸腔（看肺轉移）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 胸腔 CT 評估肺轉移（比 X 光敏感）。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#ede9fe">🧫</div>
+      <h2>4. 侵襲性腫瘤與組織學</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p44-6.jpg" alt="投影片 30：侵襲性生長：閃爍掃描" loading="lazy"><figcaption>📄 投影片 30｜侵襲性生長：閃爍掃描</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 侵襲性腫瘤的閃爍掃描：不規則、範圍大。</li>
+</ul>
+<figure class="fig"><img src="photos/p45-1.jpg" alt="投影片 31：侵襲性生長：大體" loading="lazy"><figcaption>📄 投影片 31｜侵襲性生長：大體</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腫瘤<strong>包圍氣管</strong>的大體標本。</li>
+</ul>
+<figure class="fig"><img src="photos/p45-2.jpg" alt="投影片 32：侵襲性生長：組織學" loading="lazy"><figcaption>📄 投影片 32｜侵襲性生長：組織學</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 組織學：腫瘤細胞侵犯包膜。</li>
+</ul>
+<figure class="fig"><img src="photos/p45-3.jpg" alt="投影片 33：免疫組化：calcitonin 染色" loading="lazy"><figcaption>📄 投影片 33｜免疫組化：calcitonin 染色</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 用<strong>免疫組化 calcitonin 染色（+／−）</strong>區分<strong>濾泡細胞癌</strong>與<strong>髓質癌（C 細胞腫瘤）</strong>。</li>
+<li><span class="src src-add">💡</span> 髓質癌 calcitonin 陽性；一般認為髓質癌較常有包膜、預後較好。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">🔪</div>
+      <h2>5. 治療</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p45-4.jpg" alt="投影片 34：手術：先查肺轉移（預後）" loading="lazy"><figcaption>📄 投影片 34｜手術：先查肺轉移（預後）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 第一步：<strong>檢查肺轉移</strong>（影響預後）。</li>
+</ul>
+<figure class="fig"><img src="photos/p45-5.jpg" alt="投影片 35：儘快甲狀腺切除（說明手術目的！）" loading="lazy"><figcaption>📄 投影片 35｜儘快甲狀腺切除（說明手術目的！）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>儘快做甲狀腺切除！</strong></li>
+<li><span class="src src-slide">📄</span> <strong>跟飼主說清楚手術目的！！</strong>（根治 vs 減積／緩和）。</li>
+</ul>
+<figure class="fig"><img src="photos/p45-6.jpg" alt="投影片 36：手術注意：血管、喉返神經、副甲狀腺" loading="lazy"><figcaption>📄 投影片 36｜手術注意：血管、喉返神經、副甲狀腺</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 小心<strong>血管與神經（喉返神經）</strong>，以及<strong>副甲狀腺</strong>（常很難保留 → 副甲狀腺功能低下）。</li>
+</ul>
+<figure class="fig"><img src="photos/p46-1.jpg" alt="投影片 37：犬甲狀腺腫瘤：手術解剖" loading="lazy"><figcaption>📄 投影片 37｜犬甲狀腺腫瘤：手術解剖</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 頸部腹側手術解剖：頸動脈、頸靜脈、迷走交感神經幹、喉返神經緊鄰腫瘤。</li>
+</ul>
+<figure class="fig"><img src="photos/p46-2.jpg" alt="投影片 38：術後殘餘：I-131（hot scan）" loading="lazy"><figcaption>📄 投影片 38｜術後殘餘：I-131（hot scan）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> hot scan 的病例，可用 <strong>I-131 處理殘餘的腫瘤細胞</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p46-3.jpg" alt="投影片 39：無法手術時" loading="lazy"><figcaption>📄 投影片 39｜無法手術時</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>I-131</strong>（hot scan 時）。</li>
+<li><span class="src src-slide">📄</span> <strong>直線加速器放射治療</strong>。</li>
+<li><span class="src src-slide">📄</span> 化療（cisplatin、doxorubicin 等）：<strong>效果不太好</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>酪胺酸激酶抑制劑（toceranib，Palladia®）</strong>：起始 <strong>2.8 mg/kg，每兩天一次</strong>：<strong>有希望</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p46-4.jpg" alt="投影片 40：預後" loading="lazy"><figcaption>📄 投影片 40｜預後</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>小（「包膜完整」）的腫瘤</strong>比大的侵襲性腫瘤預後好。</li>
+<li><span class="src src-slide">📄</span> 有<strong>肺轉移</strong>者長期預後差。</li>
+<li><span class="src src-slide">📄</span> <strong>L-thyroxine</strong> 治療可能<strong>減緩濾泡細胞癌生長</strong>（抑制 TSH）。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef9c3">🥩</div>
+      <h2>6. BARF 造成的食源性甲亢</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p46-5.jpg" alt="投影片 41：Food-induced hyperthyroidism due to BARF" loading="lazy"><figcaption>📄 投影片 41｜Food-induced hyperthyroidism due to BARF</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>生食（BARF）</strong>中混入動物甲狀腺組織 → 吃進甲狀腺素 → <strong>食源性甲亢</strong>。</li>
+<li><span class="src src-add">💡</span> 特徵：T4 高、TSH 被抑制、閃爍掃描甲狀腺攝取低；<strong>改飲食後數週內恢復正常</strong>，不需手術或藥物。問診時一定要問飲食（生肉、頸部肉、零食肉乾）。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="next-up">
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=2"></script>
+</body>
+</html>
