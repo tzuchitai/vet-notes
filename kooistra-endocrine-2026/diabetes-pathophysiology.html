@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>犬貓糖尿病：病理生理與致病機轉｜Kooistra 小動物內分泌學研討會</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('kooistraEndoGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #4338CA;
+    --primary-light: #E0E7FF;
+    --secondary: #0891b2;
+    --accent: #4338ca;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #1E1B4B;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #A5B4FC; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #312E81;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #A5B4FC; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #A5B4FC;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #312E81;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #8B8FC7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #312E81 0%, #4338CA 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  h3.sub { font-size: 15px; font-weight: 700; color: var(--primary); margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--primary-light); }
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #1E1B4B; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #312E81; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #fce7f3; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #C7D2FE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #eef2ff; }
+</style>
+</head>
+<style>
+  .fig.live img { border-color: #C7D2FE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<a class="home-link-fab" href="index.html">← Kooistra 內分泌</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← Kooistra 小動物內分泌學研討會</a>
+  <div class="logo">
+    <h2>05｜犬貓糖尿病：病理生理與致病機轉</h2>
+    <p>Pathophysiology and pathogenesis of diabetes mellitus in cats and dogs｜2026-11-30 09:00–10:30｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">場次資訊</a>
+    <a href="#s1">1. 定義</a>
+    <a href="#s2">2. 小考（Quiz）</a>
+    <a href="#s3">3. 生理：胰島素的作用</a>
+    <a href="#s4">4. 病理生理：胰島素缺乏</a>
+    <a href="#s5">5. 高血糖 → 糖尿 → 多尿</a>
+    <a href="#s6">6. 長期併發症</a>
+    <a href="#s7">7. 分類與致病機轉</a>
+  </nav>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <div class="page-header">
+    <h1>犬貓糖尿病：病理生理與致病機轉</h1>
+    <p>Pathophysiology and pathogenesis of diabetes mellitus in cats and dogs｜講者：Prof. Hans S. Kooistra（DVM, PhD, Dipl. ECVIM-CA；荷蘭烏特勒支大學伴侶動物內科）</p>
+    <p>2026-11-30 09:00–10:30｜中華民國獸醫內科醫學會 2026 年第四次研討會（與台灣貓科醫學會合辦）</p>
+    <div class="tags">
+      <span class="tag">糖尿病定義</span><span class="tag">胰島素生理</span><span class="tag">I/G 比</span><span class="tag">糖尿</span><span class="tag">低血鈉</span><span class="tag">神經病變</span><span class="tag">第一型 vs 第二型</span><span class="tag">胰島類澱粉</span><span class="tag">葡萄糖毒性</span><span class="tag">黃體期 GH</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 講義</span> 講義投影片（翻譯／解釋）
+    <span class="src src-hand">✍️ 筆記</span> 你的課堂筆記
+    <span class="src src-rec">🎤 錄音</span> 講者口述
+    <span class="src src-add">💡 補充</span> 整理者補充（教科書知識，非講者內容）
+    <br><span class="muted">課前講義版：講義（6 張／頁）裡本場所有投影片依序放入並逐張翻譯；上課後可再補 ✍️ 筆記與 🎤 錄音。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li>定義：禁食、無緊迫下<strong>持續高血糖</strong>——<strong>狗 &gt;7.5、貓 &gt;9.5 mmol/L</strong>；超過腎閾值（<strong>狗 10、貓 14 mmol/L</strong>）出現糖尿；有符合 DM 的症狀（1 mmol/L ≈ 18 mg/dL）</li>
+      <li>胰島素的作用一句話：<strong>促進合成代謝、儲存能量</strong>——讓肌肉與脂肪細胞吸收葡萄糖（GLUT4）、合成肝醣／脂肪／蛋白，抑制糖質新生、脂肪分解、生酮、蛋白分解</li>
+      <li>高血糖來自 <strong>I/G 比值低</strong>：周邊攝取葡萄糖↓，<strong>肝臟糖質新生與肝醣分解↑</strong>（不只是「吃進來的糖用不掉」）</li>
+      <li>體重減輕三原因：<strong>糖尿流失熱量、脂肪分解、肌肉蛋白分解</strong></li>
+      <li>糖尿 → 滲透性利尿 → 多尿多渴、<strong>低鈉、低鉀、低磷</strong>、腎前性氮血症、細胞內脫水、高滲症候群</li>
+      <li>長期併發症：蛋白糖化與山梨醇 → <strong>白內障（狗）、神經病變（貓，蹠行姿勢）</strong>、腎病、視網膜病；果糖胺與糖化血色素反映長期血糖</li>
+      <li>狗多為<strong>類第一型（絕對胰島素缺乏、成犬發病）</strong>，另有<strong>黃體期／懷孕相關 DM</strong>（黃體素 → 乳腺 GH → 胰島素阻抗）</li>
+      <li>貓多為<strong>類第二型</strong>：胰島素阻抗（肥胖、不活動）＋<strong>胰島類澱粉（amylin）</strong>＋<strong>葡萄糖毒性</strong>；其他特定型：藥物（黃體素、類固醇）、<strong>肢端肥大</strong>、皮質醇增多</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0e7ff">🎯</div>
+      <h2>場次資訊</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p49-1.jpg" alt="投影片 1：封面：Diabetes Mellitus" loading="lazy"><figcaption>📄 投影片 1｜封面：Diabetes Mellitus</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 講題：糖尿病。講者 Prof. Hans S. Kooistra，烏特勒支大學臨床科學系。</li>
+</ul>
+<figure class="fig"><img src="photos/p49-2.jpg" alt="投影片 2：Program：兩天下午的糖尿病課程大綱" loading="lazy"><figcaption>📄 投影片 2｜Program：兩天下午的糖尿病課程大綱</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 簡介（和小考！）→ 病理生理 → 分類／致病機轉 → 犬糖尿病 → 貓糖尿病 → SGLT-2 抑制劑治療貓 DM → 糖尿病酮酸中毒。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">📏</div>
+      <h2>1. 定義</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p49-3.jpg" alt="投影片 3：定義的依據" loading="lazy"><figcaption>📄 投影片 3｜定義的依據</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 依據：<strong>禁食動物的血糖</strong>、<strong>葡萄糖（不）耐受</strong>、<strong>腎臟葡萄糖閾值 → 糖尿</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p49-4.jpg" alt="投影片 4：定義：犬貓的數值" loading="lazy"><figcaption>📄 投影片 4｜定義：犬貓的數值</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 禁食、無緊迫的動物<strong>持續高血糖</strong>：</li>
+<li>狗：血糖 <strong>&gt;7.5 mmol/L</strong>（約 135 mg/dL）。</li>
+<li>貓：血糖 <strong>&gt;9.5 mmol/L</strong>（約 170 mg/dL）。</li>
+<li><span class="src src-slide">📄</span> 血糖超過<strong>腎閾值</strong>：<strong>狗 10 mmol/L</strong>（約 180 mg/dL）、<strong>貓 14 mmol/L</strong>（約 250 mg/dL）。</li>
+<li><span class="src src-slide">📄</span> 有指向糖尿病的臨床症狀。</li>
+<li><span class="src src-slide">📄</span> 換算：<strong>1 mmol/L = 18 mg/dL</strong>（約 20）。</li>
+<li><span class="src src-add">💡</span> 貓緊迫性高血糖可高達 15–20 mmol/L 以上，所以貓要搭配糖尿、果糖胺與臨床症狀判斷。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#ede9fe">❓</div>
+      <h2>2. 小考（Quiz）</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p49-5.jpg" alt="投影片 5：Quiz" loading="lazy"><figcaption>📄 投影片 5｜Quiz</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 講者以 12 題小考貫穿兩天的糖尿病課程。下面每題附上課程中對應的答案方向（💡）。</li>
+</ul>
+<figure class="fig"><img src="photos/p49-6.jpg" alt="投影片 6：Q1 生理：胰島素的主要功能？" loading="lazy"><figcaption>📄 投影片 6｜Q1 生理：胰島素的主要功能？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 用<strong>一句話</strong>盡量完整說出胰島素的主要功能。</li>
+<li><span class="src src-add">💡</span> 答案方向：胰島素是<strong>「進食後的合成代謝激素」</strong>——促進葡萄糖、脂肪酸、胺基酸進入細胞並儲存（肝醣、三酸甘油酯、蛋白質），同時抑制糖質新生、脂肪分解、生酮與蛋白分解（見第 3 節）。</li>
+</ul>
+<figure class="fig"><img src="photos/p50-1.jpg" alt="投影片 7：Q2 病理生理：為什麼胰島素（相對）不足會高血糖？貓呢？" loading="lazy"><figcaption>📄 投影片 7｜Q2 病理生理：為什麼胰島素（相對）不足會高血糖？貓呢？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 解釋為什麼循環胰島素（相對）偏低會造成高血糖；同樣問題：為什麼糖尿病貓血糖高？</li>
+<li><span class="src src-add">💡</span> 答案方向：<strong>I/G 比值低</strong> → 肌肉脂肪攝取葡萄糖↓、<strong>肝臟糖質新生＋肝醣分解↑</strong>；貓本來糖質新生就持續進行，又常有胰島素阻抗（見第 4 節）。</li>
+</ul>
+<figure class="fig"><img src="photos/p50-2.jpg" alt="投影片 8：Q3 症狀：糖尿病犬貓體重減輕的三大原因？" loading="lazy"><figcaption>📄 投影片 8｜Q3 症狀：糖尿病犬貓體重減輕的三大原因？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 列出糖尿病犬貓體重減輕最常見的三個原因。</li>
+<li><span class="src src-add">💡</span> 答案方向：<strong>糖尿（熱量從尿流失）、脂肪分解、肌肉蛋白分解</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p50-3.jpg" alt="投影片 9：Q4 症狀：糖尿病貓為什麼常低血鈉？" loading="lazy"><figcaption>📄 投影片 9｜Q4 症狀：糖尿病貓為什麼常低血鈉？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 糖尿病貓常有低血鈉，主因是什麼？</li>
+<li><span class="src src-add">💡</span> 答案方向：<strong>糖尿造成滲透性利尿 → 鈉隨尿流失</strong>（另外高血糖把水從細胞內拉出，也會稀釋血鈉＝假性低鈉）。</li>
+</ul>
+<figure class="fig"><img src="photos/p50-4.jpg" alt="投影片 10：Q5 症狀：糖尿病貓為什麼常有神經病變（蹠行姿勢）？" loading="lazy"><figcaption>📄 投影片 10｜Q5 症狀：糖尿病貓為什麼常有神經病變（蹠行姿勢）？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 為什麼糖尿病貓常有神經病變（蹠行姿勢）？</li>
+<li><span class="src src-add">💡</span> 答案方向：長期高血糖 → <strong>蛋白糖化與山梨醇堆積</strong> → 周邊神經損傷（見第 6 節）。</li>
+</ul>
+<figure class="fig"><img src="photos/p50-5.jpg" alt="投影片 11：Q6 診斷：懷疑 DM 時測果糖胺有幫助嗎（狗和貓）？" loading="lazy"><figcaption>📄 投影片 11｜Q6 診斷：懷疑 DM 時測果糖胺有幫助嗎（狗和貓）？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 懷疑糖尿病的狗<strong>和</strong>貓，測血漿果糖胺有幫助嗎？</li>
+<li><span class="src src-add">💡</span> 答案方向：果糖胺反映過去約 1–2 週的平均血糖，<strong>對貓特別有用</strong>：可區分緊迫性高血糖與真正 DM。</li>
+</ul>
+<figure class="fig"><img src="photos/p50-6.jpg" alt="投影片 12：Q7 診斷：確診 DM 後下一步？" loading="lazy"><figcaption>📄 投影片 12｜Q7 診斷：確診 DM 後下一步？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 診斷出糖尿病後，下一步（診斷）是什麼？</li>
+<li><span class="src src-add">💡</span> 答案方向：<strong>找病因與併發症</strong>——胰島素阻抗的原因（發情間期、Cushing's、肢端肥大、感染、胰臟炎、藥物）與酮酸中毒、UTI 等（見 06、07 場）。</li>
+</ul>
+<figure class="fig"><img src="photos/p51-1.jpg" alt="投影片 13：Q8 治療：狗用胰島素卻控制不好的常見原因？" loading="lazy"><figcaption>📄 投影片 13｜Q8 治療：狗用胰島素卻控制不好的常見原因？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 列出胰島素治療的糖尿病犬控制不好最常見的原因。</li>
+<li><span class="src src-add">💡</span> 答案方向：<strong>飼主操作問題</strong>（保存、混勻、注射技術、針筒規格）、劑量／頻率不當、Somogyi 效應、<strong>胰島素阻抗</strong>（發情間期、Cushing's、感染等）（見 06 場）。</li>
+</ul>
+<figure class="fig"><img src="photos/p51-2.jpg" alt="投影片 14：Q9 治療：怎麼診斷貓肢端肥大？治療選項？" loading="lazy"><figcaption>📄 投影片 14｜Q9 治療：怎麼診斷貓肢端肥大？治療選項？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 糖尿病貓的肢端肥大（高生長激素症）怎麼診斷？治療選項有哪些？</li>
+<li><span class="src src-add">💡</span> 答案方向：<strong>IGF-1 &gt;1000 µg/L</strong>＋腦下垂體影像（CT/MRI）；治療：高劑量胰島素、<strong>腦下垂體切除</strong>、放射治療、pasireotide 等（見 07 場）。</li>
+</ul>
+<figure class="fig"><img src="photos/p51-3.jpg" alt="投影片 15：Q10 治療：貓用胰島素的缺點？" loading="lazy"><figcaption>📄 投影片 15｜Q10 治療：貓用胰島素的缺點？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 描述貓用胰島素治療的缺點。</li>
+<li><span class="src src-add">💡</span> 答案方向：每天兩次注射、<strong>低血糖風險</strong>、需頻繁監測、飼主負擔大、緩解後仍可能復發（見 07、08 場）。</li>
+</ul>
+<figure class="fig"><img src="photos/p51-4.jpg" alt="投影片 16：Q11 治療：貓用 SGLT-2 抑制劑的優點？" loading="lazy"><figcaption>📄 投影片 16｜Q11 治療：貓用 SGLT-2 抑制劑的優點？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 描述 SGLT-2 抑制劑治療糖尿病貓的優點。</li>
+<li><span class="src src-add">💡</span> 答案方向：<strong>口服、每天一次、幾乎不會低血糖</strong>、監測較簡單（見 08 場）。</li>
+</ul>
+<figure class="fig"><img src="photos/p51-5.jpg" alt="投影片 17：Q12 （正常血糖）DKA：一句話描述治療" loading="lazy"><figcaption>📄 投影片 17｜Q12 （正常血糖）DKA：一句話描述治療</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 用一句話描述糖尿病貓（正常血糖性）酮酸中毒的治療。</li>
+<li><span class="src src-add">💡</span> 答案方向：<strong>輸液矯正脫水與電解質（鉀、磷）＋胰島素＋葡萄糖</strong>（eDKA 血糖不高，需同時給葡萄糖讓胰島素可以給），並停用 SGLT-2i（見 08 場）。</li>
+</ul>
+<figure class="fig"><img src="photos/p51-6.jpg" alt="投影片 18：END of QUIZ" loading="lazy"><figcaption>📄 投影片 18｜END of QUIZ</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 小考結束。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">🫀</div>
+      <h2>3. 生理：胰島素的作用</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p52-1.jpg" alt="投影片 19：Q1 生理：胰島素的主要功能？（回顧）" loading="lazy"><figcaption>📄 投影片 19｜Q1 生理：胰島素的主要功能？（回顧）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 回到第一題：胰島素的主要功能是什麼？</li>
+</ul>
+<figure class="fig"><img src="photos/p52-2.jpg" alt="投影片 20：胰臟與蘭氏小島" loading="lazy"><figcaption>📄 投影片 20｜胰臟與蘭氏小島</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 胰臟內的<strong>蘭氏小島</strong>：<strong>β 細胞產生胰島素</strong>、α 細胞產生升糖素；周圍是外分泌腺泡細胞。</li>
+</ul>
+<figure class="fig"><img src="photos/p52-3.jpg" alt="投影片 21：胰島主要細胞類型" loading="lazy"><figcaption>📄 投影片 21｜胰島主要細胞類型</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>α 細胞</strong>：升糖素（血糖↑）。</li>
+<li><span class="src src-slide">📄</span> <strong>β 細胞</strong>：胰島素（血糖↓），占 <strong>85%</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>δ 細胞</strong>：體抑素。</li>
+</ul>
+<figure class="fig"><img src="photos/p52-4.jpg" alt="投影片 22：胰島素分泌的調控" loading="lazy"><figcaption>📄 投影片 22｜胰島素分泌的調控</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 葡萄糖經 <strong>GLUT2</strong> 進入 β 細胞 → 代謝產生 <strong>ATP</strong> → 關閉 ATP 依賴型 K⁺ 通道 → 細胞膜<strong>去極化</strong> → 打開電位依賴型 Ca²⁺ 通道 → <strong>釋放胰島素顆粒</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p52-5.jpg" alt="投影片 23：胰島素分泌調控示意圖" loading="lazy"><figcaption>📄 投影片 23｜胰島素分泌調控示意圖</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 圖示上述流程：GLUT2 → ATP/ADP↑ → K-ATP 通道關閉 → 去極化 → Ca²⁺ 流入 → 胰島素分泌。</li>
+<li><span class="src src-add">💡</span> 磺醯尿素類藥物（如 glipizide）就是直接關閉 K-ATP 通道刺激分泌，所以 β 細胞要還有功能才有效。</li>
+</ul>
+<figure class="fig"><img src="photos/p52-6.jpg" alt="投影片 24：胰島素生理：基礎－追加分泌（basal–bolus）" loading="lazy"><figcaption>📄 投影片 24｜胰島素生理：基礎－追加分泌（basal–bolus）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>基礎（basal）</strong>：空腹時抑制脂肪分解與肝臟葡萄糖輸出；胰島素阻抗（肥胖、疾病）會增加需求，運動會增加敏感度。</li>
+<li><span class="src src-slide">📄</span> <strong>追加（bolus）</strong>：餐後抑制肝臟糖輸出、促進肌肉脂肪利用葡萄糖；受食物醣類／脂肪／蛋白含量、胃腸通過時間、腸泌素影響。</li>
+</ul>
+<figure class="fig"><img src="photos/p53-1.jpg" alt="投影片 25：健康狗：基礎＋兩次餐後追加" loading="lazy"><figcaption>📄 投影片 25｜健康狗：基礎＋兩次餐後追加</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 健康狗：一條穩定的基礎線，加上兩餐後各一個「追加」峰（約 6–9 小時）。</li>
+</ul>
+<figure class="fig"><img src="photos/p53-2.jpg" alt="投影片 26：糖尿病狗：「中效」胰島素 BID 模擬追加" loading="lazy"><figcaption>📄 投影片 26｜糖尿病狗：「中效」胰島素 BID 模擬追加</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 中效胰島素（如 Caninsulin、NPH）每天兩次，搭配兩餐，模擬兩個追加峰。</li>
+</ul>
+<figure class="fig"><img src="photos/p53-3.jpg" alt="投影片 27：糖尿病狗：「長效」胰島素提供基礎" loading="lazy"><figcaption>📄 投影片 27｜糖尿病狗：「長效」胰島素提供基礎</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 長效胰島素提供平緩的基礎作用，不足以覆蓋餐後峰。</li>
+<li><span class="src src-add">💡</span> 這就是為什麼狗通常要<strong>餵食與中效胰島素同步、每天兩次</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p53-4.jpg" alt="投影片 28：能量代謝：肝臟是中心" loading="lazy"><figcaption>📄 投影片 28｜能量代謝：肝臟是中心</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 肝細胞在能量代謝居中心角色，處理：葡萄糖、生糖胺基酸（丙胺酸）、乳酸、甘油、脂肪酸、酮體。</li>
+</ul>
+<figure class="fig"><img src="photos/p53-5.jpg" alt="投影片 29：肝臟代謝路徑總圖" loading="lazy"><figcaption>📄 投影片 29｜肝臟代謝路徑總圖</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 肝臟內：糖質新生、糖解、肝醣合成、脂質新生、β 氧化、Krebs 循環、酮體與 VLDL 生成。</li>
+</ul>
+<figure class="fig"><img src="photos/p53-6.jpg" alt="投影片 30：激素對肝臟各路徑的調控" loading="lazy"><figcaption>📄 投影片 30｜激素對肝臟各路徑的調控</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 升糖素、腎上腺素、皮質醇促進糖質新生與肝醣分解；胰島素則相反。</li>
+</ul>
+<figure class="fig"><img src="photos/p54-1.jpg" alt="投影片 31：脂肪細胞的調控" loading="lazy"><figcaption>📄 投影片 31｜脂肪細胞的調控</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 脂肪細胞：胰島素（INS）促進葡萄糖經 GLUT4 進入、脂質新生、<strong>LPL 從乳糜微粒／VLDL 取脂肪酸</strong>、合成三酸甘油酯；<strong>抑制荷爾蒙敏感脂解酶</strong>（升糖素、兒茶酚胺、皮質醇、生長激素則刺激它）。</li>
+</ul>
+<figure class="fig"><img src="photos/p54-2.jpg" alt="投影片 32：醣類代謝：胰島素的作用" loading="lazy"><figcaption>📄 投影片 32｜醣類代謝：胰島素的作用</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 促進<strong>肌肉與脂肪細胞從血中攝取葡萄糖（GLUT4）</strong>。</li>
+<li><span class="src src-slide">📄</span> 促進<strong>肝醣合成</strong>、促進<strong>糖解</strong>、<strong>抑制糖質新生</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p54-3.jpg" alt="投影片 33：脂肪代謝：胰島素的作用" loading="lazy"><figcaption>📄 投影片 33｜脂肪代謝：胰島素的作用</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 促進脂肪細胞攝取脂肪酸、合成脂肪酸。</li>
+<li><span class="src src-slide">📄</span> 促進糖解（產生 glycerol-3-P）→ 合成三酸甘油酯（TAG）。</li>
+<li><span class="src src-slide">📄</span> <strong>抑制脂肪分解</strong>、<strong>減少生酮</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p54-4.jpg" alt="投影片 34：蛋白質代謝：胰島素的作用" loading="lazy"><figcaption>📄 投影片 34｜蛋白質代謝：胰島素的作用</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 促進肌肉用胺基酸合成蛋白質；<strong>抑制肌肉蛋白分解</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">📉</div>
+      <h2>4. 病理生理：胰島素缺乏</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p54-5.jpg" alt="投影片 35：PATHO-physiology：絕對或相對胰島素缺乏" loading="lazy"><figcaption>📄 投影片 35｜PATHO-physiology：絕對或相對胰島素缺乏</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 絕對或相對胰島素缺乏 → <strong>胰島素／升糖素（I/G）比值低</strong> → 影響脂肪、醣類、蛋白質代謝。</li>
+</ul>
+<figure class="fig"><img src="photos/p54-6.jpg" alt="投影片 36：Q2 病理生理（回顧）" loading="lazy"><figcaption>📄 投影片 36｜Q2 病理生理（回顧）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 為什麼胰島素（相對）偏低會高血糖？糖尿病貓為什麼血糖高？</li>
+</ul>
+<figure class="fig"><img src="photos/p55-1.jpg" alt="投影片 37：醣類代謝的病理生理（肝臟）" loading="lazy"><figcaption>📄 投影片 37｜醣類代謝的病理生理（肝臟）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 肝臟：糖質新生、肝醣分解增加 → 葡萄糖輸出↑。</li>
+</ul>
+<figure class="fig"><img src="photos/p55-2.jpg" alt="投影片 38：醣類代謝的病理生理（脂肪／肌肉細胞）" loading="lazy"><figcaption>📄 投影片 38｜醣類代謝的病理生理（脂肪／肌肉細胞）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 周邊：GLUT4 不作用，葡萄糖進不去。</li>
+</ul>
+<figure class="fig"><img src="photos/p55-3.jpg" alt="投影片 39：低 I/G 比 → 高血糖" loading="lazy"><figcaption>📄 投影片 39｜低 I/G 比 → 高血糖</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 抑制肌肉與脂肪細胞攝取葡萄糖（GLUT4）。</li>
+<li><span class="src src-slide">📄</span> <strong>刺激糖質新生</strong>、<strong>刺激肝醣分解</strong>、（抑制糖解）→ <strong>高血糖</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p55-4.jpg" alt="投影片 40：Q3 症狀：體重減輕三原因（回顧）" loading="lazy"><figcaption>📄 投影片 40｜Q3 症狀：體重減輕三原因（回顧）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 糖尿病犬貓體重減輕的三大原因？</li>
+</ul>
+<figure class="fig"><img src="photos/p55-5.jpg" alt="投影片 41：脂肪代謝的病理生理（脂肪細胞）" loading="lazy"><figcaption>📄 投影片 41｜脂肪代謝的病理生理（脂肪細胞）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 荷爾蒙敏感脂解酶失去抑制 → 大量脂肪酸釋出。</li>
+</ul>
+<figure class="fig"><img src="photos/p55-6.jpg" alt="投影片 42：脂肪代謝的病理生理（肝臟）" loading="lazy"><figcaption>📄 投影片 42｜脂肪代謝的病理生理（肝臟）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 脂肪酸湧入肝臟 → 再酯化成 TAG／VLDL，或 β 氧化生成酮體。</li>
+</ul>
+<figure class="fig"><img src="photos/p56-1.jpg" alt="投影片 43：低 I/G 比 → 脂肪代謝" loading="lazy"><figcaption>📄 投影片 43｜低 I/G 比 → 脂肪代謝</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 抑制脂肪細胞攝取脂肪酸、抑制脂肪酸合成、抑制糖解（glycerol-3-P 少）。</li>
+<li><span class="src src-slide">📄</span> <strong>刺激脂肪分解</strong> → TAG 分解 → 脂肪酸運到肝臟 → 肝臟 TAG 合成↑、<strong>刺激生酮</strong>。</li>
+<li><span class="src src-slide">📄</span> 結果：<strong>高血脂、酮症、脂肪減少、脂肪肝</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p56-2.jpg" alt="投影片 44：Liver lipidosis：肝脂肪變性" loading="lazy"><figcaption>📄 投影片 44｜Liver lipidosis：肝脂肪變性</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 組織學：肝細胞內大量脂肪空泡。</li>
+</ul>
+<figure class="fig"><img src="photos/p56-3.jpg" alt="投影片 45：低 I/G 比 → 蛋白質代謝" loading="lazy"><figcaption>📄 投影片 45｜低 I/G 比 → 蛋白質代謝</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 抑制蛋白合成、刺激蛋白分解 → <strong>肌肉萎縮</strong>等。</li>
+<li><span class="src src-add">💡</span> Q3 答案：體重減輕＝<strong>糖尿流失熱量＋脂肪分解＋肌肉蛋白分解</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">💧</div>
+      <h2>5. 高血糖 → 糖尿 → 多尿</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p56-4.jpg" alt="投影片 46：高血糖 → 糖尿" loading="lazy"><figcaption>📄 投影片 46｜高血糖 → 糖尿</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 血糖超過腎閾值 → <strong>糖尿</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p56-5.jpg" alt="投影片 47：Glucosuria：腎元示意" loading="lazy"><figcaption>📄 投影片 47｜Glucosuria：腎元示意</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 過濾到原尿的葡萄糖超過近曲小管回收能力 → 尿中出現葡萄糖。</li>
+</ul>
+<figure class="fig"><img src="photos/p56-6.jpg" alt="投影片 48：正常腎臟的葡萄糖處理：SGLT2 與 SGLT1" loading="lazy"><figcaption>📄 投影片 48｜正常腎臟的葡萄糖處理：SGLT2 與 SGLT1</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腎絲球過濾的葡萄糖，<strong>90% 在近曲小管由 SGLT2 回收</strong>，剩下 10% 由 SGLT1 回收 → 正常尿中幾乎沒有葡萄糖。</li>
+<li><span class="src src-add">💡</span> 這張是後面 SGLT-2 抑制劑（Senvelgo）的基礎：抑制 SGLT2 → 刻意讓葡萄糖從尿排出。</li>
+</ul>
+<figure class="fig"><img src="photos/p57-1.jpg" alt="投影片 49：糖尿 → 葡萄糖流失" loading="lazy"><figcaption>📄 投影片 49｜糖尿 → 葡萄糖流失</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 糖尿 → <strong>熱量流失</strong>（體重減輕的原因之一）。</li>
+</ul>
+<figure class="fig"><img src="photos/p57-2.jpg" alt="投影片 50：Q4 症狀：為什麼糖尿病貓常低血鈉？（回顧）" loading="lazy"><figcaption>📄 投影片 50｜Q4 症狀：為什麼糖尿病貓常低血鈉？（回顧）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 糖尿病貓常低血鈉的主因？</li>
+</ul>
+<figure class="fig"><img src="photos/p57-3.jpg" alt="投影片 51：糖尿 → 多尿多渴、電解質流失" loading="lazy"><figcaption>📄 投影片 51｜糖尿 → 多尿多渴、電解質流失</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 糖尿 → <strong>滲透性利尿</strong> → 多尿、多渴，以及<strong>低血鈉、低血鉀、低血磷</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p57-4.jpg" alt="投影片 52：多尿 → 脫水、腎前性氮血症、高滲昏迷" loading="lazy"><figcaption>📄 投影片 52｜多尿 → 脫水、腎前性氮血症、高滲昏迷</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 多尿 → <strong>腎前性氮血症</strong>、<strong>細胞內脫水</strong> → <strong>高血糖昏迷（高滲症候群）</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef9c3">👁️</div>
+      <h2>6. 長期併發症</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p57-5.jpg" alt="投影片 53：Q5 症狀：為什麼糖尿病貓常有神經病變？（回顧）" loading="lazy"><figcaption>📄 投影片 53｜Q5 症狀：為什麼糖尿病貓常有神經病變？（回顧）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 糖尿病貓為什麼常有神經病變（蹠行姿勢）？</li>
+</ul>
+<figure class="fig"><img src="photos/p57-6.jpg" alt="投影片 54：長期併發症：蛋白糖化與山梨醇" loading="lazy"><figcaption>📄 投影片 54｜長期併發症：蛋白糖化與山梨醇</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 高血糖 → <strong>蛋白質糖化</strong>與<strong>山梨醇</strong>堆積 → <strong>白內障、神經病變、腎病變、視網膜病變</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p58-1.jpg" alt="投影片 55：糖尿病性白內障（狗）" loading="lazy"><figcaption>📄 投影片 55｜糖尿病性白內障（狗）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 狗的糖尿病<strong>白內障</strong>：水晶體內山梨醇堆積吸水 → 快速混濁。</li>
+<li><span class="src src-add">💡</span> 狗很常見（多數糖尿病犬一年內會出現），貓少見；貓則較常見神經病變。</li>
+</ul>
+<figure class="fig"><img src="photos/p58-2.jpg" alt="投影片 56：Neuropathy：蹠行姿勢（貓）" loading="lazy"><figcaption>📄 投影片 56｜Neuropathy：蹠行姿勢（貓）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 糖尿病貓<strong>神經病變</strong>：後肢<strong>蹠行（飛節著地）</strong>姿勢。</li>
+</ul>
+<figure class="fig"><img src="photos/p58-3.jpg" alt="投影片 57：Q6 診斷：果糖胺有幫助嗎？（回顧）" loading="lazy"><figcaption>📄 投影片 57｜Q6 診斷：果糖胺有幫助嗎？（回顧）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 懷疑 DM 的狗和貓，測果糖胺有幫助嗎？</li>
+</ul>
+<figure class="fig"><img src="photos/p58-4.jpg" alt="投影片 58：蛋白糖化 → 果糖胺、糖化血色素" loading="lazy"><figcaption>📄 投影片 58｜蛋白糖化 → 果糖胺、糖化血色素</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 蛋白糖化的產物：<strong>果糖胺</strong>（白蛋白等血漿蛋白糖化，反映約 1–3 週平均血糖）、<strong>糖化血色素</strong>（反映較長期）。</li>
+<li><span class="src src-add">💡</span> 果糖胺可區分<strong>貓的緊迫性高血糖</strong>（果糖胺正常）與真正糖尿病（升高）。但低白蛋白、甲亢會讓果糖胺偏低。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#ede9fe">🧬</div>
+      <h2>7. 分類與致病機轉</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p58-5.jpg" alt="投影片 59：Q7 診斷：確診後下一步？（回顧）" loading="lazy"><figcaption>📄 投影片 59｜Q7 診斷：確診後下一步？（回顧）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 確診 DM 後下一步是什麼？</li>
+</ul>
+<figure class="fig"><img src="photos/p58-6.jpg" alt="投影片 60：分類方式" loading="lazy"><figcaption>📄 投影片 60｜分類方式</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 依<strong>是否依賴胰島素</strong>（IDDM、NIDDM）；依<strong>致病機轉</strong>（原發／續發）；目前人類分類。</li>
+</ul>
+<figure class="fig"><img src="photos/p59-1.jpg" alt="投影片 61：人類分類" loading="lazy"><figcaption>📄 投影片 61｜人類分類</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>第一型</strong>、<strong>第二型</strong>、<strong>其他特定型（type 3）</strong>、<strong>妊娠相關</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p59-2.jpg" alt="投影片 62：第一型 DM" loading="lazy"><figcaption>📄 投影片 62｜第一型 DM</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>（自體免疫）破壞 β 細胞</strong>；幼年發病或成年發病。</li>
+<li><span class="src src-slide">📄</span> 特發性：β 細胞已經沒有，但血中測不到抗體。</li>
+<li><span class="src src-slide">📄</span> <strong>狗常是類第一型 DM</strong>，也就是<strong>絕對胰島素缺乏</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p59-3.jpg" alt="投影片 63：正常胰島 vs 胰島被破壞" loading="lazy"><figcaption>📄 投影片 63｜正常胰島 vs 胰島被破壞</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 左：正常蘭氏小島；右：胰島被破壞、β 細胞消失。</li>
+</ul>
+<figure class="fig"><img src="photos/p59-4.jpg" alt="投影片 64：第二型 DM" loading="lazy"><figcaption>📄 投影片 64｜第二型 DM</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 風險因子：年齡、遺傳。</li>
+<li><span class="src src-slide">📄</span> <strong>生活方式造成的胰島素阻抗！！！</strong>：<strong>肥胖、不活動</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>貓常是類似人類第二型的 DM</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p59-5.jpg" alt="投影片 65：肥胖、不活動的貓" loading="lazy"><figcaption>📄 投影片 65｜肥胖、不活動的貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 典型第二型風險：肥胖、躺沙發不動的貓。</li>
+</ul>
+<figure class="fig"><img src="photos/p59-6.jpg" alt="投影片 66：第二型 DM：阻抗＋缺乏＋類澱粉＋葡萄糖毒性" loading="lazy"><figcaption>📄 投影片 66｜第二型 DM：阻抗＋缺乏＋類澱粉＋葡萄糖毒性</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 胰島素阻抗（肥胖、不活動）。</li>
+<li><span class="src src-slide">📄</span> 胰島素缺乏：相對或絕對；<strong>胰島類澱粉沉積</strong>；<strong>葡萄糖毒性！！！</strong></li>
+</ul>
+<figure class="fig"><img src="photos/p60-1.jpg" alt="投影片 67：胰島類澱粉沉積" loading="lazy"><figcaption>📄 投影片 67｜胰島類澱粉沉積</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 局部型類澱粉；前驅物是 <strong>amylin（IAPP）</strong>，一種蛋白激素，與胰島素<strong>裝在同一顆分泌顆粒</strong>由 β 細胞分泌。</li>
+<li><span class="src src-slide">📄</span> <strong>類澱粉對 β 細胞有毒</strong>。</li>
+<li><span class="src src-add">💡</span> 胰島素阻抗 → β 細胞拚命分泌 → amylin 也一起大量分泌 → 沉積成類澱粉 → β 細胞更少：惡性循環。</li>
+</ul>
+<figure class="fig"><img src="photos/p60-2.jpg" alt="投影片 68：胰島類澱粉沉積（組織）" loading="lazy"><figcaption>📄 投影片 68｜胰島類澱粉沉積（組織）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 組織學：胰島內粉紅色無定形類澱粉。</li>
+</ul>
+<figure class="fig"><img src="photos/p60-3.jpg" alt="投影片 69：葡萄糖毒性（與脂毒性）" loading="lazy"><figcaption>📄 投影片 69｜葡萄糖毒性（與脂毒性）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>長期高血糖（與高血脂）</strong> → <strong>β 細胞功能下降</strong> → 胰島素分泌更少。</li>
+<li><span class="src src-add">💡</span> 這是<strong>貓緩解（remission）</strong>的基礎：早期積極把血糖壓下來，解除葡萄糖毒性，β 細胞可能恢復。</li>
+</ul>
+<figure class="fig"><img src="photos/p60-4.jpg" alt="投影片 70：其他特定型：胰島素阻抗造成" loading="lazy"><figcaption>📄 投影片 70｜其他特定型：胰島素阻抗造成</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>藥物</strong>：黃體素類、<strong>皮質類固醇</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>特定疾病</strong>：<strong>肢端肥大</strong>、<strong>皮質醇增多症</strong>。</li>
+<li><span class="src src-slide">📄</span> 發炎；脂肪肝（因還是果？）；其他。</li>
+</ul>
+<figure class="fig"><img src="photos/p60-5.jpg" alt="投影片 71：妊娠相關的胰島素阻抗型 DM" loading="lazy"><figcaption>📄 投影片 71｜妊娠相關的胰島素阻抗型 DM</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 人懷孕時胎盤分泌造成胰島素阻抗的激素。</li>
+<li><span class="src src-slide">📄</span> <strong>母狗在每一次黃體期都有類似狀況</strong>（即使沒懷孕）。</li>
+</ul>
+<figure class="fig"><img src="photos/p60-6.jpg" alt="投影片 72：黃體素 → 乳腺分泌 GH" loading="lazy"><figcaption>📄 投影片 72｜黃體素 → 乳腺分泌 GH</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 母狗不論懷孕與否，發情後<strong>黃體素</strong>都維持約兩個月 → 刺激<strong>乳腺分泌生長激素（GH）</strong> → 胰島素阻抗。</li>
+</ul>
+<figure class="fig"><img src="photos/p61-1.jpg" alt="投影片 73：卵巢（子宮）切除後 GH 下降" loading="lazy"><figcaption>📄 投影片 73｜卵巢（子宮）切除後 GH 下降</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 做 OVE／OVH 後，血漿 GH 在約 <strong>一週內</strong>從 ~24 降到 ~2 ng/mL。</li>
+<li><span class="src src-add">💡</span> 所以發情間期發病的母狗，<strong>儘快絕育</strong>可能讓 DM 緩解或大幅降低胰島素需求（見 06 場）。</li>
+</ul>
+<figure class="fig"><img src="photos/p61-2.jpg" alt="投影片 74：人類分類套用到犬貓" loading="lazy"><figcaption>📄 投影片 74｜人類分類套用到犬貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>狗</strong>：「第一型」有（多為成犬發病）；第二型<strong>大概沒有？</strong>；其他特定型：有；「妊娠相關」：<strong>有</strong>（黃體期）。</li>
+<li><span class="src src-slide">📄</span> <strong>貓</strong>：第一型<strong>罕見</strong>；「第二型」：<strong>有</strong>；其他特定型：有；妊娠相關：沒有。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="next-up">
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=2"></script>
+</body>
+</html>
