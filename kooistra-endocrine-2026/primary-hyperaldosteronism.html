@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貓原發性醛固酮增多症｜Kooistra 小動物內分泌學研討會</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('kooistraEndoGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #4338CA;
+    --primary-light: #E0E7FF;
+    --secondary: #0891b2;
+    --accent: #4338ca;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #1E1B4B;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #A5B4FC; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #312E81;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #A5B4FC; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #A5B4FC;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #312E81;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #8B8FC7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #312E81 0%, #4338CA 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  h3.sub { font-size: 15px; font-weight: 700; color: var(--primary); margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--primary-light); }
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #1E1B4B; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #312E81; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #fce7f3; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #C7D2FE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #eef2ff; }
+</style>
+</head>
+<style>
+  .fig.live img { border-color: #C7D2FE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<a class="home-link-fab" href="index.html">← Kooistra 內分泌</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← Kooistra 小動物內分泌學研討會</a>
+  <div class="logo">
+    <h2>01｜貓原發性醛固酮增多症</h2>
+    <p>Primary hyperaldosteronism: a highly underdiagnosed disorder in cats (and humans)｜2026-11-29 09:00–10:30｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">場次資訊</a>
+    <a href="#s1">1. 腎上腺構造與功能</a>
+    <a href="#s2">2. 歷史：Jerome Conn 與「被低估」的疾病</a>
+    <a href="#s3">3. 病例一：12 歲公貓，K⁺ 1.6</a>
+    <a href="#s4">4. 腎素–血管張力素–醛固酮系統（RAAS）</a>
+    <a href="#s5">5. 病例一結果：轉移性惡性醛固酮瘤</a>
+    <a href="#s6">6. 病例二：13 歲母貓，醛固酮「正常」</a>
+    <a href="#s7">7. 後果與臨床表現</a>
+    <a href="#s8">8. 診斷</a>
+    <a href="#s9">9. 治療</a>
+    <a href="#s10">10. 結論：為何被低估</a>
+  </nav>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <div class="page-header">
+    <h1>貓原發性醛固酮增多症</h1>
+    <p>Primary hyperaldosteronism: a highly underdiagnosed disorder in cats (and humans)｜講者：Prof. Hans S. Kooistra（DVM, PhD, Dipl. ECVIM-CA；荷蘭烏特勒支大學伴侶動物內科）</p>
+    <p>2026-11-29 09:00–10:30｜中華民國獸醫內科醫學會 2026 年第四次研討會（與台灣貓科醫學會合辦）</p>
+    <div class="tags">
+      <span class="tag">原發性醛固酮增多症</span><span class="tag">Conn's syndrome</span><span class="tag">低血鉀</span><span class="tag">高血壓</span><span class="tag">RAAS</span><span class="tag">PAC/PRA</span><span class="tag">spironolactone</span><span class="tag">貓</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 講義</span> 講義投影片（翻譯／解釋）
+    <span class="src src-hand">✍️ 筆記</span> 你的課堂筆記
+    <span class="src src-rec">🎤 錄音</span> 講者口述
+    <span class="src src-add">💡 補充</span> 整理者補充（教科書知識，非講者內容）
+    <br><span class="muted">課前講義版：講義（6 張／頁）裡本場所有投影片依序放入並逐張翻譯；上課後可再補 ✍️ 筆記與 🎤 錄音。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li>原發性醛固酮增多症（PHA、Conn's syndrome）是<strong>被嚴重低估</strong>的疾病：「它就在那裡，但你得主動去找」</li>
+      <li>典型表現 = <strong>低血鉀（肌無力、頸部腹屈）＋全身性高血壓（失明、視網膜剝離）＋慢性腎病</strong></li>
+      <li>低血鉀四大原因：攝取不足、胃腸流失、往細胞內轉移、<strong>腎臟流失</strong>；腎臟流失要想到醛固酮受體被過度刺激</li>
+      <li>診斷：醛固酮↑＋<strong>腎素↓</strong>（被抑制）→ <strong>PAC/PRA 比值（ARR）↑</strong>；醛固酮落在參考範圍內也可能是原發性（不適當地「沒被抑制」）</li>
+      <li>病因：單側醛固酮瘤（可能惡性、轉移）或<strong>雙側腎上腺皮質增生（idiopathic）</strong></li>
+      <li>治療：補鉀（PO／IV，IV ≤ 0.5 mmol/kg/h）、<strong>amlodipine 0.1 mg/kg SID</strong>；單側腫瘤無轉移 → 腎上腺切除；雙側／無法切除 → <strong>spironolactone 2 mg/kg BID</strong></li>
+      <li>低估原因：獸醫覺得罕見、不熟、<strong>不常規量血壓</strong>、只做症狀治療、以為「是 CKD 造成低血鉀和高血壓」</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0e7ff">🎯</div>
+      <h2>場次資訊</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p06-1.jpg" alt="投影片 1：封面：Primary hyperaldosteronism: a highly underdiagnosed disorder in cats (and humans)" loading="lazy"><figcaption>📄 投影片 1｜封面：Primary hyperaldosteronism: a highly underdiagnosed disorder in cats (and humans)</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 講題：原發性醛固酮增多症——貓（與人）身上一個<strong>嚴重被低估</strong>的疾病。</li>
+<li><span class="src src-slide">📄</span> 講者：Prof. Hans S. Kooistra，烏特勒支大學獸醫學院臨床科學系，伴侶動物內科。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">🫘</div>
+      <h2>1. 腎上腺構造與功能</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p06-2.jpg" alt="投影片 2：Adrenal gland：皮質三層與髓質" loading="lazy"><figcaption>📄 投影片 2｜Adrenal gland：皮質三層與髓質</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腎上腺分<strong>皮質</strong>（外）與<strong>髓質</strong>（內）；皮質由外而內：<strong>絲球帶（zona glomerulosa）→ 束狀帶（fasciculata）→ 網狀帶（reticularis）</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p06-3.jpg" alt="投影片 3：Adrenals：各層分泌的激素" loading="lazy"><figcaption>📄 投影片 3｜Adrenals：各層分泌的激素</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 皮質：<strong>礦物皮質素＝醛固酮</strong>（管「鹽」）、<strong>糖皮質素＝皮質醇</strong>（管「糖」）、<strong>雄性素</strong>（管「性」）。</li>
+<li><span class="src src-slide">📄</span> 髓質：<strong>兒茶酚胺</strong>（腎上腺素 adrenaline／epinephrine）。</li>
+<li><span class="src src-add">💡</span> 記憶口訣：salt–sugar–sex，由外往內＝絲球帶–束狀帶–網狀帶。</li>
+</ul>
+<figure class="fig"><img src="photos/p06-4.jpg" alt="投影片 4：腎上腺立體示意圖：各層對應的激素" loading="lazy"><figcaption>📄 投影片 4｜腎上腺立體示意圖：各層對應的激素</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 絲球帶 → 醛固酮；束狀帶 → 皮質醇；網狀帶 → 雄性素；髓質 → 兒茶酚胺。</li>
+</ul>
+<figure class="fig"><img src="photos/p06-5.jpg" alt="投影片 5：Adrenocortical disorders：腎上腺皮質疾病分類" loading="lazy"><figcaption>📄 投影片 5｜Adrenocortical disorders：腎上腺皮質疾病分類</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>功能亢進</strong>：礦物皮質素過多、糖皮質素過多、雄性素過多。</li>
+<li><span class="src src-slide">📄</span> <strong>功能低下</strong>：原發性（Addison's disease）、續發性。</li>
+<li><span class="src src-slide">📄</span> <strong>無功能性皮質腫瘤</strong>：偶發瘤（incidentaloma）。</li>
+</ul>
+<figure class="fig"><img src="photos/p06-6.jpg" alt="投影片 6：礦物皮質素過多 = Conn&#x27;s syndrome" loading="lazy"><figcaption>📄 投影片 6｜礦物皮質素過多 = Conn's syndrome</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 礦物皮質素過多又稱 <strong>Conn's syndrome</strong>，原因可為<strong>腎上腺皮質腫瘤</strong>或<strong>腎上腺皮質增生</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f1f5f9">📜</div>
+      <h2>2. 歷史：Jerome Conn 與「被低估」的疾病</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p07-1.jpg" alt="投影片 7：Jerome W. Conn（1954）" loading="lazy"><figcaption>📄 投影片 7｜Jerome W. Conn（1954）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> Conn 是密西根大學內科教授，原本研究人體對熱帶高溫的適應。</li>
+<li><span class="src src-slide">📄</span> 1954 年在學會年會上說：他不打算講研究哲學，而是要報告一個讓他非常興奮的<strong>臨床症候群</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p07-2.jpg" alt="投影片 8：Conn 的第一位病人：34 歲女性" loading="lazy"><figcaption>📄 投影片 8｜Conn 的第一位病人：34 歲女性</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 7 年來反覆<strong>肌肉痙攣與肌無力</strong>；4 年來<strong>高血壓</strong>（176/104 mmHg）。</li>
+<li><span class="src src-slide">📄</span> <strong>嚴重低血鉀</strong>（K 1.6–2.5 mmol/L）、輕微高血鈉（Na 146–151）。</li>
+<li><span class="src src-slide">📄</span> 把她的尿液打進切除腎上腺的大鼠腹腔，<strong>礦物皮質素作用是健康人尿液的 22 倍</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p07-3.jpg" alt="投影片 9：開腹：右側腎上腺腫瘤 → 醛固酮瘤（APA）" loading="lazy"><figcaption>📄 投影片 9｜開腹：右側腎上腺腫瘤 → 醛固酮瘤（APA）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 開腹發現右側腎上腺腫瘤＝<strong>分泌醛固酮的腺瘤（aldosterone-producing adenoma, APA）</strong>；切除後症狀幾乎完全消失。</li>
+<li><span class="src src-slide">📄</span> Conn 當時推測：高血壓病人裡可能有 20%（後修正為 10%）是醛固酮增多症造成，但之後一度被認為 <strong>&lt; 0.1%</strong>——它會不會是「本態性高血壓」的原因？</li>
+</ul>
+<figure class="fig"><img src="photos/p07-4.jpg" alt="投影片 10：Underdiagnosed disorder：It is there, but you have to look for it" loading="lazy"><figcaption>📄 投影片 10｜Underdiagnosed disorder：It is there, but you have to look for it</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 被低估的疾病：<strong>它就在那裡，但你得主動去找</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p07-5.jpg" alt="投影片 11：人醫最新估計：高血壓病人中 7–13%" loading="lazy"><figcaption>📄 投影片 11｜人醫最新估計：高血壓病人中 7–13%</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 從 20% → 10% → &lt;0.1% → 現在的估計是高血壓病人中 <strong>7–13%</strong> 有原發性醛固酮增多症。</li>
+<li><span class="src src-add">💡</span> 人醫現在把 PA 視為最常見的<strong>可治癒</strong>續發性高血壓，指引建議所有高血壓病人都篩檢 ARR。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">🐱</div>
+      <h2>3. 病例一：12 歲公貓，K⁺ 1.6</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p07-6.jpg" alt="投影片 12：12 歲去勢公短毛貓：急診" loading="lazy"><figcaption>📄 投影片 12｜12 歲去勢公短毛貓：急診</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 主訴：<strong>跳不上去</strong>、<strong>頸部腹屈（cervical ventroflexion）</strong>、倒向側臥 → 肌無力 → 想到<strong>低血鉀</strong>？</li>
+<li><span class="src src-slide">📄</span> 瞳孔放大（mydriasis）→ 失明，原因是⋯？</li>
+</ul>
+<figure class="fig"><img src="photos/p08-1.jpg" alt="投影片 13：血鉀 1.6 mmol/L（參考 3.4–5.2）" loading="lazy"><figcaption>📄 投影片 13｜血鉀 1.6 mmol/L（參考 3.4–5.2）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 血鉀 <strong>1.6 mmol/L</strong>，嚴重低血鉀。</li>
+</ul>
+<figure class="fig"><img src="photos/p08-2.jpg" alt="投影片 14：Major causes of hypokalemia：低血鉀的主要原因" loading="lazy"><figcaption>📄 投影片 14｜Major causes of hypokalemia：低血鉀的主要原因</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> K⁺ &lt; 3.4 mmol/L 的四大原因：</li>
+<li>① <strong>攝取不足</strong>：禁食、厭食。</li>
+<li>② <strong>胃腸道流失</strong>：嘔吐、下痢。</li>
+<li>③ <strong>從細胞外移到細胞內</strong>：例如胰島素治療、鹼中毒。</li>
+<li>④ <strong>腎臟過度流失</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p08-3.jpg" alt="投影片 15：腎元各段的電解質處理" loading="lazy"><figcaption>📄 投影片 15｜腎元各段的電解質處理</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 近曲小管回收大部分 Na⁺（65%）、K⁺（&gt;90%）；<strong>遠曲小管與集尿管</strong>是 ADH 與<strong>醛固酮作用位置</strong>：回收 Na⁺、<strong>排出 K⁺ 與 H⁺</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p08-4.jpg" alt="投影片 16：Excessive renal potassium losses：腎臟鉀流失的原因" loading="lazy"><figcaption>📄 投影片 16｜Excessive renal potassium losses：腎臟鉀流失的原因</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 滲透性利尿（如糖尿病）。</li>
+<li><span class="src src-slide">📄</span> 藥物（利尿劑、某些抗生素）。</li>
+<li><span class="src src-slide">📄</span> <strong>醛固酮受體被過度刺激</strong>：醛固酮瘤、原發性特發性醛固酮增多症、續發性醛固酮增多症、皮質醇增多症（Cushing's）。</li>
+<li><span class="src src-slide">📄</span> 腎小管缺陷（例如先天性）。</li>
+<li><span class="src src-add">💡</span> 皮質醇在高濃度時也會結合礦物皮質素受體，所以 Cushing's 也可能低血鉀。</li>
+</ul>
+<figure class="fig"><img src="photos/p08-5.jpg" alt="投影片 17：醛固酮分泌的調控迴路" loading="lazy"><figcaption>📄 投影片 17｜醛固酮分泌的調控迴路</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 刺激醛固酮分泌的兩條路：<strong>血鉀上升</strong>，以及<strong>血漿容積下降 → 腎素 → 血管張力素 II</strong>。</li>
+<li><span class="src src-slide">📄</span> 醛固酮 → 體內鉀下降、鈉上升 → 血漿容積上升 → 負回饋抑制腎素。</li>
+</ul>
+<figure class="fig"><img src="photos/p08-6.jpg" alt="投影片 18：回到病例：低血鉀！失明是因為⋯" loading="lazy"><figcaption>📄 投影片 18｜回到病例：低血鉀！失明是因為⋯</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 肌無力 → 確認是<strong>低血鉀</strong>！</li>
+<li><span class="src src-slide">📄</span> 失明的原因？<strong>高血壓</strong>？<strong>循環血量過多</strong>？</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">🔁</div>
+      <h2>4. 腎素–血管張力素–醛固酮系統（RAAS）</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p09-1.jpg" alt="投影片 19：腎元：近腎絲球構造位置" loading="lazy"><figcaption>📄 投影片 19｜腎元：近腎絲球構造位置</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 圈起來的是腎絲球入口：<strong>近腎絲球器（JGA）</strong>的位置。</li>
+</ul>
+<figure class="fig"><img src="photos/p09-2.jpg" alt="投影片 20：近腎絲球器（juxtaglomerular apparatus）" loading="lazy"><figcaption>📄 投影片 20｜近腎絲球器（juxtaglomerular apparatus）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 入球小動脈壁上的<strong>近腎絲球細胞（JG cells）</strong>分泌腎素；遠曲小管的<strong>緻密斑（macula densa）</strong>偵測管腔 NaCl。</li>
+</ul>
+<figure class="fig"><img src="photos/p09-3.jpg" alt="投影片 21：血管張力素原 → Ang I → Ang II → AT1 受體" loading="lazy"><figcaption>📄 投影片 21｜血管張力素原 → Ang I → Ang II → AT1 受體</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 血管張力素原 —（腎素）→ Ang I —（ACE）→ <strong>Ang II</strong> → 作用在 <strong>AT1 受體</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p09-4.jpg" alt="投影片 22：The Renin–Angiotensin–Aldosterone system" loading="lazy"><figcaption>📄 投影片 22｜The Renin–Angiotensin–Aldosterone system</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> JG 細胞分泌腎素 → Ang I → 轉換酶 → Ang II → 刺激<strong>醛固酮</strong> → 腎臟 <strong>Na⁺ 回收↑、K⁺ 排出↑</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p09-5.jpg" alt="投影片 23：Angiotensin II 經 AT1 受體的作用" loading="lazy"><figcaption>📄 投影片 23｜Angiotensin II 經 AT1 受體的作用</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>血管收縮</strong> → 血管阻力↑ → 血壓↑。</li>
+<li><span class="src src-slide">📄</span> <strong>細胞生長</strong> → 左心室肥厚（LVH）、血管重塑。</li>
+<li><span class="src src-slide">📄</span> <strong>醛固酮生成</strong> → 鈉、水滯留 → 血壓↑。</li>
+</ul>
+<figure class="fig"><img src="photos/p09-6.jpg" alt="投影片 24：RAA-system and blood pressure" loading="lazy"><figcaption>📄 投影片 24｜RAA-system and blood pressure</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 血壓下降 → ① 腎素 → ② Ang I → ③ ACE → ④ Ang II → ⑤ 醛固酮 → 鹽分滯留 → 血壓回升。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">🩸</div>
+      <h2>5. 病例一結果：轉移性惡性醛固酮瘤</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p10-1.jpg" alt="投影片 25：高血壓！RAA 系統異常？" loading="lazy"><figcaption>📄 投影片 25｜高血壓！RAA 系統異常？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 確認<strong>高血壓</strong>！接下來懷疑：RAA 系統出了問題？</li>
+</ul>
+<figure class="fig"><img src="photos/p10-2.jpg" alt="投影片 26：醛固酮 12450、腎素 &amp;lt;20、PAC/PRA 6225" loading="lazy"><figcaption>📄 投影片 26｜醛固酮 12450、腎素 &lt;20、PAC/PRA 6225</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> K⁺ 1.6（3.4–5.2）；<strong>醛固酮 12450 pmol/L</strong>（60–630）；<strong>腎素 &lt;20 fmol/L/s</strong>（110–540）；<strong>PAC/PRA = 6225</strong>（0.3–3.8）。</li>
+<li><span class="src src-slide">📄</span> 判讀：<strong>原發性醛固酮增多症</strong>（腎臟 Na⁺ 滯留 → 細胞外液↑ → 腎素被抑制）。</li>
+<li><span class="src src-slide">📄</span> 最後診斷：<strong>已轉移的惡性醛固酮瘤</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p10-3.jpg" alt="投影片 27：Malignant aldosteronoma：惡性醛固酮瘤" loading="lazy"><figcaption>📄 投影片 27｜Malignant aldosteronoma：惡性醛固酮瘤</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 惡性醛固酮瘤的影像／病理。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">🐈</div>
+      <h2>6. 病例二：13 歲母貓，醛固酮「正常」</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p10-4.jpg" alt="投影片 28：13 歲去勢母短毛貓：急診" loading="lazy"><figcaption>📄 投影片 28｜13 歲去勢母短毛貓：急診</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 從冰箱上摔下來、走路踉蹌 → 低血鉀？</li>
+<li><span class="src src-slide">📄</span> 失明 → 高血壓？</li>
+</ul>
+<figure class="fig"><img src="photos/p10-5.jpg" alt="投影片 29：理學檢查" loading="lazy"><figcaption>📄 投影片 29｜理學檢查</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 運動失調、<strong>瞳孔不等大</strong>、<strong>視網膜剝離</strong>（右眼完全、左眼部分）。</li>
+<li><span class="src src-slide">📄</span> <strong>收縮壓 200 mmHg</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p10-6.jpg" alt="投影片 30：血檢：BUN、Cre 輕度上升，K 2.3" loading="lazy"><figcaption>📄 投影片 30｜血檢：BUN、Cre 輕度上升，K 2.3</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> Urea 18（5.9–12.5）↑、Creatinine 167（76–164）輕度↑、Na 153 正常、<strong>K 2.3</strong>↓、P 1.1 正常低值。</li>
+<li><span class="src src-add">💡</span> 這種「輕度氮血症＋低血鉀＋高血壓」很容易被直接歸因於 CKD——正是講者說的漏診陷阱。</li>
+</ul>
+<figure class="fig"><img src="photos/p11-1.jpg" alt="投影片 31：醛固酮 370（在參考範圍內！）、腎素 40、PAC/PRA 9.3" loading="lazy"><figcaption>📄 投影片 31｜醛固酮 370（在參考範圍內！）、腎素 40、PAC/PRA 9.3</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>醛固酮 370 pmol/L，在參考範圍（60–630）內</strong>，但<strong>腎素 40</strong>（110–540）被抑制 → <strong>PAC/PRA 9.3</strong>（0.3–3.8）↑。</li>
+<li><span class="src src-slide">📄</span> 判讀：仍是<strong>原發性醛固酮增多症</strong>；病因為<strong>雙側腎上腺皮質增生</strong>。</li>
+</ul>
+<div class="alert alert-info"><span class="src src-add">💡</span> 重點：低血鉀＋高血壓時，醛固酮「正常」其實是<strong>不適當地偏高</strong>（照理應被抑制），所以要同時看腎素、算比值。</div>
+<figure class="fig"><img src="photos/p11-2.jpg" alt="投影片 32：PAC、PRA 與 ARR 的分布圖" loading="lazy"><figcaption>📄 投影片 32｜PAC、PRA 與 ARR 的分布圖</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 原發性醛固酮增多症的貓：PAC 散布在參考範圍內外；<strong>PRA 幾乎都在參考範圍以下</strong>；<strong>ARR 全部高於參考範圍</strong>（藍色區）。</li>
+</ul>
+<figure class="fig"><img src="photos/p11-3.jpg" alt="投影片 33：(Idiopathic) hyperaldosteronism in cats：雙側增生" loading="lazy"><figcaption>📄 投影片 33｜(Idiopathic) hyperaldosteronism in cats：雙側增生</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 貓的特發性醛固酮增多症＝雙側腎上腺皮質（結節性）增生。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0e7ff">📋</div>
+      <h2>7. 後果與臨床表現</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p11-4.jpg" alt="投影片 34：Summary：醛固酮過多的後果（腎臟）" loading="lazy"><figcaption>📄 投影片 34｜Summary：醛固酮過多的後果（腎臟）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腎臟：<strong>鉀排出↑ → 低血鉀</strong>；<strong>鈉與水回收↑ → 高血壓</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p11-5.jpg" alt="投影片 35：臨床表現頻率（長條圖）" loading="lazy"><figcaption>📄 投影片 35｜臨床表現頻率（長條圖）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 文獻病例中最常見的是<strong>低血鉀</strong>，其次<strong>高血壓</strong>、<strong>低血鉀性多發肌病</strong>、<strong>高血壓性眼部病變</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p11-6.jpg" alt="投影片 36：Summary：醛固酮＋Ang II 的其他效應" loading="lazy"><figcaption>📄 投影片 36｜Summary：醛固酮＋Ang II 的其他效應</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 周邊血管阻力↑ → 高血壓。</li>
+<li><span class="src src-slide">📄</span> <strong>促發炎、促纖維化、微血管病變 → 慢性腎衰竭</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p12-1.jpg" alt="投影片 37：CKD 貓中有多少是醛固酮增多症？" loading="lazy"><figcaption>📄 投影片 37｜CKD 貓中有多少是醛固酮增多症？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 臨床表現與三件事相關：低血鉀、全身性高血壓、<strong>慢性腎病</strong>。</li>
+<li><span class="src src-slide">📄</span> 一組 CKD 貓（n=53）：40 隻無醛固酮增多症、<strong>8 隻疑似原發性</strong>、5 隻疑似續發性。</li>
+<li><span class="src src-add">💡</span> 換句話說，CKD 貓大約每 6–7 隻就有 1 隻可能是原發性醛固酮增多症。</li>
+</ul>
+<figure class="fig"><img src="photos/p12-2.jpg" alt="投影片 38：Clinical manifestations：低血鉀與高血壓的表現" loading="lazy"><figcaption>📄 投影片 38｜Clinical manifestations：低血鉀與高血壓的表現</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 低血鉀 → 肌無力：<strong>頸部腹屈</strong>、無反射性輕癱、運動失調、無法跳躍或行走。</li>
+<li><span class="src src-slide">📄</span> 高血壓 → 眼部：鞏膜／結膜／脈絡膜充血與出血、<strong>視網膜水腫與剝離</strong>、視網膜與玻璃體出血。</li>
+</ul>
+<figure class="fig"><img src="photos/p12-3.jpg" alt="投影片 39：低血鉀肌無力的貓（蹲伏姿勢）" loading="lazy"><figcaption>📄 投影片 39｜低血鉀肌無力的貓（蹲伏姿勢）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 低血鉀貓的典型姿勢：蹲伏、虛弱。</li>
+</ul>
+<figure class="fig"><img src="photos/p12-4.jpg" alt="投影片 40：頸部腹屈（來源：fabcats.org）" loading="lazy"><figcaption>📄 投影片 40｜頸部腹屈（來源：fabcats.org）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 典型<strong>頸部腹屈</strong>：頭頸往下垂，抬不起來。</li>
+</ul>
+<figure class="fig"><img src="photos/p12-5.jpg" alt="投影片 41：高血壓眼：瞳孔散大" loading="lazy"><figcaption>📄 投影片 41｜高血壓眼：瞳孔散大</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 高血壓造成失明 → 瞳孔散大、對光反射差。</li>
+</ul>
+<figure class="fig"><img src="photos/p12-6.jpg" alt="投影片 42：高血壓眼：前房出血" loading="lazy"><figcaption>📄 投影片 42｜高血壓眼：前房出血</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 一眼<strong>前房出血（hyphema）</strong>、兩眼瞳孔放大。</li>
+</ul>
+<figure class="fig"><img src="photos/p13-1.jpg" alt="投影片 43：眼底：視網膜局部剝離（泡狀）" loading="lazy"><figcaption>📄 投影片 43｜眼底：視網膜局部剝離（泡狀）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 眼底見局部泡狀視網膜剝離。</li>
+</ul>
+<figure class="fig"><img src="photos/p13-2.jpg" alt="投影片 44：眼底：視網膜出血與水腫" loading="lazy"><figcaption>📄 投影片 44｜眼底：視網膜出血與水腫</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 眼底多處出血、水腫。</li>
+</ul>
+<figure class="fig"><img src="photos/p13-3.jpg" alt="投影片 45：眼底：大範圍視網膜剝離" loading="lazy"><figcaption>📄 投影片 45｜眼底：大範圍視網膜剝離</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 大範圍視網膜剝離。</li>
+</ul>
+<figure class="fig"><img src="photos/p13-4.jpg" alt="投影片 46：量血壓（Doppler）" loading="lazy"><figcaption>📄 投影片 46｜量血壓（Doppler）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 用都卜勒在前肢量血壓：<strong>老貓要常規量血壓</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">🔬</div>
+      <h2>8. 診斷</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p13-5.jpg" alt="投影片 47：診斷：測血漿醛固酮（PAC）" loading="lazy"><figcaption>📄 投影片 47｜診斷：測血漿醛固酮（PAC）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 特異性檢查第一步：<strong>血漿醛固酮濃度（PAC）</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p13-6.jpg" alt="投影片 48：懷疑：血鉀↓、醛固酮↑" loading="lazy"><figcaption>📄 投影片 48｜懷疑：血鉀↓、醛固酮↑</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 懷疑的起點：<strong>血鉀↓、醛固酮↑</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p14-1.jpg" alt="投影片 49：再加上腎素（PRA）與 PAC/PRA 比值" loading="lazy"><figcaption>📄 投影片 49｜再加上腎素（PRA）與 PAC/PRA 比值</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 同時測<strong>血漿腎素活性（PRA）</strong>，計算 <strong>PAC/PRA 比值（ARR）</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p14-2.jpg" alt="投影片 50：強烈懷疑「原發性」：腎素↓、醛固酮↑" loading="lazy"><figcaption>📄 投影片 50｜強烈懷疑「原發性」：腎素↓、醛固酮↑</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>腎素↓＋醛固酮↑</strong> → 強烈懷疑原發性（續發性則是腎素↑帶動醛固酮↑）。</li>
+</ul>
+<figure class="fig"><img src="photos/p14-3.jpg" alt="投影片 51：再加上腎上腺影像" loading="lazy"><figcaption>📄 投影片 51｜再加上腎上腺影像</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腎上腺影像：<strong>超音波、CT、MRI</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p14-4.jpg" alt="投影片 52：超音波：腎上腺腫塊" loading="lazy"><figcaption>📄 投影片 52｜超音波：腎上腺腫塊</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 超音波量到腎上腺結節（約 1.25 × 0.89 cm）。</li>
+<li><span class="src src-add">💡</span> 影像正常不能排除：雙側增生的腎上腺可能大小正常。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">💊</div>
+      <h2>9. 治療</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p14-5.jpg" alt="投影片 53：治療：手術 vs 藥物" loading="lazy"><figcaption>📄 投影片 53｜治療：手術 vs 藥物</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 兩條路：<strong>切除腫瘤</strong>，或<strong>藥物</strong>控制。</li>
+</ul>
+<figure class="fig"><img src="photos/p14-6.jpg" alt="投影片 54：治療目標" loading="lazy"><figcaption>📄 投影片 54｜治療目標</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 矯正<strong>低血鉀</strong>和／或<strong>高血壓</strong>；治療<strong>根本病因</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p15-1.jpg" alt="投影片 55：低血鉀：食物含鉀量（哈密瓜、香蕉、酪梨）" loading="lazy"><figcaption>📄 投影片 55｜低血鉀：食物含鉀量（哈密瓜、香蕉、酪梨）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 哈密瓜 3.7 mg/g、香蕉 3.5 mg/g、酪梨 4 mg/g——用水果補鉀不實際（貓也不吃），需要<strong>鉀補充劑</strong>。</li>
+<li><span class="src src-add">💡</span> 酪梨對很多動物有毒，此處只是比喻含鉀量。</li>
+</ul>
+<figure class="fig"><img src="photos/p15-2.jpg" alt="投影片 56：鉀補充劑劑量" loading="lazy"><figcaption>📄 投影片 56｜鉀補充劑劑量</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 靜脈（KCl）和／或口服（葡萄糖酸鉀或 KCl）。</li>
+<li><span class="src src-slide">📄</span> 每日劑量（mmol/day）＝ <strong>(4.3 − 血漿 [K⁺]) × 0.6 × 體重(kg)</strong>。</li>
+<li><span class="src src-slide">📄</span> 靜脈<strong>最快 0.5 mmol/kg/h</strong>。</li>
+<li><span class="src src-add">💡</span> 例：4 kg 貓、K 2.3 → (4.3−2.3)×0.6×4 = 4.8 mmol/day。</li>
+</ul>
+<figure class="fig"><img src="photos/p15-3.jpg" alt="投影片 57：高血壓：amlodipine ± atenolol" loading="lazy"><figcaption>📄 投影片 57｜高血壓：amlodipine ± atenolol</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>Amlodipine</strong>（最好用分裝膠囊）起始 <strong>0.1 mg/kg SID PO</strong>。</li>
+<li><span class="src src-slide">📄</span> 需要時加 <strong>atenolol</strong> 起始 6.25 mg/貓 BID。</li>
+<li><span class="src src-add">💡</span> 臨床常用 amlodipine 0.625–1.25 mg/貓 SID；這裡的 0.1 mg/kg 是體重換算的起始量。</li>
+</ul>
+<figure class="fig"><img src="photos/p15-4.jpg" alt="投影片 58：根本病因：單側腫瘤、無轉移 → 腎上腺切除" loading="lazy"><figcaption>📄 投影片 58｜根本病因：單側腫瘤、無轉移 → 腎上腺切除</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>單側腫瘤、無轉移</strong>（沒有延伸進後腔靜脈）→ 手術切除腎上腺。</li>
+</ul>
+<figure class="fig"><img src="photos/p15-5.jpg" alt="投影片 59：雙側增生／無法切除／轉移 → spironolactone" loading="lazy"><figcaption>📄 投影片 59｜雙側增生／無法切除／轉移 → spironolactone</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 雙側結節性增生、無法切除、遠端轉移或其他限制 → <strong>spironolactone 起始 2 mg/kg BID PO</strong>（醛固酮受體拮抗劑）。</li>
+<li><span class="src src-add">💡</span> Spironolactone 在部分貓可能造成臉部皮膚炎；仍需併用補鉀與降壓。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef9c3">✅</div>
+      <h2>10. 結論：為何被低估</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p15-6.jpg" alt="投影片 60：Reasons for underdiagnosis：被低估的原因" loading="lazy"><figcaption>📄 投影片 60｜Reasons for underdiagnosis：被低估的原因</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 很多獸醫覺得它<strong>罕見</strong>；對這個病<strong>不熟</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>沒有常規量血壓</strong>。</li>
+<li><span class="src src-slide">📄</span> 只做低血鉀與高血壓的<strong>症狀治療</strong>。</li>
+<li><span class="src src-slide">📄</span> 獸醫以為「是<strong>慢性腎病</strong>造成低血鉀和／或高血壓」。</li>
+<li><span class="src src-slide">📄</span> 結論：<strong>貓原發性醛固酮增多症是被低估的疾病</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p16-1.jpg" alt="投影片 61：It is there, but you have to look for it" loading="lazy"><figcaption>📄 投影片 61｜It is there, but you have to look for it</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 它就在那裡，但你得主動去找。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="next-up">
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=2"></script>
+</body>
+</html>

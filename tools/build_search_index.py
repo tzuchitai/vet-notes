@@ -60,6 +60,7 @@ SERIES = {
     'lu-ming-ortho':            '卓越講堂・呂明醫師骨關節系列',
     'excellence-neuro':         '卓越講堂・神經系列',
     'excellence-surg-onc':      '卓越講堂・外科腫瘤系列',
+    'kooistra-endocrine-2026':  'Kooistra 小動物內分泌學研討會',
     'ultrasound':              '超音波專區',
     'vcna-gi-2026':            'VCNA 腸胃學特刊 2026',
     'cardio-reading':          '臨床閱讀筆記',
@@ -96,6 +97,7 @@ FOLDER_SPECS = {
     'lu-ming-ortho':         ['surg'],
     'excellence-neuro':      ['neuro'],
     'excellence-surg-onc':   ['onc', 'surg'],
+    'kooistra-endocrine-2026': ['endo'],
     'wu-yingchen-bacteria':  ['infect'],
 }
 
@@ -152,7 +154,7 @@ SPECS = {
 }
 
 # 有密碼保護的系列：只收標題，不收內文
-GATED = ('echocardiography/', 'fasava-2026/', 'lu-ming-ortho/', 'wu-yingchen-bacteria/', 'excellence-neuro/', 'excellence-surg-onc/')
+GATED = ('echocardiography/', 'fasava-2026/', 'lu-ming-ortho/', 'wu-yingchen-bacteria/', 'excellence-neuro/', 'excellence-surg-onc/', 'kooistra-endocrine-2026/')
 
 SKIP_TAGS = {'head', 'title', 'script', 'style', 'noscript', 'svg', 'template'}
 HEADINGS = {'h1', 'h2', 'h3'}
