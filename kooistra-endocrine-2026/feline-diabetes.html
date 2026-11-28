@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貓糖尿病：診斷與治療｜Kooistra 小動物內分泌學研討會</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('kooistraEndoGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #4338CA;
+    --primary-light: #E0E7FF;
+    --secondary: #0891b2;
+    --accent: #4338ca;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #1E1B4B;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #A5B4FC; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #312E81;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #A5B4FC; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #A5B4FC;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #312E81;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #8B8FC7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #312E81 0%, #4338CA 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  h3.sub { font-size: 15px; font-weight: 700; color: var(--primary); margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--primary-light); }
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #1E1B4B; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #312E81; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #fce7f3; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #C7D2FE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #eef2ff; }
+</style>
+</head>
+<style>
+  .fig.live img { border-color: #C7D2FE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<a class="home-link-fab" href="index.html">← Kooistra 內分泌</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← Kooistra 小動物內分泌學研討會</a>
+  <div class="logo">
+    <h2>07｜貓糖尿病：診斷與治療</h2>
+    <p>Diagnosis and treatment of diabetes mellitus in cats｜2026-11-30 13:30–15:00｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">場次資訊</a>
+    <a href="#s1">1. 病例與診斷</a>
+    <a href="#s2">2. 病因與肢端肥大</a>
+    <a href="#s3">3. 診斷計畫與治療目標</a>
+    <a href="#s4">4. 非胰島素的治療選項</a>
+    <a href="#s5">5. 胰島素治療</a>
+    <a href="#s6">6. 居家監測與血糖曲線判讀</a>
+    <a href="#s7">7. 預後與胰島素的缺點</a>
+  </nav>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <div class="page-header">
+    <h1>貓糖尿病：診斷與治療</h1>
+    <p>Diagnosis and treatment of diabetes mellitus in cats｜講者：Prof. Hans S. Kooistra（DVM, PhD, Dipl. ECVIM-CA；荷蘭烏特勒支大學伴侶動物內科）</p>
+    <p>2026-11-30 13:30–15:00｜中華民國獸醫內科醫學會 2026 年第四次研討會（與台灣貓科醫學會合辦）</p>
+    <div class="tags">
+      <span class="tag">貓糖尿病</span><span class="tag">緊迫性高血糖</span><span class="tag">果糖胺</span><span class="tag">肢端肥大 IGF-1</span><span class="tag">低醣高蛋白罐頭</span><span class="tag">ProZinc</span><span class="tag">glargine</span><span class="tag">CGM</span><span class="tag">緩解</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 講義</span> 講義投影片（翻譯／解釋）
+    <span class="src src-hand">✍️ 筆記</span> 你的課堂筆記
+    <span class="src src-rec">🎤 錄音</span> 講者口述
+    <span class="src src-add">💡 補充</span> 整理者補充（教科書知識，非講者內容）
+    <br><span class="muted">課前講義版：講義（6 張／頁）裡本場所有投影片依序放入並逐張翻譯；上課後可再補 ✍️ 筆記與 🎤 錄音。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li>小心<strong>緊迫性高血糖</strong>：診斷靠<strong>持續高血糖＋臨床症狀＋果糖胺升高</strong>；多數有糖尿（飼主可在家收尿排除）</li>
+      <li>病因：類第二型（最常見）、類第一型、藥物（<strong>黃體素、類固醇</strong>）、<strong>肢端肥大（高生長激素症）</strong>、脂肪肝、皮質醇增多、胰臟癌／胰臟炎、發炎</li>
+      <li>肢端肥大<strong>不罕見</strong>：荷蘭控制良好的 DM 貓 <strong>20%</strong>、瑞士 14% 的 <strong>IGF-1 &gt;1000 µg/L</strong>；未治療的 DM 貓 IGF-1 可能偏低（需要胰島素才能產生）；治療可做<strong>腦下垂體切除</strong></li>
+      <li>治療目標要<strong>務實</strong>：消除症狀、預防併發症、<strong>可能的話緩解</strong>、避免低血糖與酮酸中毒、<strong>飼主和貓的生活品質</strong></li>
+      <li>口服藥（glipizide、metformin）效果多半不好，glipizide 還會<strong>促進類澱粉</strong>；acarbose 12.5 mg BID 隨餐</li>
+      <li>降低阻抗：<strong>多活動（雷射筆）、減重（小心脂肪肝）</strong>；<strong>低醣高蛋白罐頭</strong>；高血脂可加 <strong>fenofibrate 5–10 mg/kg SID</strong></li>
+      <li>儘早開始胰島素（解除葡萄糖毒性）；<strong>第一週只監測防低血糖</strong>，1–2 週後才開始調整</li>
+      <li>起始：血糖 <strong>&lt;20 mmol/L → ¼ IU/kg BID</strong>；<strong>≥20 → ½ IU/kg BID</strong>；早晚劑量分開調：最低血糖 &lt;5 減 ½ IU、5–9 不變、&gt;9 加 ½ IU</li>
+      <li>控制好時約 <strong>25% 緩解</strong>（荷蘭）；肢端肥大或 Cushing's 治好後也可能緩解（和狗不同）</li>
+      <li>胰島素的缺點：每天兩針、<strong>40% 曾低血糖</strong>、需密集監測、<strong>30% 一年內安樂死</strong></li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0e7ff">🎯</div>
+      <h2>場次資訊</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p68-2.jpg" alt="投影片 1：封面：Diagnosis and Treatment of Diabetes Mellitus in Cats" loading="lazy"><figcaption>📄 投影片 1｜封面：Diagnosis and Treatment of Diabetes Mellitus in Cats</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 講題：貓糖尿病的診斷與治療。講者 Prof. Hans S. Kooistra。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">🔬</div>
+      <h2>1. 病例與診斷</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p68-3.jpg" alt="投影片 2：病例：8 歲去勢公貓" loading="lazy"><figcaption>📄 投影片 2｜病例：8 歲去勢公貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 問題：多尿多渴、<strong>精神沉鬱</strong>。</li>
+<li><span class="src src-slide">📄</span> 發現：體重減輕、<strong>糖尿 +++</strong>、血糖 <strong>16 mmol/L</strong>（參考 3.9–5.0）。</li>
+</ul>
+<figure class="fig"><img src="photos/p68-4.jpg" alt="投影片 3：（鑑別）診斷？？" loading="lazy"><figcaption>📄 投影片 3｜（鑑別）診斷？？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 鑑別診斷有哪些？</li>
+</ul>
+<figure class="fig"><img src="photos/p68-5.jpg" alt="投影片 4：診斷：小心緊迫性高血糖" loading="lazy"><figcaption>📄 投影片 4｜診斷：小心緊迫性高血糖</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>小心：緊迫性高血糖</strong>。</li>
+<li><span class="src src-slide">📄</span> 多數病例有<strong>糖尿</strong>（飼主可以<strong>在家收集尿液</strong>來排除 DM）。</li>
+<li><span class="src src-slide">📄</span> 診斷依據：<strong>持續高血糖</strong>、<strong>有臨床症狀</strong>、<strong>血漿果糖胺升高</strong>。</li>
+<li><span class="src src-add">💡</span> 貓在醫院緊迫可讓血糖短暫超過腎閾值；在家用貓砂試紙或非吸水貓砂收尿測糖，最不受緊迫影響。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">🧬</div>
+      <h2>2. 病因與肢端肥大</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p68-6.jpg" alt="投影片 5：貓糖尿病的病因？" loading="lazy"><figcaption>📄 投影片 5｜貓糖尿病的病因？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 貓的 DM 由哪些原因造成？</li>
+</ul>
+<figure class="fig"><img src="photos/p69-1.jpg" alt="投影片 6：貓糖尿病的病因" loading="lazy"><figcaption>📄 投影片 6｜貓糖尿病的病因</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>第二型</strong>（最常見）、第一型。</li>
+<li><span class="src src-slide">📄</span> 其他特定型：</li>
+<li>藥物：<strong>黃體素</strong>、<strong>皮質類固醇</strong>。</li>
+<li>特定疾病：<strong>高生長激素症（肢端肥大）</strong>、脂肪肝（因或果？？）、（皮質醇增多）、甲亢？、胰臟腺癌／胰臟炎、發炎。</li>
+</ul>
+<figure class="fig"><img src="photos/p69-2.jpg" alt="投影片 7：Q9：怎麼診斷貓肢端肥大？治療選項？" loading="lazy"><figcaption>📄 投影片 7｜Q9：怎麼診斷貓肢端肥大？治療選項？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 小考第 9 題：怎麼診斷肢端肥大？有哪些治療？</li>
+</ul>
+<figure class="fig"><img src="photos/p69-3.jpg" alt="投影片 8：肢端肥大的貓" loading="lazy"><figcaption>📄 投影片 8｜肢端肥大的貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 肢端肥大貓：頭大、下巴突出。</li>
+</ul>
+<figure class="fig"><img src="photos/p69-4.jpg" alt="投影片 9：「肢端肥大」的貓" loading="lazy"><figcaption>📄 投影片 9｜「肢端肥大」的貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 頭臉變寬、體型變大；常見<strong>體重增加</strong>（和一般 DM 貓體重減輕相反）、需要很高劑量胰島素。</li>
+</ul>
+<figure class="fig"><img src="photos/p69-5.jpg" alt="投影片 10：GH 與 IGF-1 的作用" loading="lazy"><figcaption>📄 投影片 10｜GH 與 IGF-1 的作用</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 下視丘 GHRH（+）／體抑素（−）→ 腦下垂體 <strong>GH</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>直接作用</strong>：<strong>拮抗胰島素</strong>、脂肪分解、<strong>高血糖</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>間接作用（經肝臟 IGF-1）</strong>：蛋白合成、軟骨生成、生長。</li>
+</ul>
+<figure class="fig"><img src="photos/p69-6.jpg" alt="投影片 11：診斷：血漿 GH 升高" loading="lazy"><figcaption>📄 投影片 11｜診斷：血漿 GH 升高</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 血漿 GH 升高：要考慮 GH 是<strong>脈衝式分泌</strong>；需<strong>貓專用 GH 檢測</strong>；GH &gt;6 µg/L。</li>
+</ul>
+<figure class="fig"><img src="photos/p70-1.jpg" alt="投影片 12：診斷：IGF-1 &gt;1000 µg/L" loading="lazy"><figcaption>📄 投影片 12｜診斷：IGF-1 &gt;1000 µg/L</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 血漿 <strong>IGF-1 &gt;1000 µg/L</strong>：可用人用（異種）試劑測。</li>
+<li><span class="src src-slide">📄</span> 肢端肥大與非肢端肥大貓<strong>有少許重疊</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>產生 IGF-1 需要胰島素</strong>：未治療的 DM 貓 IGF-1 可能相對偏低（Alt 2007）。</li>
+<li><span class="src src-add">💡</span> 實務：開始胰島素治療 6–8 週後再測 IGF-1 較準；陽性再做腦下垂體 CT/MRI。</li>
+</ul>
+<figure class="fig"><img src="photos/p70-2.jpg" alt="投影片 13：CT：腦下垂體腫瘤" loading="lazy"><figcaption>📄 投影片 13｜CT：腦下垂體腫瘤</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 電腦斷層：腦下垂體腫大。</li>
+</ul>
+<figure class="fig"><img src="photos/p70-3.jpg" alt="投影片 14：高生長激素症：真的罕見嗎？？" loading="lazy"><figcaption>📄 投影片 14｜高生長激素症：真的罕見嗎？？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 荷蘭 125 隻<strong>控制良好</strong>的 DM 貓：<strong>20%</strong> IGF-1 &gt;1000 µg/L（正常 &lt;443）。</li>
+<li><span class="src src-slide">📄</span> 瑞士 100 隻：<strong>14%</strong> IGF-1 &gt;1000 µg/L。</li>
+<li><span class="src src-add">💡</span> 英國的研究甚至在 DM 貓中篩出約 1/4 有高生長激素症，所以每隻 DM 貓都值得測 IGF-1。</li>
+</ul>
+<figure class="fig"><img src="photos/p70-4.jpg" alt="投影片 15：腦下垂體切除（術前 CT）" loading="lazy"><figcaption>📄 投影片 15｜腦下垂體切除（術前 CT）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 腦下垂體切除：術前 CT 標示腫瘤（黃圈）。</li>
+</ul>
+<figure class="fig"><img src="photos/p70-5.jpg" alt="投影片 16：腦下垂體切除（術後 CT）" loading="lazy"><figcaption>📄 投影片 16｜腦下垂體切除（術後 CT）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 術後 CT：腫瘤已移除（箭頭）。</li>
+<li><span class="src src-add">💡</span> 腦下垂體切除後多數貓 DM 可緩解；其他選擇：放射治療、pasireotide（體抑素類似物）、cabergoline，或單純高劑量胰島素控制。</li>
+</ul>
+<figure class="fig"><img src="photos/p70-6.jpg" alt="投影片 17：皮質醇增多症的貓" loading="lazy"><figcaption>📄 投影片 17｜皮質醇增多症的貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 貓 Cushing's：多數同時有 DM。</li>
+</ul>
+<figure class="fig"><img src="photos/p71-1.jpg" alt="投影片 18：「脆弱皮膚」的貓" loading="lazy"><figcaption>📄 投影片 18｜「脆弱皮膚」的貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 貓 Cushing's 典型的<strong>皮膚脆弱症候群</strong>：皮膚很薄、一碰就撕裂。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">📋</div>
+      <h2>3. 診斷計畫與治療目標</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p71-2.jpg" alt="投影片 19：診斷計畫" loading="lazy"><figcaption>📄 投影片 19｜診斷計畫</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 理學檢查（例如<strong>牙齦炎</strong>？——慢性發炎會造成胰島素阻抗）。</li>
+<li><span class="src src-slide">📄</span> 檢驗：靜脈血糖（禁食！？）、BUN/Cre、電解質、<strong>果糖胺</strong>、尿沉渣（與<strong>尿液培養</strong>）。</li>
+<li><span class="src src-slide">📄</span> <strong>腹部超音波</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>找病因</strong>：肥胖、不活動、第三型（如 GH 過多、發炎）。</li>
+</ul>
+<figure class="fig"><img src="photos/p71-3.jpg" alt="投影片 20：治療目標要務實" loading="lazy"><figcaption>📄 投影片 20｜治療目標要務實</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 消除 DM 的臨床症狀。</li>
+<li><span class="src src-slide">📄</span> 預防長期併發症。</li>
+<li><span class="src src-slide">📄</span> <strong>可能的話：緩解</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>避免低血糖</strong>、<strong>避免酮酸中毒</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>飼主和貓都有好的生活品質</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">💊</div>
+      <h2>4. 非胰島素的治療選項</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p71-4.jpg" alt="投影片 21：貓 DM 的治療選項" loading="lazy"><figcaption>📄 投影片 21｜貓 DM 的治療選項</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 接下來逐一看各種治療選項。</li>
+</ul>
+<figure class="fig"><img src="photos/p71-5.jpg" alt="投影片 22：選項（1）：刺激胰島素分泌（磺醯尿素）" loading="lazy"><figcaption>📄 投影片 22｜選項（1）：刺激胰島素分泌（磺醯尿素）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>Glipizide</strong>：促進釋放已合成的胰島素 → <strong>需要有功能的 β 細胞</strong>。</li>
+<li><span class="src src-slide">📄</span> Glyburide：也增加周邊葡萄糖利用。</li>
+<li><span class="src src-slide">📄</span> <strong>注意</strong>：常常無效、<strong>緩解機會較低</strong>、而且<strong>促進類澱粉形成</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p71-6.jpg" alt="投影片 23：選項（2）：其他降血糖藥" loading="lazy"><figcaption>📄 投影片 23｜選項（2）：其他降血糖藥</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>Metformin</strong>：抑制肝臟釋出葡萄糖（在貓<strong>效果令人失望</strong>）。</li>
+<li><span class="src src-slide">📄</span> <strong>Acarbose（Precose）</strong>：α-葡萄糖苷酶抑制劑，減少腸道吸收葡萄糖，<strong>12.5 mg BID 隨餐</strong>（可能軟便）。</li>
+<li><span class="src src-slide">📄</span> 釩／鉻。</li>
+</ul>
+<figure class="fig"><img src="photos/p72-1.jpg" alt="投影片 24：你試過餵貓吃藥嗎？" loading="lazy"><figcaption>📄 投影片 24｜你試過餵貓吃藥嗎？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 漫畫：餵貓吃藥的慘況——口服藥對飼主很難。</li>
+</ul>
+<figure class="fig"><img src="photos/p72-2.jpg" alt="投影片 25：選項（3）：降低胰島素阻抗" loading="lazy"><figcaption>📄 投影片 25｜選項（3）：降低胰島素阻抗</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>增加活動</strong>（雷射筆）。</li>
+<li><span class="src src-slide">📄</span> <strong>減重</strong>——<strong>小心脂肪肝</strong>。</li>
+<li><span class="src src-slide">📄</span> Thiazolidinediones（在人可增加胰島素敏感度）。</li>
+</ul>
+<figure class="fig"><img src="photos/p72-3.jpg" alt="投影片 26：漫畫：醫生說他需要多活動" loading="lazy"><figcaption>📄 投影片 26｜漫畫：醫生說他需要多活動</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 「醫生說他需要多活動，所以我一週把遙控器藏三次。」</li>
+</ul>
+<figure class="fig"><img src="photos/p72-4.jpg" alt="投影片 27：貓轉呼拉圈" loading="lazy"><figcaption>📄 投影片 27｜貓轉呼拉圈</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 活動量很重要。</li>
+</ul>
+<figure class="fig"><img src="photos/p72-5.jpg" alt="投影片 28：選項（4）：飲食" loading="lazy"><figcaption>📄 投影片 28｜選項（4）：飲食</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>低醣／高蛋白罐頭</strong>：Frank 2001、Bennett 2001 顯示血糖控制改善、每日胰島素需求下降，數隻貓可停用胰島素。</li>
+<li><span class="src src-slide">📄</span> 纖維。</li>
+<li><span class="src src-slide">📄</span> 複合碳水化合物、避免單糖。</li>
+<li><span class="src src-slide">📄</span> <strong>適口性與接受度是關鍵</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p72-6.jpg" alt="投影片 29：減少醣類吸收的四個方法" loading="lazy"><figcaption>📄 投影片 29｜減少醣類吸收的四個方法</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>限制醣類</strong>、<strong>纖維抑制腸道葡萄糖吸收</strong>、<strong>高蛋白低醣飲食</strong>、<strong>acarbose 抑制澱粉消化</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p73-1.jpg" alt="投影片 30：選項（5）：Fenofibrate" loading="lazy"><figcaption>📄 投影片 30｜選項（5）：Fenofibrate</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 特別適合<strong>高血脂</strong>的動物。</li>
+<li><span class="src src-slide">📄</span> DM 與<strong>腸道屏障功能異常</strong>有關，可能造成發炎；fenofibrate 改善腸道屏障、降低高血脂。</li>
+<li><span class="src src-slide">📄</span> 起始 <strong>5–10 mg/kg SID</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p73-2.jpg" alt="投影片 31：未來選項：腸泌素 GLP-1" loading="lazy"><figcaption>📄 投影片 31｜未來選項：腸泌素 GLP-1</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>GLP-1 類似物</strong>（例如 Ozempic®）：<strong>只在高血糖時</strong>增加胰島素分泌（<strong>不會低血糖</strong>）。</li>
+<li><span class="src src-slide">📄</span> 造成體重減輕（延緩胃排空、減少進食）。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#ede9fe">💉</div>
+      <h2>5. 胰島素治療</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p73-3.jpg" alt="投影片 32：該選哪一種胰島素？" loading="lazy"><figcaption>📄 投影片 32｜該選哪一種胰島素？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 選胰島素要考慮：病理生理、飲食、胰島素藥理、配合度、監測策略、個別化目標。</li>
+</ul>
+<figure class="fig"><img src="photos/p73-4.jpg" alt="投影片 33：胰島素補充" loading="lazy"><figcaption>📄 投影片 33｜胰島素補充</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>Caninsulin® 與 ProZinc®</strong> 有登記可用於貓 DM；<strong>ProZinc® 作用時間比 Caninsulin® 長</strong>。</li>
+<li><span class="src src-slide">📄</span> 替代：<strong>Lantus（glargine 100）、Toujeo（glargine 300）</strong>：通常都要<strong>每天兩次</strong>（人用胰島素類似物）。</li>
+</ul>
+<figure class="fig"><img src="photos/p73-5.jpg" alt="投影片 34：葡萄糖毒性與脂毒性：要早點開始胰島素" loading="lazy"><figcaption>📄 投影片 34｜葡萄糖毒性與脂毒性：要早點開始胰島素</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 長期高血糖、高血脂 → <strong>β 細胞功能下降</strong> → 胰島素分泌更少。</li>
+<li><span class="src src-slide">📄</span> <strong>非常重要：儘早開始胰島素</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>第一週只測血糖防低血糖</strong>；<strong>1–2 週後才開始調整劑量</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p73-6.jpg" alt="投影片 35：用 ProZinc® 治療" loading="lazy"><figcaption>📄 投影片 35｜用 ProZinc® 治療</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 以下以 ProZinc® 為例。</li>
+</ul>
+<figure class="fig"><img src="photos/p74-1.jpg" alt="投影片 36：胰島素起始劑量" loading="lazy"><figcaption>📄 投影片 36｜胰島素起始劑量</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>每天兩次</strong>。</li>
+<li><span class="src src-slide">📄</span> 起始劑量依<strong>血糖與體重</strong>：</li>
+<li>血糖 <strong>&lt;20 mmol/L：¼ IU/kg BID</strong>。</li>
+<li>血糖 <strong>≥20 mmol/L：½ IU/kg BID</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>跟飼主說明清楚！！！</strong></li>
+</ul>
+<figure class="fig"><img src="photos/p74-2.jpg" alt="投影片 37：調整劑量" loading="lazy"><figcaption>📄 投影片 37｜調整劑量</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>早上和晚上的劑量分開調整</strong>。</li>
+<li><span class="src src-slide">📄</span> 依<strong>（最低）血糖</strong>調整：</li>
+<li><strong>&lt;5 mmol/L</strong>：減 ½ IU。</li>
+<li><strong>5–9 mmol/L</strong>：維持。</li>
+<li><strong>&gt;9 mmol/L</strong>：加 ½ IU。</li>
+<li><span class="src src-slide">📄</span> 監測：血糖、果糖胺、<strong>FreeStyle Libre</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p74-3.jpg" alt="投影片 38：控制不良的原因" loading="lazy"><figcaption>📄 投影片 38｜控制不良的原因</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 胰島素阻抗、胰島素作用時間不同、<strong>Somogyi 效應</strong>、飼主問題 → <strong>做血糖曲線，用 FSL！！</strong></li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef9c3">📈</div>
+      <h2>6. 居家監測與血糖曲線判讀</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p74-4.jpg" alt="投影片 39：居家測血糖（耳緣採血）" loading="lazy"><figcaption>📄 投影片 39｜居家測血糖（耳緣採血）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 飼主在家用血糖機從耳緣採血測。</li>
+</ul>
+<figure class="fig"><img src="photos/p74-5.jpg" alt="投影片 40：居家監測" loading="lazy"><figcaption>📄 投影片 40｜居家監測</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 飼主連續採靜脈或<strong>耳緣血</strong>；容易。</li>
+<li><span class="src src-slide">📄</span> 把結果給獸醫，由獸醫調整治療。</li>
+<li><span class="src src-slide">📄</span> <strong>減少住院、花費與緊迫</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>不是每位飼主都適合！！</strong></li>
+</ul>
+<figure class="fig"><img src="photos/p74-6.jpg" alt="投影片 41：居家：連續血糖監測" loading="lazy"><figcaption>📄 投影片 41｜居家：連續血糖監測</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 連續血糖監測（CGM）。</li>
+</ul>
+<figure class="fig"><img src="photos/p75-1.jpg" alt="投影片 42：FreeStyle Libre 報表：怎麼看" loading="lazy"><figcaption>📄 投影片 42｜FreeStyle Libre 報表：怎麼看</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 每日報表：藍線是血糖、灰帶是目標範圍；紅色格＝低血糖，橘色格＝高血糖（&gt;250 mg/dL）。</li>
+</ul>
+<figure class="fig"><img src="photos/p75-2.jpg" alt="投影片 43：圖例：低血糖、高血糖標示" loading="lazy"><figcaption>📄 投影片 43｜圖例：低血糖、高血糖標示</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 注意圖例：紅色是低血糖、橘色是高血糖。</li>
+</ul>
+<figure class="fig"><img src="photos/p75-3.jpg" alt="投影片 44：圖例：注射與進食紀錄" loading="lazy"><figcaption>📄 投影片 44｜圖例：注射與進食紀錄</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 綠色框：胰島素注射（2.0 u）與餵食（100 g）記錄點，對照血糖變化。</li>
+<li><span class="src src-add">💡</span> CGM 在貓有時讀值偏低（尤其低血糖範圍），重要決策前可用血糖機確認。</li>
+</ul>
+<figure class="fig"><img src="photos/p75-4.jpg" alt="投影片 45：控制良好的典型曲線" loading="lazy"><figcaption>📄 投影片 45｜控制良好的典型曲線</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>控制良好</strong>的病例：豬 lente 胰島素 0.5 IU/kg BID＋市售飼料，血糖大多在目標範圍內。</li>
+</ul>
+<figure class="fig"><img src="photos/p75-5.jpg" alt="投影片 46：有低血糖的曲線" loading="lazy"><figcaption>📄 投影片 46｜有低血糖的曲線</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 上：<strong>13:00–19:00 低血糖</strong>。</li>
+<li><span class="src src-slide">📄</span> 下：12:00–14:00 輕度低血糖，<strong>餵食後改善</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p75-6.jpg" alt="投影片 47：餵食與胰島素的配合" loading="lazy"><figcaption>📄 投影片 47｜餵食與胰島素的配合</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>低醣高蛋白罐頭</strong>，可加 acarbose（Glucobay®）。</li>
+<li><span class="src src-slide">📄</span> 否則：第 1 餐在胰島素前、第 2 餐約 4.5 小時後；<strong>一天 4 餐</strong>，每餐<strong>同量同成分</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>任食（ad libitum）</strong>也可以：當貓一天吃很多小餐、而且不會變胖時。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">✅</div>
+      <h2>7. 預後與胰島素的缺點</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p76-1.jpg" alt="投影片 48：預後" loading="lazy"><figcaption>📄 投影片 48｜預後</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 控制成功：<strong>預後相當好</strong>。</li>
+<li><span class="src src-slide">📄</span> 少數貓控制不好 → 預後差。</li>
+<li><span class="src src-slide">📄</span> 控制良好時<strong>可能緩解</strong>（荷蘭約 <strong>25%</strong>）。</li>
+<li><span class="src src-slide">📄</span> 治療「肢端肥大」或皮質醇增多後，<strong>DM 也可能緩解</strong>（和狗不同）。</li>
+</ul>
+<figure class="fig"><img src="photos/p76-2.jpg" alt="投影片 49：Q10：貓用胰島素的缺點？" loading="lazy"><figcaption>📄 投影片 49｜Q10：貓用胰島素的缺點？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 小考第 10 題。</li>
+</ul>
+<figure class="fig"><img src="photos/p76-3.jpg" alt="投影片 50：貓用胰島素治療的缺點" loading="lazy"><figcaption>📄 投影片 50｜貓用胰島素治療的缺點</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> （通常）<strong>每天兩次皮下注射</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>低血糖風險（40% 的貓）</strong>。</li>
+<li><span class="src src-slide">📄</span> 血糖控制不佳。</li>
+<li><span class="src src-slide">📄</span> 需要<strong>密集監測</strong>血糖。</li>
+<li><span class="src src-slide">📄</span> <strong>30% 的貓在診斷後一年內被安樂死</strong>（費用、併發疾病、年紀、貓與飼主的生活品質、沒反應等）。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="next-up">
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=2"></script>
+</body>
+</html>
