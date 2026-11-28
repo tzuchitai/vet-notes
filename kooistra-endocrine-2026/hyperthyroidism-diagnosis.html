@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貓甲狀腺機能亢進：診斷｜Kooistra 小動物內分泌學研討會</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('kooistraEndoGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #4338CA;
+    --primary-light: #E0E7FF;
+    --secondary: #0891b2;
+    --accent: #4338ca;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #1E1B4B;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #A5B4FC; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #312E81;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #A5B4FC; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #A5B4FC;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #312E81;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #8B8FC7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #312E81 0%, #4338CA 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  h3.sub { font-size: 15px; font-weight: 700; color: var(--primary); margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--primary-light); }
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #1E1B4B; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #312E81; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #fce7f3; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #C7D2FE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #eef2ff; }
+</style>
+</head>
+<style>
+  .fig.live img { border-color: #C7D2FE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<a class="home-link-fab" href="index.html">← Kooistra 內分泌</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← Kooistra 小動物內分泌學研討會</a>
+  <div class="logo">
+    <h2>02｜貓甲狀腺機能亢進：診斷</h2>
+    <p>Diagnosis of hyperthyroidism in cats｜2026-11-29 11:00–12:30｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">場次資訊</a>
+    <a href="#s1">1. 解剖、生理與犬貓比較</a>
+    <a href="#s2">2. 體重減輕（但食慾好）的鑑別</a>
+    <a href="#s3">3. 病理與致病機轉</a>
+    <a href="#s4">4. 臨床診斷與頸部觸診</a>
+    <a href="#s5">5. 甲狀腺素檢驗</a>
+    <a href="#s6">6. 複雜病例：T4 正常但仍懷疑</a>
+    <a href="#s7">7. T3 抑制試驗</a>
+    <a href="#s8">8. 甲狀腺閃爍掃描</a>
+    <a href="#s9">9. 甲亢貓還要檢查什麼</a>
+    <a href="#s10">10. 插曲：甲亢與高血壓有關嗎？</a>
+    <a href="#s11">11. 甲亢會遮蔽腎功能不全</a>
+  </nav>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <div class="page-header">
+    <h1>貓甲狀腺機能亢進：診斷</h1>
+    <p>Diagnosis of hyperthyroidism in cats｜講者：Prof. Hans S. Kooistra（DVM, PhD, Dipl. ECVIM-CA；荷蘭烏特勒支大學伴侶動物內科）</p>
+    <p>2026-11-29 11:00–12:30｜中華民國獸醫內科醫學會 2026 年第四次研討會（與台灣貓科醫學會合辦）</p>
+    <div class="tags">
+      <span class="tag">貓甲亢</span><span class="tag">T4</span><span class="tag">fT4</span><span class="tag">TSH</span><span class="tag">T3 抑制試驗</span><span class="tag">閃爍掃描</span><span class="tag">頸部觸診</span><span class="tag">高血壓</span><span class="tag">腎功能</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 講義</span> 講義投影片（翻譯／解釋）
+    <span class="src src-hand">✍️ 筆記</span> 你的課堂筆記
+    <span class="src src-rec">🎤 錄音</span> 講者口述
+    <span class="src src-add">💡 補充</span> 整理者補充（教科書知識，非講者內容）
+    <br><span class="muted">課前講義版：講義（6 張／頁）裡本場所有投影片依序放入並逐張翻譯；上課後可再補 ✍️ 筆記與 🎤 錄音。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li>甲亢是貓<strong>最常見的內分泌病</strong>，歐美老貓約 10%；最常見症狀＝<strong>吃很多仍體重減輕</strong></li>
+      <li>貓甲狀腺腫瘤 <strong>70% 雙側、&lt;5% 惡性、95% 伴甲亢</strong>；狗則相反（&gt;90% 惡性、只有 15% 甲亢）</li>
+      <li>正常甲狀腺<strong>摸不到</strong>；90% 甲亢貓頸部可摸到結節（「blip」）</li>
+      <li><strong>Total T4</strong>：敏感度約 90%、特異度 &gt;97%，是首選；T3 敏感度只有 70%，很少需要</li>
+      <li>T4 在參考範圍但仍懷疑：<strong>重測 T4、TSH、fT4（平衡透析）、頸部 FNAB、T3 抑制試驗、99mTc 閃爍掃描</strong></li>
+      <li><strong>TSH 測得到 → 幾乎排除甲亢</strong>；但健康貓 TSH 也常低於偵測極限</li>
+      <li><strong>fT4 較敏感但較不特異</strong>：生病但甲狀腺正常的貓可能升高，只在 TT4 正常且懷疑非甲狀腺疾病時用</li>
+      <li>T3 抑制試驗：T3 25 µg q8h × 3 天，<strong>T4 明顯下降 → 排除甲亢</strong></li>
+      <li>甲亢貓還要驗<strong>腎功能（甲亢會遮蔽 CKD）、鈉鉀、肝指數、血壓、尿液培養（12% UTI）</strong></li>
+      <li>插曲：<strong>沒有證據顯示甲亢會造成高血壓</strong>；測到高血壓要想白袍效應，或併發 CKD／原發性醛固酮增多症</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0e7ff">🎯</div>
+      <h2>場次資訊</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p18-1.jpg" alt="投影片 1：封面：Diagnosis of hyperthyroidism in cats" loading="lazy"><figcaption>📄 投影片 1｜封面：Diagnosis of hyperthyroidism in cats</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 講題：貓甲狀腺機能亢進的診斷。講者 Hans S. Kooistra。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">🦋</div>
+      <h2>1. 解剖、生理與犬貓比較</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p18-2.jpg" alt="投影片 2：Thyroids and parathyroids：正常甲狀腺摸不到" loading="lazy"><figcaption>📄 投影片 2｜Thyroids and parathyroids：正常甲狀腺摸不到</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 甲狀腺與副甲狀腺的位置；<strong>正常的（副）甲狀腺是摸不到的！！</strong></li>
+</ul>
+<figure class="fig"><img src="photos/p18-3.jpg" alt="投影片 3：下視丘–腦下垂體–甲狀腺軸" loading="lazy"><figcaption>📄 投影片 3｜下視丘–腦下垂體–甲狀腺軸</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> TRH（+）、體抑素（−）→ 腦下垂體 <strong>TSH</strong> → 甲狀腺分泌 <strong>T4</strong>（主要）與少量 T3。</li>
+<li><span class="src src-slide">📄</span> T4 在肝、腎等組織<strong>脫碘轉成活性 T3</strong>（甲狀腺外轉換）；T3／T4 對腦下垂體<strong>負回饋</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p18-4.jpg" alt="投影片 4：Thyroid tumors：犬 vs 貓" loading="lazy"><figcaption>📄 投影片 4｜Thyroid tumors：犬 vs 貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>狗</strong>：10% 雙側、<strong>&gt;90% 惡性</strong>、只有 15% 有甲亢。</li>
+<li><span class="src src-slide">📄</span> <strong>貓</strong>：<strong>70% 雙側</strong>、<strong>&lt;5% 惡性</strong>、<strong>95% 有甲亢</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p18-5.jpg" alt="投影片 5：甲亢的症狀頻率：犬 vs 貓" loading="lazy"><figcaption>📄 投影片 5｜甲亢的症狀頻率：犬 vs 貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 狗：<strong>100% 多尿多渴</strong>、75% 體重減輕、60% 多食。</li>
+<li><span class="src src-slide">📄</span> 貓：50% 多尿多渴、<strong>95% 體重減輕</strong>、75% 多食。</li>
+</ul>
+<figure class="fig"><img src="photos/p18-6.jpg" alt="投影片 6：Thyroid tumors in cats：甲亢貓外觀" loading="lazy"><figcaption>📄 投影片 6｜Thyroid tumors in cats：甲亢貓外觀</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 甲亢貓：消瘦、眼神警覺。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">⚖️</div>
+      <h2>2. 體重減輕（但食慾好）的鑑別</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p19-1.jpg" alt="投影片 7：Introduction：最常見的貓內分泌病" loading="lazy"><figcaption>📄 投影片 7｜Introduction：最常見的貓內分泌病</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 約 50 年前（Peterson 1979）首次報告；現在是<strong>貓最常見的內分泌疾病</strong>，歐美老年貓盛行率約 <strong>10%</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>最常見症狀：體重減輕</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p19-2.jpg" alt="投影片 8：體重減輕：攝取不足 vs 能量消耗增加（1）" loading="lazy"><figcaption>📄 投影片 8｜體重減輕：攝取不足 vs 能量消耗增加（1）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>攝取</strong>：吃不夠、嘔吐／逆流、消化不良／吸收不良。</li>
+<li><span class="src src-slide">📄</span> <strong>能量消耗↑</strong>：<strong>甲亢</strong>、運動增加（心衰竭）、懷孕／泌乳。</li>
+</ul>
+<figure class="fig"><img src="photos/p19-3.jpg" alt="投影片 9：體重減輕：能量消耗增加（2）與能量流失" loading="lazy"><figcaption>📄 投影片 9｜體重減輕：能量消耗增加（2）與能量流失</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 能量消耗↑：腫瘤、發炎性疾病。</li>
+<li><span class="src src-slide">📄</span> <strong>能量流失</strong>：糖尿（DM）、蛋白流失性腸病、蛋白尿（腎絲球病）。</li>
+</ul>
+<figure class="fig"><img src="photos/p19-4.jpg" alt="投影片 10：最重要的鑑別診斷" loading="lazy"><figcaption>📄 投影片 10｜最重要的鑑別診斷</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>甲亢、糖尿病、EPI（外分泌胰臟功能不全）、腸病、惡性淋巴瘤、心肌病</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">🧬</div>
+      <h2>3. 病理與致病機轉</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p19-5.jpg" alt="投影片 11：進行性疾病：&gt;95% 良性增生／腺瘤" loading="lazy"><figcaption>📄 投影片 11｜進行性疾病：&gt;95% 良性增生／腺瘤</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>進行性疾病</strong>：從亞臨床期進展到明顯甲亢。</li>
+<li><span class="src src-slide">📄</span> <strong>&gt;95% 為增生性甲狀腺結節 → 腺瘤（腺瘤樣增生）</strong>；<strong>&lt;5% 為癌</strong>（要靠組織學判定！）。</li>
+<li><span class="src src-slide">📄</span> 貓的甲狀腺腫瘤通常會<strong>分泌過多甲狀腺素</strong>，即伴隨（亞臨床或明顯）甲亢。</li>
+</ul>
+<figure class="fig"><img src="photos/p19-6.jpg" alt="投影片 12：致病機轉仍不清楚：風險因子" loading="lazy"><figcaption>📄 投影片 12｜致病機轉仍不清楚：風險因子</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 研究過的因素：免疫、感染、飲食、環境、遺傳、甲狀腺干擾物（如<strong>雙酚 A</strong>）；另外貓壽命變長、獸醫與飼主警覺性提高。</li>
+<li><span class="src src-slide">📄</span> 已知風險因子：</li>
+<li><strong>罐頭貓食（魚口味）</strong>：風險增加 2–3 倍。</li>
+<li><strong>使用貓砂、室內飼養</strong>：增加 3 倍。</li>
+<li>抗寄生蟲藥（如有機磷）。</li>
+<li><strong>阻燃劑（PBDEs）</strong>。</li>
+<li>貓食中<strong>長期碘缺乏</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">🩺</div>
+      <h2>4. 臨床診斷與頸部觸診</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p20-1.jpg" alt="投影片 13：Diagnosis：臨床表現、共病、觸診、T4" loading="lazy"><figcaption>📄 投影片 13｜Diagnosis：臨床表現、共病、觸診、T4</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>臨床表現</strong>（年紀、體重減輕、心搏過速等）。</li>
+<li><span class="src src-slide">📄</span> <strong>找共病</strong>（老貓！）。</li>
+<li><span class="src src-slide">📄</span> 頸部可摸到腫塊（單側或雙側）：<strong>90% 甲亢貓頸部摸得到結節（「blip」）</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>血漿 total T4 升高</strong>（free T4 在非甲狀腺疾病時有時也會升高，所以<strong>比 TT4 不特異</strong>）。</li>
+</ul>
+<figure class="fig"><img src="photos/p20-2.jpg" alt="投影片 14：各系統的臨床表現（常見 vs 較少見）" loading="lazy"><figcaption>📄 投影片 14｜各系統的臨床表現（常見 vs 較少見）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>代謝</strong>：食慾增加卻體重減輕｜較少：輕度體溫升高。</li>
+<li><span class="src src-slide">📄</span> <strong>呼吸／心血管</strong>：喘、心搏過速（奔馬律）、心跳「砰砰」、超音波左心室肥厚｜較少：呼吸困難、心雜音、心律不整、充血性心衰竭。</li>
+<li><span class="src src-slide">📄</span> <strong>神經肌肉</strong>：躁動（易怒）｜較少：虛弱、肌肉萎縮。</li>
+<li><span class="src src-slide">📄</span> <strong>腎臟</strong>：多尿（尿比重低）｜較少：BUN、Cre 輕度上升。</li>
+<li><span class="src src-slide">📄</span> <strong>胃腸</strong>：糞便量增加｜較少：下痢、嘔吐（大餐後）。</li>
+<li><span class="src src-slide">📄</span> <strong>毛皮</strong>：被毛蓬亂沒整理。</li>
+<li><span class="src src-slide">📄</span> <strong>血液</strong>：中性球增多、嗜酸球與淋巴球減少（緊迫白血象？）｜較少：血比容上升。</li>
+<li><span class="src src-slide">📄</span> <strong>生化</strong>：<strong>ALT、ALP、LDH 上升</strong>｜較少：高血磷。</li>
+</ul>
+<figure class="fig"><img src="photos/p20-3.jpg" alt="投影片 15：甲亢貓：消瘦、毛髮蓬亂" loading="lazy"><figcaption>📄 投影片 15｜甲亢貓：消瘦、毛髮蓬亂</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 典型甲亢貓：明顯消瘦、肌肉流失。</li>
+</ul>
+<figure class="fig"><img src="photos/p20-4.jpg" alt="投影片 16：Bodhi 2005 vs 2013" loading="lazy"><figcaption>📄 投影片 16｜Bodhi 2005 vs 2013</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 同一隻貓 Bodhi：2005 年正常體態，2013 年甲亢後明顯消瘦。</li>
+</ul>
+<figure class="fig"><img src="photos/p20-5.jpg" alt="投影片 17：甲亢貓：躁動、瞳孔放大" loading="lazy"><figcaption>📄 投影片 17｜甲亢貓：躁動、瞳孔放大</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 躁動、警覺、瞳孔放大。</li>
+</ul>
+<figure class="fig"><img src="photos/p20-6.jpg" alt="投影片 18：甲亢貓：消瘦" loading="lazy"><figcaption>📄 投影片 18｜甲亢貓：消瘦</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 消瘦、駝背。</li>
+</ul>
+<figure class="fig"><img src="photos/p21-1.jpg" alt="投影片 19：甲亢貓：嚴重消瘦、毛髮差" loading="lazy"><figcaption>📄 投影片 19｜甲亢貓：嚴重消瘦、毛髮差</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 嚴重消瘦、肌肉萎縮、被毛差。</li>
+</ul>
+<figure class="fig"><img src="photos/p21-2.jpg" alt="投影片 20：Palpation neck area：頸部觸診" loading="lazy"><figcaption>📄 投影片 20｜Palpation neck area：頸部觸診</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 頸部觸診：貓抬頭，拇指與食指沿氣管兩側從喉頭往胸口滑，感覺有無滑動的小結節。</li>
+<li><span class="src src-add">💡</span> 甲狀腺結節常往下移，可能落到胸腔入口附近，要一路摸到胸骨柄。</li>
+</ul>
+<figure class="fig"><img src="photos/p21-3.jpg" alt="投影片 21：SHIM-RAD 腫瘤" loading="lazy"><figcaption>📄 投影片 21｜SHIM-RAD 腫瘤</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>SHIM-RAD</strong>＝<strong>S</strong>evere hyperthyroidism（T4 &gt;300 nmol/L）、<strong>H</strong>uge tumor volume、<strong>I</strong>ntrathoracic、<strong>M</strong>ultifocal；<strong>R</strong>esistant to <strong>A</strong>nti-thyroid <strong>D</strong>rugs。</li>
+<li><span class="src src-slide">📄</span> 這類腫瘤<strong>是癌的機會較高</strong>；鑑別診斷要想到<strong>甲狀腺囊腫</strong>；可能<strong>壓迫頸部構造</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef9c3">🧪</div>
+      <h2>5. 甲狀腺素檢驗</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p21-4.jpg" alt="投影片 22：Total T4：敏感度約 90%、特異度 &gt;97%" loading="lazy"><figcaption>📄 投影片 22｜Total T4：敏感度約 90%、特異度 &gt;97%</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 部分甲亢貓 TT4 在參考範圍內 → <strong>敏感度約 90%</strong>。</li>
+<li><span class="src src-slide">📄</span> 非甲亢貓極少有 TT4 升高 → <strong>特異度 &gt;97%</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p21-5.jpg" alt="投影片 23：Total T3：很少需要（敏感度約 70%）" loading="lazy"><figcaption>📄 投影片 23｜Total T3：很少需要（敏感度約 70%）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> TT3 <strong>敏感度約 70%</strong>（比 T4 低很多）、特異度 &gt;97% → <strong>很少需要測</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p21-6.jpg" alt="投影片 24：T4 會波動：明顯升高的甲亢貓" loading="lazy"><figcaption>📄 投影片 24｜T4 會波動：明顯升高的甲亢貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 一隻甲亢貓 15 天每日測 T4、T3：<strong>每天波動很大</strong>，但這隻始終高於正常。</li>
+</ul>
+<figure class="fig"><img src="photos/p22-1.jpg" alt="投影片 25：T4 會波動：輕度甲亢貓可落回正常範圍" loading="lazy"><figcaption>📄 投影片 25｜T4 會波動：輕度甲亢貓可落回正常範圍</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 另一隻（輕度）甲亢貓：T4 有好幾天<strong>落在正常範圍內</strong>。</li>
+<li><span class="src src-add">💡</span> 這就是為什麼輕度／早期甲亢可能 T4 正常，要隔 2–4 週重測。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#ede9fe">🔍</div>
+      <h2>6. 複雜病例：T4 正常但仍懷疑</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p22-2.jpg" alt="投影片 26：Diagnosis in complicated cases：可以做的檢查" loading="lazy"><figcaption>📄 投影片 26｜Diagnosis in complicated cases：可以做的檢查</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> T4 在參考範圍，但仍懷疑甲亢 →</li>
+<li><strong>重測 T4</strong>（換不同方法？）</li>
+<li><strong>血漿 TSH</strong></li>
+<li><strong>Free T4</strong></li>
+<li>頸部腫塊 <strong>FNAB</strong></li>
+<li><strong>T3 抑制試驗</strong></li>
+<li>甲狀腺<strong>閃爍掃描（99mTcO4⁻）</strong></li>
+</ul>
+<figure class="fig"><img src="photos/p22-3.jpg" alt="投影片 27：TSH：甲亢貓 vs 正常貓" loading="lazy"><figcaption>📄 投影片 27｜TSH：甲亢貓 vs 正常貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 正常貓：T3/T4 負回饋 → 腦下垂體正常分泌 TSH。</li>
+<li><span class="src src-slide">📄</span> 甲亢貓：大量 T3/T4 強力抑制 → <strong>TSH 很低</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p22-4.jpg" alt="投影片 28：TSH 測定（用犬用 TSH 試劑）" loading="lazy"><figcaption>📄 投影片 28｜TSH 測定（用犬用 TSH 試劑）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>TSH 測得到 → 幾乎可排除貓甲亢</strong>（多數甲亢貓 TSH 低於偵測極限）。</li>
+<li><span class="src src-slide">📄</span> 但<strong>健康貓也常常低於 cTSH 偵測極限</strong> → 測不到不能確診。</li>
+</ul>
+<figure class="fig"><img src="photos/p22-5.jpg" alt="投影片 29：Free T4" loading="lazy"><figcaption>📄 投影片 29｜Free T4</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 要用<strong>平衡透析法</strong>（費時、昂貴）。</li>
+<li><span class="src src-slide">📄</span> <strong>只在 TT4 正常、且懷疑有會降低 T4 與結合蛋白結合的併發疾病時</strong>才測。</li>
+<li><span class="src src-slide">📄</span> 比 TT4 <strong>敏感，但較不特異</strong>（生病但甲狀腺正常的貓可能升高）。</li>
+</ul>
+<div class="alert alert-info"><span class="src src-add">💡</span> 實務：fT4 要和 TT4 一起看；TT4 偏高正常＋fT4 高 → 支持甲亢；TT4 低＋fT4 高 → 較可能是非甲狀腺疾病。</div>
+<figure class="fig"><img src="photos/p22-6.jpg" alt="投影片 30：FNAB 甲狀腺腫瘤（貓）" loading="lazy"><figcaption>📄 投影片 30｜FNAB 甲狀腺腫瘤（貓）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 細針抽吸：成群的甲狀腺濾泡上皮細胞，胞質內有藍黑色顆粒。</li>
+</ul>
+<figure class="fig"><img src="photos/p23-1.jpg" alt="投影片 31：FNAB 甲狀腺癌（貓）" loading="lazy"><figcaption>📄 投影片 31｜FNAB 甲狀腺癌（貓）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 癌：細胞大小不一、核大、多形性。</li>
+<li><span class="src src-add">💡</span> 甲狀腺細胞學很難區分腺瘤與癌，最終仍靠組織病理（包膜／血管侵犯）。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">💊</div>
+      <h2>7. T3 抑制試驗</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p23-2.jpg" alt="投影片 32：T3 suppression test 原理" loading="lazy"><figcaption>📄 投影片 32｜T3 suppression test 原理</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 健康貓給 T3 → 負回饋<strong>抑制 T4 分泌</strong>。</li>
+<li><span class="src src-slide">📄</span> 甲亢貓（自主分泌）→ 給 T3 <strong>對 T4 沒有影響</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p23-3.jpg" alt="投影片 33：示意：正常貓 vs 甲亢貓的 TSH 回饋" loading="lazy"><figcaption>📄 投影片 33｜示意：正常貓 vs 甲亢貓的 TSH 回饋</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 正常貓的 T4 分泌依賴 TSH，可被抑制；甲亢結節自主分泌，不受 TSH 控制。</li>
+</ul>
+<figure class="fig"><img src="photos/p23-4.jpg" alt="投影片 34：怎麼做 T3 抑制試驗" loading="lazy"><figcaption>📄 投影片 34｜怎麼做 T3 抑制試驗</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>第 1 天</strong>：測 T4（和 T3）。</li>
+<li><span class="src src-slide">📄</span> <strong>第 1、2、3 天</strong>：在家口服 T3，<strong>25 µg q8h（Cytomel®）</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>第 4 天</strong>：再測 T4（和 T3）。</li>
+<li><span class="src src-add">💡</span> 一共 7 次投藥；最後一劑後 2–4 小時採血。同時測 T3 可確認飼主有確實給藥。</li>
+</ul>
+<figure class="fig"><img src="photos/p23-5.jpg" alt="投影片 35：判讀" loading="lazy"><figcaption>📄 投影片 35｜判讀</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 例：第 1 天 T4 30 → 第 4 天 10 nmol/L ＝<strong>正常</strong>；30 → 32 ＝<strong>甲亢</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>T4 明顯下降 → 排除貓甲亢</strong>。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">☢️</div>
+      <h2>8. 甲狀腺閃爍掃描</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p23-6.jpg" alt="投影片 36：閃爍掃描原理（99mTcO4⁻）" loading="lazy"><figcaption>📄 投影片 36｜閃爍掃描原理（99mTcO4⁻）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>放射性鎝（99mTcO4⁻）</strong>會被<strong>有活性的</strong>甲狀腺組織攝取，但不會被有機化。</li>
+<li><span class="src src-slide">📄</span> 靜脈注射後 <strong>30 分鐘</strong>掃描；可能需要短暫麻醉（propofol）。</li>
+</ul>
+<figure class="fig"><img src="photos/p24-1.jpg" alt="投影片 37：Scintigraphy with a gamma camera" loading="lazy"><figcaption>📄 投影片 37｜Scintigraphy with a gamma camera</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 用伽馬攝影機掃描。</li>
+</ul>
+<figure class="fig"><img src="photos/p24-2.jpg" alt="投影片 38：掃描擺位" loading="lazy"><figcaption>📄 投影片 38｜掃描擺位</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 貓保定在攝影機下方。</li>
+</ul>
+<figure class="fig"><img src="photos/p24-3.jpg" alt="投影片 39：正常 vs 單側甲狀腺腫瘤" loading="lazy"><figcaption>📄 投影片 39｜正常 vs 單側甲狀腺腫瘤</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 正常：兩葉對稱、強度與唾液腺相近。</li>
+<li><span class="src src-slide">📄</span> <strong>單側腫瘤</strong>：一葉明顯攝取，對側被抑制而幾乎看不到。</li>
+</ul>
+<figure class="fig"><img src="photos/p24-4.jpg" alt="投影片 40：雙側腫瘤 vs 多發／異位腫瘤" loading="lazy"><figcaption>📄 投影片 40｜雙側腫瘤 vs 多發／異位腫瘤</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>雙側腫瘤</strong>、<strong>多發／異位甲狀腺腫瘤</strong>（例如胸腔內）。</li>
+<li><span class="src src-add">💡</span> 閃爍掃描最大價值：手術或放射碘前確認是單側、雙側，還是有<strong>胸腔內異位組織</strong>（手術切不到）。</li>
+</ul>
+<figure class="fig"><img src="photos/p24-5.jpg" alt="投影片 41：Ectopic thyroid tumor tissue cat：異位甲狀腺腫瘤組織" loading="lazy"><figcaption>📄 投影片 41｜Ectopic thyroid tumor tissue cat：異位甲狀腺腫瘤組織</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 貓的異位甲狀腺腫瘤組織（標本）。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0e7ff">📋</div>
+      <h2>9. 甲亢貓還要檢查什麼</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p24-6.jpg" alt="投影片 42：除了 T4，還要測：" loading="lazy"><figcaption>📄 投影片 42｜除了 T4，還要測：</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>BUN、Cre</strong>：腎功能不全對<strong>預後</strong>很重要。</li>
+<li><span class="src src-slide">📄</span> <strong>Na、K</strong>：低血鉀很常見。</li>
+<li><span class="src src-slide">📄</span> 肝指數 ??</li>
+<li><span class="src src-slide">📄</span> <strong>血壓</strong> ???</li>
+<li><span class="src src-slide">📄</span> 尿液培養？（<strong>12% 甲亢貓有泌尿道感染</strong>，Majer-Roenne 2007）</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">🩸</div>
+      <h2>10. 插曲：甲亢與高血壓有關嗎？</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p25-1.jpg" alt="投影片 43：Intermezzo" loading="lazy"><figcaption>📄 投影片 43｜Intermezzo</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 插曲。</li>
+</ul>
+<figure class="fig"><img src="photos/p25-2.jpg" alt="投影片 44：Feline hyperthyroidism &amp; arterial hypertension：兩者都常見，但有關嗎？" loading="lazy"><figcaption>📄 投影片 44｜Feline hyperthyroidism &amp; arterial hypertension：兩者都常見，但有關嗎？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 兩者在老貓都很常見——但<strong>到底有沒有關係</strong>？</li>
+</ul>
+<figure class="fig"><img src="photos/p25-3.jpg" alt="投影片 45：你多常看到高血壓的貓？" loading="lazy"><figcaption>📄 投影片 45｜你多常看到高血壓的貓？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 問聽眾：你多常看到高血壓的貓？</li>
+</ul>
+<figure class="fig"><img src="photos/p25-4.jpg" alt="投影片 46：貓高血壓：眼部病變最常見" loading="lazy"><figcaption>📄 投影片 46｜貓高血壓：眼部病變最常見</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 貓高血壓很常見；最常見的臨床表現是<strong>眼部變化</strong>：前房或後房出血、玻璃體出血、視網膜出血或水腫、（部分）視網膜剝離。</li>
+</ul>
+<figure class="fig"><img src="photos/p25-5.jpg" alt="投影片 47：高血壓眼：前房出血" loading="lazy"><figcaption>📄 投影片 47｜高血壓眼：前房出血</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 前房出血、瞳孔散大。</li>
+</ul>
+<figure class="fig"><img src="photos/p25-6.jpg" alt="投影片 48：高血壓眼：視網膜剝離" loading="lazy"><figcaption>📄 投影片 48｜高血壓眼：視網膜剝離</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 眼底：視網膜剝離。</li>
+</ul>
+<figure class="fig"><img src="photos/p26-1.jpg" alt="投影片 49：你多常看到甲亢的貓？" loading="lazy"><figcaption>📄 投影片 49｜你多常看到甲亢的貓？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 問聽眾：你多常看到甲亢的貓？</li>
+</ul>
+<figure class="fig"><img src="photos/p26-2.jpg" alt="投影片 50：甲亢貓" loading="lazy"><figcaption>📄 投影片 50｜甲亢貓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 甲亢貓：非常常見。</li>
+</ul>
+<figure class="fig"><img src="photos/p26-3.jpg" alt="投影片 51：文獻常報告甲亢貓有高血壓" loading="lazy"><figcaption>📄 投影片 51｜文獻常報告甲亢貓有高血壓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 甲亢是貓最常見的內分泌病；甲亢研究裡<strong>常常報告高血壓</strong>（Kobayashi 1990、Maggio 2000、Henik 2004）。</li>
+</ul>
+<figure class="fig"><img src="photos/p26-4.jpg" alt="投影片 52：你多常在甲亢貓看到高血壓眼病變？" loading="lazy"><figcaption>📄 投影片 52｜你多常在甲亢貓看到高血壓眼病變？</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 但是：你多常在<strong>甲亢貓</strong>看到高血壓造成的眼部病變？</li>
+</ul>
+<figure class="fig"><img src="photos/p26-5.jpg" alt="投影片 53：但甲亢貓很少有眼部病變" loading="lazy"><figcaption>📄 投影片 53｜但甲亢貓很少有眼部病變</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 即使被「診斷」高血壓，<strong>甲亢貓的眼部病變並不常見</strong>（Maggio 2000；van der Woerdt &amp; Peterson 2000）。</li>
+</ul>
+<figure class="fig"><img src="photos/p26-6.jpg" alt="投影片 54：甲亢的心血管效應" loading="lazy"><figcaption>📄 投影片 54｜甲亢的心血管效應</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> T3 直接作用：<strong>正性收縮力、正性心率、心肌肥厚</strong> → 心輸出量↑。</li>
+<li><span class="src src-slide">📄</span> 周邊血管阻力<strong>下降</strong>（人）。</li>
+<li><span class="src src-slide">📄</span> β-腎上腺素活性↑ → <strong>對緊迫的耐受度降低！！！</strong></li>
+<li><span class="src src-add">💡</span> 所以甲亢貓在醫院量血壓特別容易出現白袍效應。</li>
+</ul>
+<figure class="fig"><img src="photos/p27-1.jpg" alt="投影片 55：「縱使我行過死蔭的幽谷，也不怕遭害」（詩篇 23）" loading="lazy"><figcaption>📄 投影片 55｜「縱使我行過死蔭的幽谷，也不怕遭害」（詩篇 23）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 一隻貓走過一整排德國狼犬——比喻貓來醫院的緊迫。</li>
+</ul>
+<figure class="fig"><img src="photos/p27-2.jpg" alt="投影片 56：在醫院量血壓" loading="lazy"><figcaption>📄 投影片 56｜在醫院量血壓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 院內量血壓：貓很緊張。</li>
+</ul>
+<figure class="fig"><img src="photos/p27-3.jpg" alt="投影片 57：In conclusion：沒有證據顯示甲亢造成高血壓" loading="lazy"><figcaption>📄 投影片 57｜In conclusion：沒有證據顯示甲亢造成高血壓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>沒有證據顯示貓甲亢會導致高血壓</strong>。</li>
+<li><span class="src src-slide">📄</span> 甲亢貓量到血壓高，可能是<strong>白袍效應</strong>，或<strong>併發疾病</strong>：<strong>慢性腎衰竭和／或原發性醛固酮增多症</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p27-4.jpg" alt="投影片 58：End intermezzo!" loading="lazy"><figcaption>📄 投影片 58｜End intermezzo!</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 插曲結束。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s11">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">🫘</div>
+      <h2>11. 甲亢會遮蔽腎功能不全</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p27-5.jpg" alt="投影片 59：甲亢貓除了 T4 還要測（重複）" loading="lazy"><figcaption>📄 投影片 59｜甲亢貓除了 T4 還要測（重複）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 再提醒：BUN、Cre、Na、K、肝指數、血壓、尿液培養。</li>
+</ul>
+<figure class="fig"><img src="photos/p27-6.jpg" alt="投影片 60：Hyperthyroidism may mask kidney insufficiency" loading="lazy"><figcaption>📄 投影片 60｜Hyperthyroidism may mask kidney insufficiency</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 甲亢使腎絲球過濾率↑、肌肉量↓ → <strong>BUN、Cre 被拉低</strong>。</li>
+<li><span class="src src-slide">📄</span> 甲亢貓的 BUN、Cre 若在參考範圍的<strong>低半段</strong>，腎功能才算正常。</li>
+<li><span class="src src-slide">📄</span> 例：Urea（3.9–5.9）4 vs 5.5；Creatinine（75–150）<strong>75 vs 145</strong> → 後者已在高值，甲亢治好後很可能出現氮血症。</li>
+</ul>
+<figure class="fig"><img src="photos/p28-1.jpg" alt="投影片 61：Milner 2006：有無腎病的存活曲線" loading="lazy"><figcaption>📄 投影片 61｜Milner 2006：有無腎病的存活曲線</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 甲亢貓治療後，<strong>有腎病者存活明顯較短</strong>（Milner et al., 2006）。</li>
+</ul>
+<figure class="fig"><img src="photos/p28-2.jpg" alt="投影片 62：結尾" loading="lazy"><figcaption>📄 投影片 62｜結尾</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 本場結束。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="next-up">
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=2"></script>
+</body>
+</html>
