@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貓甲狀腺機能亢進：治療｜Kooistra 小動物內分泌學研討會</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('kooistraEndoGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #4338CA;
+    --primary-light: #E0E7FF;
+    --secondary: #0891b2;
+    --accent: #4338ca;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #1E1B4B;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #A5B4FC; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #312E81;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #A5B4FC; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #A5B4FC;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #312E81;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #8B8FC7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #312E81 0%, #4338CA 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  h3.sub { font-size: 15px; font-weight: 700; color: var(--primary); margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--primary-light); }
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #1E1B4B; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #312E81; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #fce7f3; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #C7D2FE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #eef2ff; }
+</style>
+</head>
+<style>
+  .fig.live img { border-color: #C7D2FE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<a class="home-link-fab" href="index.html">← Kooistra 內分泌</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← Kooistra 小動物內分泌學研討會</a>
+  <div class="logo">
+    <h2>03｜貓甲狀腺機能亢進：治療</h2>
+    <p>Treatment of feline hyperthyroidism｜2026-11-29 13:30–15:00｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">場次資訊</a>
+    <a href="#s1">1. 抗甲狀腺藥物</a>
+    <a href="#s2">2. 甲狀腺切除</a>
+    <a href="#s3">3. 放射碘（I-131）</a>
+    <a href="#s4">4. 限碘飲食</a>
+    <a href="#s5">5. 病例：Felix，12 歲公貓</a>
+  </nav>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <div class="page-header">
+    <h1>貓甲狀腺機能亢進：治療</h1>
+    <p>Treatment of feline hyperthyroidism｜講者：Prof. Hans S. Kooistra（DVM, PhD, Dipl. ECVIM-CA；荷蘭烏特勒支大學伴侶動物內科）</p>
+    <p>2026-11-29 13:30–15:00｜中華民國獸醫內科醫學會 2026 年第四次研討會（與台灣貓科醫學會合辦）</p>
+    <div class="tags">
+      <span class="tag">methimazole</span><span class="tag">carbimazole</span><span class="tag">經皮凝膠</span><span class="tag">甲狀腺切除</span><span class="tag">副甲狀腺</span><span class="tag">放射碘 I-131</span><span class="tag">y/d 限碘飲食</span><span class="tag">atenolol</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 講義</span> 講義投影片（翻譯／解釋）
+    <span class="src src-hand">✍️ 筆記</span> 你的課堂筆記
+    <span class="src src-rec">🎤 錄音</span> 講者口述
+    <span class="src src-add">💡 補充</span> 整理者補充（教科書知識，非講者內容）
+    <br><span class="muted">課前講義版：講義（6 張／頁）裡本場所有投影片依序放入並逐張翻譯；上課後可再補 ✍️ 筆記與 🎤 錄音。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li>四種治療：<strong>抗甲狀腺藥、甲狀腺切除、放射碘（I-131）、限碘飲食</strong>；輔助：<strong>atenolol 6.25 mg/貓 SID–BID</strong>、補鉀</li>
+      <li>Carbimazole 是前驅藥，完全轉成 methimazole；<strong>5 mg carbimazole ≈ 3 mg methimazole</strong></li>
+      <li>Methimazole 抑制甲狀腺過氧化酶（TPO），<strong>不抑制腫瘤生長</strong>；起始 <strong>2.5 mg/貓 BID</strong>，達正常後可改 SID，劑量範圍 2.5–20 mg/貓/天</li>
+      <li>副作用多在<strong>前 3 個月</strong>：厭食嘔吐、血球減少、肝衰竭、<strong>臉頸部抓傷</strong>；<strong>會致畸（飼主也是）</strong></li>
+      <li>吃藥困難可用<strong>耳廓內側塗經皮凝膠</strong></li>
+      <li>監測：<strong>每 2–3 週</strong>直到正常——體重／BCS／MCS、TT4（和 TSH）、BUN／Cre、CBC（生病時）、<strong>甲亢解除後量血壓</strong></li>
+      <li>術前：補鉀 <strong>(4.5 − K) × BW × 0.6</strong>、atenolol 控心搏過速；手術用改良囊內技術，注意<strong>術後低血鈣</strong>（Ca &lt;2.0 mmol/L 或下降 &gt;10%）</li>
+      <li>放射碘：免麻醉、無低血鈣風險、非常有效；約 5% 無反應、<strong>15–20% 永久甲狀腺低下</strong>，長期約 30% T4 偏低；低下用<strong>低 T4＋高 TSH</strong>診斷</li>
+      <li>病例 Felix：雙側腫瘤、<strong>飼主懷孕</strong> → 選手術（避免 methimazole 致畸與放射碘），術後補 L-thyroxine</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0e7ff">🎯</div>
+      <h2>場次資訊</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p31-1.jpg" alt="投影片 1：封面：Treatment of feline hyperthyroidism" loading="lazy"><figcaption>📄 投影片 1｜封面：Treatment of feline hyperthyroidism</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 講題：貓甲狀腺機能亢進的治療。講者 Hans S. Kooistra。</li>
+</ul>
+<figure class="fig"><img src="photos/p31-2.jpg" alt="投影片 2：Treatment options：治療選項總覽" loading="lazy"><figcaption>📄 投影片 2｜Treatment options：治療選項總覽</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>抗甲狀腺藥</strong>（carbimazole、methimazole）。</li>
+<li><span class="src src-slide">📄</span> <strong>手術</strong>：甲狀腺切除。</li>
+<li><span class="src src-slide">📄</span> <strong>放射碘（¹³¹I）</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>營養管理</strong>（限碘飲食）。</li>
+<li><span class="src src-slide">📄</span> 輔助治療：<strong>atenolol</strong>（β 阻斷劑）6.25 mg/貓 SID／BID；（補鉀）。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">💊</div>
+      <h2>1. 抗甲狀腺藥物</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p31-3.jpg" alt="投影片 3：Treatment options（標示：抗甲狀腺藥）" loading="lazy"><figcaption>📄 投影片 3｜Treatment options（標示：抗甲狀腺藥）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 第一個選項：抗甲狀腺藥。</li>
+</ul>
+<figure class="fig"><img src="photos/p31-4.jpg" alt="投影片 4：Methimazole vs carbimazole" loading="lazy"><figcaption>📄 投影片 4｜Methimazole vs carbimazole</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>Carbimazole 是前驅藥</strong>，會完全（等莫耳）轉換成 methimazole。</li>
+<li><span class="src src-slide">📄</span> Carbimazole 分子量是 methimazole 的 1.6 倍 → <strong>5 mg carbimazole ≈ 3 mg methimazole</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p31-5.jpg" alt="投影片 5：Methimazole 的作用與劑量" loading="lazy"><figcaption>📄 投影片 5｜Methimazole 的作用與劑量</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> Methimazole 會被<strong>主動濃縮到甲狀腺</strong>，抑制甲狀腺素合成（<strong>甲狀腺過氧化酶 TPO</strong>）。</li>
+<li><span class="src src-slide">📄</span> <strong>不會抑制腫瘤生長</strong>（腫瘤會繼續長大）。</li>
+<li><span class="src src-slide">📄</span> 起始劑量：<strong>2.5 mg/貓 BID</strong>。</li>
+<li><span class="src src-slide">📄</span> 達到甲狀腺功能正常後，可改<strong>每日一次</strong>。</li>
+<li><span class="src src-slide">📄</span> 劑量範圍約 <strong>2.5–20 mg/貓/天</strong>。</li>
+<li><span class="src src-add">💡</span> 長期吃藥的貓，腫瘤持續長大，最後可能變成 SHIM-RAD 型、藥物越來越難控制。</li>
+</ul>
+<figure class="fig"><img src="photos/p31-6.jpg" alt="投影片 6：抗甲狀腺藥的副作用" loading="lazy"><figcaption>📄 投影片 6｜抗甲狀腺藥的副作用</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 厭食、嘔吐、嗜睡。</li>
+<li><span class="src src-slide">📄</span> 輕度血液異常（中性球減少）。</li>
+<li><span class="src src-slide">📄</span> <strong>血液惡病質</strong>（中性球減少、血小板減少）。</li>
+<li><span class="src src-slide">📄</span> <strong>肝衰竭</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>臉部與頸部皮膚抓傷</strong>。</li>
+<li><span class="src src-slide">📄</span> 副作用通常在<strong>開始治療的前 3 個月</strong>出現。</li>
+<li><span class="src src-slide">📄</span> <strong>會致畸（對飼主也是）</strong> → 懷孕的飼主不要碰藥。</li>
+<li><span class="src src-add">💡</span> 出現血液惡病質、肝毒性或嚴重臉部搔癢時要停藥，改其他治療方式。</li>
+</ul>
+<figure class="fig"><img src="photos/p32-1.jpg" alt="投影片 7：吃藥困難：經皮凝膠" loading="lazy"><figcaption>📄 投影片 7｜吃藥困難：經皮凝膠</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 給貓吃藥很難 → 用<strong>經皮凝膠（transdermal gel）</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p32-2.jpg" alt="投影片 8：經皮凝膠：針筒刻度" loading="lazy"><figcaption>📄 投影片 8｜經皮凝膠：針筒刻度</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 凝膠裝在有刻度的針筒裡（例：10 mg/0.1 mL），擠到戴指套的手指上。</li>
+</ul>
+<figure class="fig"><img src="photos/p32-3.jpg" alt="投影片 9：塗在耳廓內側（1）" loading="lazy"><figcaption>📄 投影片 9｜塗在耳廓內側（1）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 塗在<strong>耳廓內側無毛處</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p32-4.jpg" alt="投影片 10：塗在耳廓內側（2）" loading="lazy"><figcaption>📄 投影片 10｜塗在耳廓內側（2）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 戴手套／指套塗抹（避免飼主吸收），兩耳輪流。</li>
+</ul>
+<figure class="fig"><img src="photos/p32-5.jpg" alt="投影片 11：經皮治療：T4 變化（治療前 vs 12 週）" loading="lazy"><figcaption>📄 投影片 11｜經皮治療：T4 變化（治療前 vs 12 週）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 一組貓經皮 methimazole 治療 12 週：<strong>T4 明顯下降</strong>到正常範圍。</li>
+</ul>
+<figure class="fig"><img src="photos/p32-6.jpg" alt="投影片 12：經皮治療：體重變化" loading="lazy"><figcaption>📄 投影片 12｜經皮治療：體重變化</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 治療 12 週後體重變化（多數上升）。</li>
+</ul>
+<figure class="fig"><img src="photos/p33-1.jpg" alt="投影片 13：經皮治療：肌酸酐變化" loading="lazy"><figcaption>📄 投影片 13｜經皮治療：肌酸酐變化</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 治療後<strong>肌酸酐上升</strong>：甲亢解除，原本被遮蔽的腎功能下降顯現出來。</li>
+</ul>
+<figure class="fig"><img src="photos/p33-2.jpg" alt="投影片 14：經皮治療：ALT 變化" loading="lazy"><figcaption>📄 投影片 14｜經皮治療：ALT 變化</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 治療後 <strong>ALT 下降</strong>（甲亢造成的肝指數上升會改善）。</li>
+</ul>
+<figure class="fig"><img src="photos/p33-3.jpg" alt="投影片 15：Monitoring：監測" loading="lazy"><figcaption>📄 投影片 15｜Monitoring：監測</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>每 2–3 週</strong>追蹤一次，直到甲狀腺功能正常。</li>
+<li><span class="src src-slide">📄</span> 臨床狀況：<strong>體重、BCS、MCS</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>TT4（和 TSH）</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>BUN、Cre</strong>。</li>
+<li><span class="src src-slide">📄</span> CBC（只在貓生病時）。</li>
+<li><span class="src src-slide">📄</span> <strong>血壓</strong>（甲亢解除之後）。</li>
+</ul>
+<div class="alert alert-info"><span class="src src-add">💡</span> TSH 升高代表給藥過量（醫源性甲狀腺低下），會加重氮血症，要減量。</div>
+    </div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">🔪</div>
+      <h2>2. 甲狀腺切除</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p33-4.jpg" alt="投影片 16：Treatment options（標示：手術）" loading="lazy"><figcaption>📄 投影片 16｜Treatment options（標示：手術）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 第二個選項：甲狀腺切除。</li>
+</ul>
+<figure class="fig"><img src="photos/p33-5.jpg" alt="投影片 17：手術前" loading="lazy"><figcaption>📄 投影片 17｜手術前</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>完整的麻醉前評估</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>矯正低血鉀</strong>：補鉀量（mmol）＝ <strong>(4.5 − 病患 K) × 體重 × 0.6</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>治療心搏過速</strong>：atenolol 25 mg，<strong>¼ 錠 SID 或 BID</strong>。</li>
+<li><span class="src src-add">💡</span> 很多醫院術前會先用 methimazole 讓貓回到甲狀腺正常，降低麻醉風險，也能預先看腎功能。</li>
+</ul>
+<figure class="fig"><img src="photos/p33-6.jpg" alt="投影片 18：麻醉" loading="lazy"><figcaption>📄 投影片 18｜麻醉</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> Propofol 誘導；isoflurane＋氧氣維持；fentanyl 止痛 → <strong>心血管影響小</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p34-1.jpg" alt="投影片 19：Modified intracapsular technique：改良囊內技術" loading="lazy"><figcaption>📄 投影片 19｜Modified intracapsular technique：改良囊內技術</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 改良囊內技術：切開甲狀腺包膜、取出甲狀腺，<strong>保留帶副甲狀腺的包膜</strong>（黃圈處為外副甲狀腺）。</li>
+</ul>
+<figure class="fig"><img src="photos/p34-2.jpg" alt="投影片 20：低血鈣" loading="lazy"><figcaption>📄 投影片 20｜低血鈣</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 術中：<strong>副甲狀腺自體移植</strong>（植入胸骨舌骨肌）。</li>
+<li><span class="src src-slide">📄</span> 術後若<strong>血鈣 &lt;2.0 mmol/L</strong> 或比術前<strong>下降 &gt;10%</strong>：</li>
+<li><strong>20% 硼葡萄糖酸鈣 1–2 mL/kg，每天 4–6 次，SC／IV</strong>。</li>
+<li>口服碳酸鈣＋維生素 D。</li>
+<li><span class="src src-add">💡</span> 雙側切除後的低血鈣通常在術後 1–3 天出現，要每天測鈣。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">☢️</div>
+      <h2>3. 放射碘（I-131）</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p34-3.jpg" alt="投影片 21：Treatment options（標示：放射碘）" loading="lazy"><figcaption>📄 投影片 21｜Treatment options（標示：放射碘）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 第三個選項：放射碘。</li>
+</ul>
+<figure class="fig"><img src="photos/p34-4.jpg" alt="投影片 22：Radioactive iodine（β 輻射）：優點" loading="lazy"><figcaption>📄 投影片 22｜Radioactive iodine（β 輻射）：優點</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> I-131 <strong>主要破壞功能亢進的甲狀腺組織</strong>（正常被抑制的組織不太攝取）。</li>
+<li><span class="src src-slide">📄</span> <strong>不需麻醉</strong>；<strong>非侵入性</strong>（皮下、靜脈或口服）。</li>
+<li><span class="src src-slide">📄</span> <strong>沒有低血鈣風險</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>非常有效</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p34-5.jpg" alt="投影片 23：Radioactive iodine：限制" loading="lazy"><figcaption>📄 投影片 23｜Radioactive iodine：限制</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 治療前做閃爍掃描有幫助（用評分系統決定劑量）。</li>
+<li><span class="src src-slide">📄</span> <strong>只有特殊機構能做</strong>。</li>
+<li><span class="src src-slide">📄</span> 需<strong>住院至少 7 天</strong>。</li>
+<li><span class="src src-slide">📄</span> 貓回家後要遵守一些防護措施。</li>
+</ul>
+<figure class="fig"><img src="photos/p34-6.jpg" alt="投影片 24：放射碘治療結果" loading="lazy"><figcaption>📄 投影片 24｜放射碘治療結果</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 約 <strong>5%</strong> 治療後 3 個月內<strong>沒有完全反應</strong>。</li>
+<li><span class="src src-slide">📄</span> 約 <strong>15–20%</strong> 在 3 個月內發生<strong>永久性甲狀腺低下</strong>。</li>
+<li><span class="src src-slide">📄</span> 長期追蹤：約 <strong>30%</strong> TT4 偏低。</li>
+<li><span class="src src-slide">📄</span> 甲狀腺低下的診斷：<strong>低 T4＋高 TSH</strong>。</li>
+<li><span class="src src-add">💡</span> 醫源性甲狀腺低下合併氮血症時應補 L-thyroxine，可改善腎功能與存活。</li>
+</ul>
+<figure class="fig"><img src="photos/p35-1.jpg" alt="投影片 25：放射碘 vs 抗甲狀腺藥的存活比較（Milner 2006）" loading="lazy"><figcaption>📄 投影片 25｜放射碘 vs 抗甲狀腺藥的存活比較（Milner 2006）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 存活曲線：<strong>放射碘（或 methimazole 後接放射碘）組存活較長</strong>，只吃 methimazole 組最短。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">🥫</div>
+      <h2>4. 限碘飲食</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p35-2.jpg" alt="投影片 26：Treatment options（標示：營養管理）" loading="lazy"><figcaption>📄 投影片 26｜Treatment options（標示：營養管理）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 第四個選項：限碘飲食。</li>
+</ul>
+<figure class="fig"><img src="photos/p35-3.jpg" alt="投影片 27：Hill&#x27;s y/d 處方飼料" loading="lazy"><figcaption>📄 投影片 27｜Hill's y/d 處方飼料</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 碘含量極低的處方食品（Hill's y/d）：沒有碘，甲狀腺就無法製造甲狀腺素。</li>
+</ul>
+<figure class="fig"><img src="photos/p35-4.jpg" alt="投影片 28：限碘飲食的 TT4 變化（第 0、4、8 週）" loading="lazy"><figcaption>📄 投影片 28｜限碘飲食的 TT4 變化（第 0、4、8 週）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> TT4 比值在第 4、8 週明顯下降，多數回到正常範圍（N=221 → 88 → 68）。</li>
+<li><span class="src src-add">💡</span> 限碘飲食必須<strong>只吃這一種</strong>：零食、其他食物、甚至抓到的獵物都會讓它失效；多貓家庭很難執行。</li>
+</ul>
+<figure class="fig"><img src="photos/p35-5.jpg" alt="投影片 29：四種治療方式" loading="lazy"><figcaption>📄 投影片 29｜四種治療方式</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 甲狀腺切除、放射碘、藥物、限碘飲食。</li>
+</ul>
+    </div>
+  </div>
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#ede9fe">🐈</div>
+      <h2>5. 病例：Felix，12 歲公貓</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/p35-6.jpg" alt="投影片 30：Case: Felix，去勢公貓 12 歲" loading="lazy"><figcaption>📄 投影片 30｜Case: Felix，去勢公貓 12 歲</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 病例 Felix。</li>
+</ul>
+<figure class="fig"><img src="photos/p36-1.jpg" alt="投影片 31：Problem list" loading="lazy"><figcaption>📄 投影片 31｜Problem list</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 食慾非常好但<strong>體重減輕</strong>；多尿多渴；嘔吐。</li>
+<li><span class="src src-slide">📄</span> <strong>緊張、有攻擊性</strong>（和家裡的德國狼犬打架）。</li>
+</ul>
+<figure class="fig"><img src="photos/p36-2.jpg" alt="投影片 32：理學檢查" loading="lazy"><figcaption>📄 投影片 32｜理學檢查</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 非常瘦、容易緊迫；呼吸速率↑；<strong>心搏過速（&gt;220 次/分）</strong>；左房室瓣<strong>心雜音</strong>；<strong>右側頸部摸到腫塊</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p36-3.jpg" alt="投影片 33：血檢" loading="lazy"><figcaption>📄 投影片 33｜血檢</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> Urea 3.5（3.5–7.9）、Cre 78（75–150）：在參考範圍<strong>最低處</strong>（甲亢會遮蔽腎功能）。</li>
+<li><span class="src src-slide">📄</span> Na 140、<strong>K 3.2</strong>（3.5–5）↓、Glucose 5.7。</li>
+<li><span class="src src-slide">📄</span> <strong>T4 100 nmol/L</strong>（20–46）↑。</li>
+</ul>
+<figure class="fig"><img src="photos/p36-4.jpg" alt="投影片 34：閃爍掃描：雙側甲狀腺腫瘤 → 選手術" loading="lazy"><figcaption>📄 投影片 34｜閃爍掃描：雙側甲狀腺腫瘤 → 選手術</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 閃爍掃描：<strong>雙側甲狀腺腫瘤</strong>。</li>
+<li><span class="src src-slide">📄</span> 選擇<strong>手術</strong>，因為<strong>飼主懷孕</strong>（methimazole 致畸、放射碘有輻射防護問題）。</li>
+</ul>
+<figure class="fig"><img src="photos/p36-5.jpg" alt="投影片 35：術前處置" loading="lazy"><figcaption>📄 投影片 35｜術前處置</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 補鉀：(4.5 − K) × 體重 × 0.6；atenolol 25 mg ¼ 錠 SID 或 BID 控制心搏過速。</li>
+</ul>
+<figure class="fig"><img src="photos/p36-6.jpg" alt="投影片 36：追蹤" loading="lazy"><figcaption>📄 投影片 36｜追蹤</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 術中術後<strong>無併發症</strong>。</li>
+<li><span class="src src-slide">📄</span> 目前吃 <strong>L-thyroxine 10 µg/kg SID</strong>（雙側切除後）。</li>
+<li><span class="src src-slide">📄</span> 甲亢症狀全部消失；<strong>又和德國狼犬相處融洽</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/p37-1.jpg" alt="投影片 37：結尾" loading="lazy"><figcaption>📄 投影片 37｜結尾</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 本場結束。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="next-up">
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=2"></script>
+</body>
+</html>
