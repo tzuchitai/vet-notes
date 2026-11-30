@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貓嗜酸性肉芽腫複合症（EGC）：類固醇一停就復發｜梅醫師病例討論</title>
+<style>
+  :root{
+    --bg:#F5F7F4;
+    --surface:#FFFFFF;
+    --surface-2:#EEF2EC;
+    --ink:#1A2420;
+    --ink-soft:#465049;
+    --ink-faint:#7C8880;
+    --accent:#2B6E63;
+    --accent-strong:#1F5048;
+    --accent-soft-bg:#E3EFEA;
+    --accent-soft-border:#BFDAD0;
+    --supplement:#96632A;
+    --supplement-soft-bg:#F6EAD7;
+    --supplement-soft-border:#E3C99A;
+    --rule:#DCE3DC;
+    --table-head-bg:#EEF2EC;
+    --font-display:Georgia,"Noto Serif TC","Songti TC",serif;
+    --font-body:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Segoe UI",sans-serif;
+    --font-mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121815;
+      --surface:#161E19;
+      --surface-2:#1D2620;
+      --ink:#E7EDE8;
+      --ink-soft:#B7C2BA;
+      --ink-faint:#7E8D84;
+      --accent:#6FBFA9;
+      --accent-strong:#8ED4BF;
+      --accent-soft-bg:#1C2B26;
+      --accent-soft-border:#2C443B;
+      --supplement:#D8A25C;
+      --supplement-soft-bg:#2C2213;
+      --supplement-soft-border:#4E3A20;
+      --rule:#28322B;
+      --table-head-bg:#1D2620;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#121815; --surface:#161E19; --surface-2:#1D2620; --ink:#E7EDE8;
+    --ink-soft:#B7C2BA; --ink-faint:#7E8D84; --accent:#6FBFA9; --accent-strong:#8ED4BF;
+    --accent-soft-bg:#1C2B26; --accent-soft-border:#2C443B; --supplement:#D8A25C;
+    --supplement-soft-bg:#2C2213; --supplement-soft-border:#4E3A20; --rule:#28322B; --table-head-bg:#1D2620;
+  }
+  :root[data-theme="light"]{
+    --bg:#F5F7F4; --surface:#FFFFFF; --surface-2:#EEF2EC; --ink:#1A2420;
+    --ink-soft:#465049; --ink-faint:#7C8880; --accent:#2B6E63; --accent-strong:#1F5048;
+    --accent-soft-bg:#E3EFEA; --accent-soft-border:#BFDAD0; --supplement:#96632A;
+    --supplement-soft-bg:#F6EAD7; --supplement-soft-border:#E3C99A; --rule:#DCE3DC; --table-head-bg:#EEF2EC;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-strong);}
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px 96px;
+  }
+
+  /* ---------- Back link ---------- */
+  .back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:20px;
+    padding:7px 14px 7px 10px;
+    border:1px solid var(--rule);
+    border-radius:20px;
+    background:var(--surface);
+    color:var(--ink-soft);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+  }
+  .back-link:hover{
+    color:var(--accent-strong);
+    border-color:var(--accent-soft-border);
+    background:var(--accent-soft-bg);
+  }
+  .back-link .arrow{font-size:15px;line-height:1;}
+
+  /* ---------- Breadcrumb ---------- */
+  .crumbs{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+    padding:10px 0 0;
+    font-size:13px;
+    color:var(--ink-faint);
+    font-family:var(--font-mono);
+  }
+  .crumbs a{color:var(--ink-faint);text-decoration:none;}
+  .crumbs a:hover{color:var(--accent-strong);}
+  .crumbs .sep{opacity:.5;}
+  .crumbs .current{color:var(--ink-soft);}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    padding:28px 0 32px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent-strong);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(28px,4vw,42px);
+    line-height:1.3;
+    margin:0 0 14px;
+    text-wrap:balance;
+    letter-spacing:.01em;
+  }
+  .dek{
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:62ch;
+    margin:0 0 24px;
+  }
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 20px;
+    font-size:13px;
+    color:var(--ink-faint);
+  }
+  .legend-item{display:flex;align-items:center;gap:8px;}
+  .swatch{width:12px;height:12px;border-radius:3px;flex:none;}
+  .swatch.core{background:var(--surface);border:1.5px solid var(--rule);}
+  .swatch.lit{background:var(--supplement-soft-bg);border:1.5px solid var(--supplement);}
+
+  /* ---------- Layout: rail + content ---------- */
+  .layout{
+    display:grid;
+    grid-template-columns:200px minmax(0,1fr);
+    gap:48px;
+    margin-top:40px;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;}
+  }
+
+  .rail{
+    position:sticky;
+    top:24px;
+    font-size:14px;
+  }
+  .rail-title{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 12px;
+  }
+  .rail nav ol{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border-left:1px solid var(--rule);
+  }
+  .rail nav li{margin:0;}
+  .rail nav a{
+    display:block;
+    padding:7px 0 7px 16px;
+    margin-left:-1px;
+    border-left:1px solid transparent;
+    color:var(--ink-soft);
+    text-decoration:none;
+    font-size:13.5px;
+  }
+  .rail nav a:hover{color:var(--accent-strong);border-left-color:var(--accent);}
+
+  main{min-width:0;}
+
+  /* ---------- Sections ---------- */
+  section.chapter{
+    padding-top:8px;
+    margin-bottom:56px;
+    scroll-margin-top:24px;
+  }
+  .chapter-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    padding-bottom:14px;
+    margin-bottom:28px;
+    border-bottom:2px solid var(--ink);
+  }
+  .chapter-num{
+    font-family:var(--font-display);
+    font-size:15px;
+    color:var(--accent-strong);
+    font-weight:700;
+  }
+  .chapter-head h2{
+    font-family:var(--font-display);
+    font-size:24px;
+    margin:0;
+    font-weight:700;
+  }
+
+  h3{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:700;
+    margin:32px 0 12px;
+    color:var(--ink);
+  }
+  h3 .sub-num{color:var(--accent-strong);margin-right:8px;font-family:var(--font-mono);font-size:15px;}
+  h4{
+    font-size:14.5px;
+    font-weight:700;
+    margin:22px 0 8px;
+    color:var(--ink-soft);
+  }
+
+  p{margin:0 0 14px;max-width:74ch;}
+  ul,ol{margin:0 0 16px;padding-left:22px;max-width:70ch;}
+  li{margin-bottom:6px;}
+  li::marker{color:var(--ink-faint);}
+  strong{color:var(--ink);font-weight:700;}
+
+  /* ---------- Literature supplement callouts ---------- */
+  .lit{
+    background:var(--supplement-soft-bg);
+    border:1px solid var(--supplement-soft-border);
+    border-left:3px solid var(--supplement);
+    border-radius:3px;
+    padding:14px 18px;
+    margin:16px 0 20px;
+    max-width:74ch;
+  }
+  .lit p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .lit p + p{margin-top:8px;}
+  .lit-tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--supplement);
+    font-weight:700;
+    display:block;
+    margin-bottom:6px;
+  }
+
+  /* ---------- Tables ---------- */
+  .table-wrap{
+    overflow-x:auto;
+    margin:10px 0 22px;
+    border:1px solid var(--rule);
+    border-radius:4px;
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:340px;
+    font-size:14.5px;
+    background:var(--surface);
+  }
+  caption{
+    text-align:left;
+    font-size:12px;
+    color:var(--ink-faint);
+    padding:8px 14px 0;
+    font-family:var(--font-mono);
+  }
+  thead th{
+    background:var(--table-head-bg);
+    text-align:left;
+    font-weight:700;
+    padding:10px 14px;
+    border-bottom:1px solid var(--rule);
+    color:var(--ink-soft);
+    font-size:13px;
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:9px 14px;
+    border-bottom:1px solid var(--rule);
+    font-variant-numeric:tabular-nums;
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td:first-child{color:var(--ink);}
+
+  /* ---------- Drug / dose block ---------- */
+  .dose{
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    background:var(--surface-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:12px 16px;
+    margin:10px 0 18px;
+    max-width:60ch;
+  }
+  .dose div{display:flex;justify-content:space-between;gap:16px;padding:2px 0;}
+  .dose div + div{border-top:1px dashed var(--rule);}
+  .dose span:first-child{color:var(--ink-soft);}
+  .dose span:last-child{font-variant-numeric:tabular-nums;text-align:right;}
+
+  /* ---------- Stat strip (case snapshot) ---------- */
+  .stat-strip{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:12px;
+    margin:16px 0 22px;
+  }
+  .stat-box{
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:14px 16px;
+    text-align:center;
+  }
+  .stat-box .num{
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:700;
+    color:var(--accent-strong);
+    display:block;
+  }
+  .stat-box .lbl{font-size:12px;color:var(--ink-faint);margin-top:4px;}
+
+  /* ---------- Timeline ---------- */
+  .tl{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    margin:10px 0 22px;
+    border-left:2px solid var(--accent-soft-border);
+    padding-left:20px;
+  }
+  .tl-item{position:relative;padding:0 0 22px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-25.5px;
+    top:4px;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--accent);
+    border:2px solid var(--surface);
+  }
+  .tl-date{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--accent-strong);
+    font-weight:700;
+    margin-bottom:3px;
+  }
+  .tl-body{font-size:14.5px;color:var(--ink-soft);}
+  .tl-body strong{color:var(--ink);}
+
+  /* ---------- References ---------- */
+  .refs{
+    list-style:none;
+    padding:0;
+    margin:0;
+    counter-reset:refnum;
+  }
+  .refs li{
+    counter-increment:refnum;
+    display:flex;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid var(--rule);
+    max-width:none;
+  }
+  .refs li::before{
+    content:counter(refnum);
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--accent-strong);
+    flex:none;
+    width:20px;
+  }
+  .refs li:last-child{border-bottom:none;}
+  .refs .ref-body{font-size:14.5px;}
+  .refs .ref-body p{margin:0 0 4px;color:var(--ink-soft);}
+  .refs a{word-break:break-all;font-size:13.5px;}
+
+  footer.note{
+    margin-top:64px;
+    padding-top:20px;
+    border-top:1px solid var(--rule);
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  footer.note a{color:var(--ink-faint);}
+  .legend .swatch.lit{padding:0;margin:0;max-width:none;}
+  @media (max-width:860px){.rail{position:static;}}
+  .fig{margin:14px 0 24px;max-width:74ch;}
+  .fig img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px;background:#000;}
+  .fig figcaption{font-size:12.5px;color:var(--ink-faint);margin-top:6px;}
+  .quote{border-left:3px solid var(--accent);background:var(--accent-soft-bg);padding:12px 16px;margin:14px 0 18px;max-width:74ch;border-radius:3px;}
+  .quote p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .quote p + p{margin-top:6px;}
+  .quote .who{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--accent-strong);font-weight:700;margin-bottom:4px;}
+  .fig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;}
+  .fig-grid img{aspect-ratio:1/1;object-fit:cover;}
+  .pending{border:1.5px dashed var(--accent-soft-border);background:var(--surface);padding:12px 16px;border-radius:4px;max-width:74ch;margin:14px 0 18px;}
+  .pending p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .pending p + p{margin-top:6px;}
+  .qbox{border-left:3px solid var(--accent);background:var(--accent-soft-bg);padding:12px 16px;margin:14px 0 6px;max-width:74ch;border-radius:3px;}
+  .qbox p{margin:0;font-size:14.5px;}
+  .qbox .who{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--accent-strong);font-weight:700;margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a class="back-link" href="index.html"><span class="arrow">←</span>回上一頁：梅醫師病例討論</a>
+
+  <p class="crumbs">
+    <a href="../index.html"><img src="../assets/logo-mark-96.png" alt="" style="width:1.3em;height:1.3em;vertical-align:-.32em;margin-right:.2em">獸醫讀書筆記</a>
+    <span class="sep">／</span>
+    <a href="index.html">梅醫師病例討論</a>
+    <span class="sep">／</span>
+    <span class="current">Case 10</span>
+  </p>
+
+  <header class="masthead">
+    <p class="eyebrow">梅醫師病例討論 · Case 10 · 小動物內科／皮膚・口腔</p>
+    <h1>貓嗜酸性肉芽腫複合症（EGC）：類固醇一停就復發</h1>
+    <p class="dek">1 歲英國短毛公貓「襪襪」從 2025 年 9 月（約 6–7 月齡）開始反覆出現唇紅腫、下巴腫、牙齦紅，之後又長了舌下肉芽腫、腳掌周圍結痂。每次吃 prednisolone 就好，停藥沒多久又復發，前後一年多換了好幾輪類固醇、抗組織胺和保健品。目前在試 cyclosporine，並在 2026 年 11 月做了第二次 COHAT。報告者想請梅醫師回答三件事：什麼時候該加 cyclosporine、類固醇與免疫調節劑怎麼併用與退場，以及反覆 EGC 的貓該怎麼做飲食排除試驗。</p>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch core"></span>📄 病例簡報（報告者：鄭畬心醫師）</span>
+      <span class="legend-item"><span class="swatch lit"></span>💡 個人整理補充（非課堂內容）</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="rail">
+      <p class="rail-title">目錄</p>
+      <nav>
+        <ol>
+          <li><a href="#s1">一、病例摘要</a></li>
+          <li><a href="#s2">二、病史時間軸</a></li>
+          <li><a href="#s3">三、2026/07 主訴與理學檢查</a></li>
+          <li><a href="#s4">四、問題清單與鑑別診斷</a></li>
+          <li><a href="#s5">五、已做的排除與處置</a></li>
+          <li><a href="#s6">六、尚未排除的鑑別與計畫</a></li>
+          <li><a href="#s7">七、2026/11 COHAT</a></li>
+          <li><a href="#s8">八、討論問題</a></li>
+          <li><a href="#s9">九、💡 個人整理：EGC 重點</a></li>
+          <li><a href="#s10">十、參考資料</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main>
+
+      <!-- 一 -->
+      <section class="chapter" id="s1">
+        <div class="chapter-head"><span class="chapter-num">01</span><h2>病例摘要</h2></div>
+        <p>📄 襪襪，<strong>1 歲未結紮公貓，英國短毛貓</strong>。</p>
+        <ul>
+          <li><strong>預防醫學</strong>：每月 Revolution（selamectin）；疫苗打過兩劑（FHV、FCV、FPV、Chlamydia），2026/9 打第三劑。</li>
+          <li><strong>飲食</strong>：吃 <strong>z/d 乾糧約一年，但同時有罐頭和零食</strong>。</li>
+          <li><strong>環境</strong>：完全室內、單貓家庭。</li>
+        </ul>
+        <div class="stat-strip">
+          <div class="stat-box"><span class="num">~6–7 月齡</span><span class="lbl">第一次懷疑 EGC（2025/9–10）</span></div>
+          <div class="stat-box"><span class="num">8+</span><span class="lbl">類固醇療程次數（2025/7–2026/10）</span></div>
+          <div class="stat-box"><span class="num">5 kg</span><span class="lbl">體重，BCS 5/9</span></div>
+          <div class="stat-box"><span class="num">2</span><span class="lbl">COHAT 次數（2026/4、2026/11）</span></div>
+        </div>
+        <figure class="fig" style="max-width:300px">
+          <img src="photos/10-signalment.jpg" alt="襪襪正面照" loading="lazy">
+          <figcaption>📄 (2) 襪襪。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 二 -->
+      <section class="chapter" id="s2">
+        <div class="chapter-head"><span class="chapter-num">02</span><h2>病史時間軸</h2></div>
+        <p>📄 (3)(4)(11)(12) 投影片的時間軸整理如下，月齡為簡報標示。</p>
+        <div class="tl">
+          <div class="tl-item"><div class="tl-date">2025/6–7<br>(2–4 m)</div><div class="tl-body">第一、二劑疫苗。<strong>皮黴菌病合併下巴紅</strong>；嘔吐（❔ 簡報版面重疊，嘔吐所在月份不確定）。<br>Prednisolone 0.5 mg/kg、cetirizine 0.5 mg/kg、cephalexin 20 mg/kg BID × 14 天；itraconazole 6 mg/kg SID × 14 天。</div></div>
+          <div class="tl-item"><div class="tl-date">2025/9–10<br>(6–7 m)</div><div class="tl-body"><strong>唇紅、下巴腫 → 第一次懷疑 EGC</strong>；腹瀉；牙齦紅。<br>Prednisolone 1 mg/kg＋famotidine 1 mg/kg SID × 21 天；metronidazole 10 mg/kg、KBT 1 mg/kg、sucralfate 1 mg/kg、可萊適 BID × 7 天；口樂 SID。</div></div>
+          <div class="tl-item"><div class="tl-date">2025/11<br>(8 m)</div><div class="tl-body">EGC 復發、牙齦紅。Prednisolone 1 mg/kg＋famotidine 1 mg/kg <strong>SID→EOD × 28 天</strong>；保健品口益適。</div></div>
+          <div class="tl-item"><div class="tl-date">2025/12<br>(9 m)</div><div class="tl-body">EGC、牙齦紅。Prednisolone 1 mg/kg＋famotidine SID × 7 天。</div></div>
+          <div class="tl-item"><div class="tl-date">2026/2<br>(11 m)</div><div class="tl-body">EGC、牙齦紅。Prednisolone 1 mg/kg＋famotidine SID × 14 天。</div></div>
+          <div class="tl-item"><div class="tl-date">2026/4<br>(1 y 1 m)</div><div class="tl-body">EGC、牙齦紅、<strong>舌下肉芽腫</strong>。外院第一次 COHAT（仁武）；FIV／FeLV 陰性（建國）。投影片寫了「biopsy」，但鑑別診斷頁寫「Biopsy not performed」（❔ 有沒有送切片要問報告者）。Prednisolone 1 mg/kg＋famotidine SID × 14 天。</div></div>
+          <div class="tl-item"><div class="tl-date">2026/6<br>(1 y 3 m)</div><div class="tl-body"><strong>皮黴菌病再次出現</strong>；間歇性精神較差、眨眼變少。Itraconazole 5 mg/kg BID→SID × 21 天；外用寶療黴。</div></div>
+          <div class="tl-item"><div class="tl-date">2026/7–8<br>(1 y 4 m)</div><div class="tl-body">EGC（唇紅、牙齦紅、腳掌周圍結痂），詳見第三節。<strong>吃類固醇 4 週</strong>：prednisolone 0.5 mg/kg、cetirizine 1 mg/kg、famotidine 0.5 mg/kg、gabapentin 5 mg/kg，BID→SID→EOD × 28 天。同時：定期居家清潔、z/d 嚴格飲食排除試驗、每月 selamectin、定期刷牙。</div></div>
+          <div class="tl-item"><div class="tl-date">2026/9<br>(1 y 6 m)</div><div class="tl-body">第三劑疫苗。</div></div>
+          <div class="tl-item"><div class="tl-date">2026/9–10<br>(1 y 6–7 m)</div><div class="tl-body">EGC、牙齦紅、<strong>右前與右後腳掌周圍結痂</strong>。<br>① Prednisolone 0.2 mg/kg、cetirizine 1 mg/kg、famotidine 0.5 mg/kg、gabapentin 5 mg/kg、bromelain 10 mg/kg BID × 7 天；傷口速癒凝膠 BID。<br>② Prednisolone 0.5 mg/kg、<strong>cyproheptadine 0.2 mg/kg</strong>、gabapentin 5 mg/kg BID→SID × 28 天。<br>③ <strong>Cyclosporine 7 mg/kg SID PO × 4–6 週</strong>＋prednisolone 2 週；口樂凝膠。</div></div>
+          <div class="tl-item"><div class="tl-date">2026/11<br>(1 y 8 m)</div><div class="tl-body">第二次 COHAT（見第七節）。</div></div>
+        </div>
+        <figure class="fig">
+          <div class="fig-grid">
+            <img src="photos/10-2025-lip-erythema.jpg" alt="2025 上唇紅腫出血" loading="lazy">
+            <img src="photos/10-2025-gingival.jpg" alt="2025 牙齦紅" loading="lazy">
+            <img src="photos/10-2025-lower-lip.jpg" alt="2025 下唇腫" loading="lazy">
+            <img src="photos/10-2025-cytology.jpg" alt="細胞學" loading="lazy">
+          </div>
+          <figcaption>📄 (3) 2025 年的病灶：唇部紅腫出血、牙齦紅、下唇／下巴腫；右為簡報放在 2025/11 欄位的細胞學照片（可見鱗狀上皮細胞群，未標註採樣部位與判讀）。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 三 -->
+      <section class="chapter" id="s3">
+        <div class="chapter-head"><span class="chapter-num">03</span><h2>2026/07 主訴與理學檢查</h2></div>
+        <p>📄 (5) <strong>主訴</strong>：唇紅、牙齦紅、腳掌周圍結痂。</p>
+        <p><strong>理學檢查</strong>：BW 5 kg、BCS 5/9、黏膜粉紅、CRT &lt; 2 s、脫水 &lt; 5%，聽診與觸診無明顯異常。</p>
+        <figure class="fig">
+          <div class="fig-grid">
+            <img src="photos/10-2026-07-chin.jpg" alt="下巴" loading="lazy">
+            <img src="photos/10-2026-07-lip.jpg" alt="唇部病灶（紅圈）" loading="lazy">
+          </div>
+          <figcaption>📄 (5) 2026/07：下巴與唇部病灶（紅圈為簡報標示）。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 四 -->
+      <section class="chapter" id="s4">
+        <div class="chapter-head"><span class="chapter-num">04</span><h2>問題清單與鑑別診斷</h2></div>
+        <p>📄 (6)(7) 報告者依四個問題列出鑑別診斷：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>問題</th><th>鑑別診斷</th></tr></thead>
+            <tbody>
+              <tr><td><strong>唇紅、下巴腫</strong></td><td>
+                <strong>1. 過敏反應</strong>：EGC，續發於<br>
+                　・環境過敏原（異位性皮膚炎）：Feline Atopic Skin Syndrome（FASS）<br>
+                　・食物不良反應（AFR）<br>
+                　・昆蟲過敏：跳蚤叮咬過敏、蚊蟲叮咬過敏<br>
+                　・接觸性皮膚炎：塑膠食碗<br>
+                <strong>2. 感染</strong>：病毒（FCV、FIV）、細菌（續發膿皮症）、黴菌（皮黴菌病）、寄生蟲（<em>Demodex gatoi</em>、<em>Notoedres cati</em>）<br>
+                <strong>3. 機械性或化學性傷害</strong>：咬硬物、接觸腐蝕性物質<br>
+                <strong>4. 腫瘤</strong>：鱗狀細胞癌（SCC）、肥大細胞瘤（MCT）
+              </td></tr>
+              <tr><td><strong>舌下肉芽腫</strong></td><td>EGC、異物肉芽腫、SCC／MCT</td></tr>
+              <tr><td><strong>牙齦紅</strong></td><td>EGC、牙菌斑性牙齦炎／牙周病、幼年型牙齦炎／增生性牙齦炎、貓慢性齒齦口炎（FCGS）、病毒（FCV、FIV）</td></tr>
+              <tr><td><strong>腳掌周圍結痂</strong></td><td>EGC、免疫媒介（落葉型天疱瘡，PF）、皮黴菌病、外傷；第 9 張另列接觸性皮膚炎（貓砂）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 五 -->
+      <section class="chapter" id="s5">
+        <div class="chapter-head"><span class="chapter-num">05</span><h2>已做的排除與處置</h2></div>
+        <p>📄 (8)(9)</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>鑑別診斷</th><th>做了什麼</th></tr></thead>
+            <tbody>
+              <tr><td>環境過敏原（FASS）</td><td>定期居家清潔</td></tr>
+              <tr><td>食物不良反應</td><td>嚴格飲食排除試驗：z/d</td></tr>
+              <tr><td>昆蟲過敏</td><td>每月 selamectin（Revolution）</td></tr>
+              <tr><td>EGC 藥物治療</td><td>Prednisolone 1 mg/kg → 0.5 mg/kg SID PO</td></tr>
+              <tr><td>接觸性皮膚炎（食碗）</td><td>塑膠碗換成陶瓷碗</td></tr>
+              <tr><td>FIV／FeLV</td><td>SNAP 陰性</td></tr>
+              <tr><td>FCV</td><td>未做 PCR</td></tr>
+              <tr><td>續發膿皮症</td><td>皮膚細胞學：輕度嗜酸性球發炎，沒有細菌</td></tr>
+              <tr><td>皮黴菌病</td><td>Wood’s lamp 陰性</td></tr>
+              <tr><td><em>Demodex gatoi</em>、<em>Notoedres</em></td><td>未做皮膚搔刮</td></tr>
+              <tr><td>機械／化學傷害、異物</td><td>病史詢問已排除咬硬物、腐蝕性物質、吞食異物</td></tr>
+              <tr><td>SCC／MCT</td><td>未做切片</td></tr>
+              <tr><td>牙齦問題</td><td>定期刷牙、COHAT</td></tr>
+              <tr><td>腳掌結痂</td><td>換掉發霉的貓砂並清潔環境；bromelain 10 mg/kg BID PO＋速癒凝膠；Wood’s lamp 陰性；未做切片</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="fig" style="max-width:420px">
+          <img src="photos/10-skin-cytology.jpg" alt="皮膚細胞學：嗜酸性球" loading="lazy">
+          <figcaption>📄 (8) 皮膚細胞學：輕度嗜酸性球發炎（可見分葉核的嗜酸性球），沒有細菌。</figcaption>
+        </figure>
+        <div class="lit">
+          <span class="lit-tag">💡 補充：這裡還有幾個缺口</span>
+          <p>以下是我自己整理的觀察，不是課堂內容：</p>
+          <p>・簡報說「嚴格飲食排除試驗：z/d」，但第一節也寫了「z/d 乾糧一年＋罐頭和零食」。<strong>有混餵就不算排除試驗</strong>，所以食物過敏其實還沒排除。報告者自己的第 3 題也是在問這件事。</p>
+          <p>・<em>Demodex gatoi</em> 會傳染、會癢，而且皮膚搔刮常常找不到；如果要排除，可以考慮直接做 lime sulfur 或 isoxazoline 試驗性治療。</p>
+          <p>・腳掌病灶如果有膿疱或痂皮，壓片細胞學看到<strong>棘層鬆解細胞（acantholytic cells）</strong>就要想 PF；這和 EGC 的治療方向不同。</p>
+        </div>
+      </section>
+
+      <!-- 六 -->
+      <section class="chapter" id="s6">
+        <div class="chapter-head"><span class="chapter-num">06</span><h2>尚未排除的鑑別與計畫</h2></div>
+        <p>📄 (10)</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>還沒排除的鑑別診斷</th><th>計畫</th></tr></thead>
+            <tbody>
+              <tr><td>EGC，續發於環境過敏原（FASS）</td><td>Cyclosporine 7 mg/kg SID PO × 4–6 週；prednisolone 1 mg/kg SID PO</td></tr>
+              <tr><td>免疫媒介：PF</td><td rowspan="2">治療沒反應時做皮膚／黏膜切片</td></tr>
+              <tr><td>腫瘤：MCT、SCC</td></tr>
+              <tr><td>FCV</td><td>如果出現嚴重口腔潰瘍，做口腔拭子 PCR</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="fig">
+          <div class="fig-grid">
+            <img src="photos/10-2026-gingival.jpg" alt="牙齦紅" loading="lazy">
+            <img src="photos/10-2026-incisors.jpg" alt="門齒與下唇" loading="lazy">
+            <img src="photos/10-pad-ra.jpg" alt="右前腳掌結痂" loading="lazy">
+            <img src="photos/10-pad-rl.jpg" alt="右後腳掌結痂" loading="lazy">
+          </div>
+          <figcaption>📄 (11) 2026/7–10：牙齦紅、門齒與下唇，以及右前（RA）與右後（RL）腳掌周圍結痂。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 七 -->
+      <section class="chapter" id="s7">
+        <div class="chapter-head"><span class="chapter-num">07</span><h2>2026/11 COHAT</h2></div>
+        <p>📄 (12)(13) 2026/11（1 歲 8 個月）第二次 COHAT：</p>
+        <ul>
+          <li><strong>沒有牙周病</strong>。</li>
+          <li>增生性牙齦做了<strong>牙齦切除術（gingivectomy）</strong>。</li>
+          <li><strong>預防性拔除 109 與 209</strong>，讓居家口腔清潔比較容易。</li>
+          <li>術後：amoxicillin-clavulanate 10 mg/kg BID × 7 天；robenacoxib 1 mg/kg SID × 7 天。</li>
+        </ul>
+        <p><strong>術前血檢（2026/11/24）</strong>：CBC 都在參考範圍內，EOS 0.64 K/µL（7.2%）；BUN 14 mg/dL（略低），CREA 1.2，ALB 2.8，GLOB 4.5；NH3 32 µmol/L、餐前膽酸 &lt; 1.0 µmol/L；feline NT-proBNP &lt; 50 pmol/L。</p>
+        <figure class="fig">
+          <img src="photos/10-preop-cbc.jpg" alt="術前 CBC" loading="lazy">
+          <figcaption>📄 (12) 術前 CBC（ProCyte Dx，2026/11/24）。</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="photos/10-preop-chem.jpg" alt="術前生化、NH3、膽酸、NT-proBNP" loading="lazy">
+          <figcaption>📄 (12) 術前 NH3、膽酸、NT-proBNP 與生化（投影片只露出部分項目）。</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="photos/10-cohat-rads-pre.jpg" alt="COHAT 全口牙科 X 光" loading="lazy">
+          <figcaption>📄 (13) COHAT 全口牙科 X 光。</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="photos/10-cohat-rads-post.jpg" alt="術後 X 光" loading="lazy">
+          <figcaption>📄 (13) 術後比較：109、209 拔除位置（第 9、3 張）。</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="photos/10-cohat-chart.jpg" alt="牙科紀錄表與術中照片" loading="lazy">
+          <figcaption>📄 (13) 牙科紀錄表（109、209 標示「拔」）與術中照片。</figcaption>
+        </figure>
+        <div class="lit">
+          <span class="lit-tag">💡 補充：robenacoxib 和類固醇</span>
+          <p>術後開了 robenacoxib 7 天。NSAID 和全身性類固醇併用會增加腸胃潰瘍風險，一般建議 prednisolone 停藥後隔幾天再開始 NSAID。簡報沒寫手術時 pred 和 cyclosporine 是否還在吃，值得確認。</p>
+        </div>
+      </section>
+
+      <!-- 八 -->
+      <section class="chapter" id="s8">
+        <div class="chapter-head"><span class="chapter-num">08</span><h2>討論問題</h2></div>
+        <p>📄 (14) 報告者準備問梅醫師的三個問題：</p>
+        <div class="qbox">
+          <span class="who">Q1</span>
+          <p>這種「類固醇一停就快速復發」的 EGC，建議什麼時候加入 cyclosporine？例如類固醇提高到某個劑量仍控制不好時才加，還是反覆復發就應該加？</p>
+        </div>
+        <div class="qbox">
+          <span class="who">Q2</span>
+          <p>類固醇和免疫調節劑併用時，劑量各是多少？類固醇用多久可以退場，改由免疫調節劑維持？</p>
+        </div>
+        <div class="qbox">
+          <span class="who">Q3</span>
+          <p>反覆發生 EGC 的貓，飲食上有什麼建議？這隻過去一年雖然吃 z/d，但仍混餵零食和罐頭。如果要重新做嚴格 8 週飲食排除試驗，要繼續只吃 z/d，還是換成新穎單一蛋白或其他水解處方（例如皇家 Anallergenic）？</p>
+        </div>
+        <div class="pending">
+          <p><strong>🎤 梅醫師的回答：待補</strong></p>
+          <p>錄音或完整記錄到了之後，會把梅醫師的回答與其他討論補進這一節，並在前面各節加上 🎤 標示。</p>
+        </div>
+      </section>
+
+      <!-- 九 -->
+      <section class="chapter" id="s9">
+        <div class="chapter-head"><span class="chapter-num">09</span><h2>💡 個人整理：EGC 重點</h2></div>
+        <div class="lit">
+          <span class="lit-tag">💡 教科書整理，非課堂內容；錄音到了再對照修正</span>
+          <p><strong>EGC 是反應型態，不是診斷</strong>：包括嗜酸性斑塊（eosinophilic plaque）、嗜酸性肉芽腫（線狀、下唇／下巴腫、口腔或舌下肉芽腫）、無痛性潰瘍（indolent ulcer，上唇）。多數續發於過敏，依序常見為跳蚤、食物、環境過敏（FASS）。年輕貓也有自發性、會自己消退的形式。</p>
+          <p><strong>排除順序</strong>：① 嚴格跳蚤控制（家中所有動物）→ ② 8 週嚴格飲食排除試驗（不能有零食、罐頭、調味藥物，只能吃一種新穎蛋白或水解處方；復發後再挑戰才算確認）→ ③ 剩下的歸為 FASS。</p>
+          <p><strong>Cyclosporine</strong>（常見用法）：7 mg/kg SID PO，起效約 4–6 週，所以初期常和 prednisolone 併用；控制後先把 pred 減掉，再把 cyclosporine 拉長到 EOD、一週兩次。開始前驗 FIV／FeLV，並建議檢查弓蟲抗體；室內貓、不吃生食。常見副作用是嘔吐、軟便。</p>
+          <p><strong>其他選項</strong>：oclacitinib（貓為 off-label）、短效注射類固醇（methylprednisolone acetate 長期使用會增加糖尿病與心衰竭風險，不建議反覆使用）。對治療沒反應的口腔或腳掌病灶要做切片，排除 SCC、MCT 和 PF。</p>
+        </div>
+      </section>
+
+      <!-- 十 -->
+      <section class="chapter" id="s10">
+        <div class="chapter-head"><span class="chapter-num">10</span><h2>參考資料</h2></div>
+        <ol class="refs">
+          <li>
+            <div class="ref-body">
+              <p>Feline Eosinophilic Granuloma Complex 病例簡報（襪襪，報告者：鄭畬心醫師），14 張投影片。2026-11-30。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="note">
+    整理自襪襪病例簡報（報告者鄭畬心醫師，2026-11-30 梅醫師病例討論），目前為講義版，尚未加入討論錄音；💡 為個人補充，非課堂內容。供個人臨床參考使用，非正式發表文獻；診斷邏輯與用藥劑量請以原始病歷、最新文獻及主治獸醫師判斷為準。回到<a href="index.html">梅醫師病例討論</a>列表。
+  </footer>
+
+</div>
+</body>
+</html>
