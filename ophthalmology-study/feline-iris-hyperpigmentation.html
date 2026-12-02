@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貓虹膜色素沉著：眼球保留、存活與 AS-OCT 分期｜眼科讀書會</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('ophthoStudyGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #1D4ED8;
+    --primary-light: #DBEAFE;
+    --secondary: #0891b2;
+    --accent: #1d4ed8;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #0B1A3A;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #BFDBFE; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #1E3A8A;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #BFDBFE; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #BFDBFE;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #1E3A8A;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #A86A88;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #831843 0%, #DB2777 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #0B1A3A; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #1E3A8A; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #dbeafe; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #BFDBFE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #f8fbff; }
+<style>
+  .fig img { border-color: #BFDBFE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+<style>
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; }
+  .flow-step { background:#dbeafe; color:#1e3a8a; border-radius:8px; padding:6px 10px; font-size:13.5px; font-weight:600; }
+  .flow-arrow { color:#1d4ed8; font-weight:700; }
+</style>
+<style>
+  .slide-pair { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .slide-pair { grid-template-columns: 1fr; } }
+  .flag { border-left: 4px solid #dc2626; background:#fef2f2; border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+</style>
+</head>
+
+<body>
+
+<a class="home-link-fab" href="index.html">← 眼科讀書會</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← 眼科讀書會</a>
+  <div class="logo">
+    <h2>02｜貓虹膜色素沉著<br>與 AS-OCT 分期</h2>
+    <p>眼科讀書會｜2026-12-02｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">開場：見黑就摘？</a>
+    <div class="nav-section">Gregorio 2026</div>
+    <a href="#s1">1. 臨床背景</a>
+    <a href="#s2">2. 研究設計與病例</a>
+    <a href="#s3">3. 結果</a>
+    <a href="#s4">4. 討論與實證評估</a>
+    <a href="#s5">5. 臨床應用</a>
+    <div class="nav-section">Komatsu 2024</div>
+    <a href="#s6">6. AS-OCT 分期</a>
+    <div class="nav-section">整理</div>
+    <a href="#s7">7. 速查</a>
+    <a href="#s8">8. 讀書會討論</a>
+  </nav>
+</nav>
+
+<div id="main">
+
+  <div class="page-header">
+    <h1>貓虹膜色素沉著：疾病進展、眼球保留與長期存活＋AS-OCT 分期</h1>
+    <p>眼科讀書會｜2026-12-02（線上，兩週一次）｜主報：待補｜講評：蔡醫師</p>
+    <div class="tags">
+      <span class="tag">FIH</span><span class="tag">FDIM</span><span class="tag">Iris melanosis</span>
+      <span class="tag">眼球摘除</span><span class="tag">隅角鏡</span><span class="tag">AS-OCT</span>
+      <span class="tag">PN ratio</span><span class="tag">高反射線</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 投影片</span> 讀書會簡報（41 張，全部依序收錄）
+    <span class="src src-add">💡 補充</span> 整理者補充
+    <span class="src src-fix">⚠️ 勘誤</span> 投影片中需要核對的地方
+    <br><span class="muted">文獻：Gregorio EN, Lassaline ME, Holt E. Vet Ophthalmol 2026（Wiley）；Komatsu H et al. Vet Sci 2024;11:261, doi:10.3390/vetsci11060261。原文圖片版權屬原出版者，本頁僅供內部學習。讀書會錄音尚未整理，之後補 🎤。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li><strong>FIH ≠ 立即摘除</strong>：85 隻貓，保留組 84% 保住眼球；中位存活 1450 vs 1520 天，無顯著差異（P = 0.68）</li>
+      <li>摘除組有 <strong>31% 病理是良性</strong> melanosis → 「見黑即摘」有過度治療風險</li>
+      <li>紅燈：<strong>立體增厚、dyscoria、隅角侵犯、繼發青光眼</strong>、前房色素散布 → 評估轉移後摘除</li>
+      <li>追蹤靠<strong>同光源同角度照片＋雙眼眼壓＋隅角鏡</strong>；穩定 6 個月一次，有變化縮短到 1–2 個月</li>
+      <li>AS-OCT：絕對厚度分不出良惡性；<strong>PN ratio 上升＋表面高反射線消失</strong> → 懷疑早期 FDIM</li>
+      <li>限制：保留組沒有病理（選擇偏差）；OCT 研究只有 18 隻</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🎯</div>
+      <h2>開場：見黑就摘？</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>封面與 Figure 1</h3><figure class="fig"><img src="photos/02-01.jpg" alt="投影片 1" loading="lazy"><figcaption><span class="src src-slide">📄 1</span> 封面：Gregorio, Lassaline, Holt. Iris Hyperpigmentation in Cats: Progression, Globe Retention and Long-Term Survival. Vet Ophthalmol 2026</figcaption></figure><figure class="fig"><img src="photos/02-02.jpg" alt="投影片 2" loading="lazy"><figcaption><span class="src src-slide">📄 2</span> Figure 1｜初診虹膜色素沉著的多樣性（原文 p.4）</figcaption></figure><ul><li><span class="src src-slide">📄</span> A–C 後續在外院摘除；D、E、H、J、L 持續監測；F、G、I、K 摘除後病理確診 FDIM。</li><li><span class="src src-slide">📄</span> <strong>初診外觀差異很大，不能只憑照片判斷良惡性。</strong></li></ul></div><div class="subsection"><h3>報告大綱與核心問題</h3><figure class="fig"><img src="photos/02-03.jpg" alt="投影片 3" loading="lazy"><figcaption><span class="src src-slide">📄 3</span> 報告大綱</figcaption></figure><figure class="fig"><img src="photos/02-04.jpg" alt="投影片 4" loading="lazy"><figcaption><span class="src src-slide">📄 4</span> 核心臨床問題：持續追蹤 vs 早期摘除</figcaption></figure><ul><li><span class="src src-slide">📄</span> 持續追蹤：保留眼球和視力；風險是錯過介入時機，進展成 FDIM 甚至轉移。</li><li><span class="src src-slide">📄</span> 早期摘除：根除潛在腫瘤；風險是<strong>過度治療</strong>，犧牲有視力、不痛的眼睛。</li><li><span class="src src-slide">📄</span> 本研究要回答：<strong>能不能安全地保留這些眼球？</strong></li></ul><div class="flag"><span class="src src-fix">⚠️ 勘誤</span> 投影片 3 大綱「病理<strong>解</strong>果」應為「病理<strong>結</strong>果」。</div></div></div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🔬</div>
+      <h2>1. 臨床背景</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>疾病光譜與流行病學</h3><figure class="fig"><img src="photos/02-05.jpg" alt="投影片 5" loading="lazy"><figcaption><span class="src src-slide">📄 5</span> 疾病定義與流行病學</figcaption></figure><ul><li><span class="src src-slide">📄</span> 良性端：<strong>虹膜黑色素細胞增生（iris melanosis）</strong>，扁平、沒有併發症。惡性端：<strong>貓瀰漫性虹膜黑色素瘤（FDIM）</strong>，會增厚、破壞結構、轉移。</li><li><span class="src src-slide">📄</span> 兩者早期肉眼很難分辨，臨床上統稱 <strong>FIH（feline iris hyperpigmentation）</strong>。</li><li><span class="src src-slide">📄</span> 投影片數字：好發 11.5 歲中老年貓；FDIM 佔貓原發眼內腫瘤 68%；惡性轉化率 45–63%（歷史文獻估計）。</li></ul><div class="flag"><span class="src src-fix">⚠️ 勘誤</span> 惡性相關的數字在整份簡報裡用了三種說法：投影片 5「惡性轉化率 45–63%」、投影片 21「轉移率達 63%」、投影片 32「轉移致死率 19–66%」。「轉化」「轉移」「致死」是不同指標，需要回原始文獻確認各自出處。</div></div><div class="subsection"><h3>病理生理：從色素沉著到惡性轉移</h3><figure class="fig"><img src="photos/02-06.jpg" alt="投影片 6" loading="lazy"><figcaption><span class="src src-slide">📄 6</span> 病理生理學</figcaption></figure><ul><li><span class="src src-slide">📄</span> ① 起點：虹膜前表面黑色素細胞異常增殖 → ② 侵犯虹膜基質，造成<strong>瞳孔變形（dyscoria）</strong>、虹膜活動力下降 → ③ 色素細胞脫落或直接侵犯<strong>虹膜角膜角（ICA）</strong>，房水排出受阻，引發<strong>繼發性青光眼</strong> → ④ 經鞏膜靜脈叢進入血流，最常轉移到<strong>肝臟和肺臟</strong>。</li></ul></div><div class="subsection"><h3>目前臨床痛點與研究目的</h3><figure class="fig"><img src="photos/02-07.jpg" alt="投影片 7" loading="lazy"><figcaption><span class="src src-slide">📄 7</span> 臨床挑戰與研究目的</figcaption></figure><ul><li><span class="src src-slide">📄</span> 痛點：缺乏非侵入、準確的早期確診工具（虹膜切片有風險）；過去文獻多是已摘除眼球的病理回溯，<strong>缺少保留眼球的長期存活數據</strong>。</li><li><span class="src src-slide">📄</span> 主要目的：評估 FIH 貓採「保留眼球＋持續追蹤」策略下的長期存活。次要目的：量化進展速度，比較保留組和摘除組的預後。</li></ul></div></div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">📐</div>
+      <h2>2. 研究設計與病例</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>研究設計與篩選</h3><figure class="fig"><img src="photos/02-08.jpg" alt="投影片 8" loading="lazy"><figcaption><span class="src src-slide">📄 8</span> 研究設計</figcaption></figure><figure class="fig"><img src="photos/02-09.jpg" alt="投影片 9" loading="lazy"><figcaption><span class="src src-slide">📄 9</span> 病例篩選流程</figcaption></figure><ul><li><span class="src src-slide">📄</span> Penn Vet 與 UC Davis 的<strong>多中心回溯性世代研究</strong>，2010–2024 年收案，追蹤最長 14 年，證據等級 Level III。</li><li><span class="src src-slide">📄</span> 初始 120 隻 → 排除 35 隻（追蹤 &lt;6 個月、病歷不全、合併其他眼內腫瘤）→ <strong>最終 85 隻</strong>。</li><li><span class="src src-slide">📄</span> 嚴格排除確保了追蹤數據可靠，但<strong>可能也排除了惡化太快、早期失訪的病例</strong>。</li></ul></div><div class="subsection"><h3>分組、資料收集與統計</h3><figure class="fig"><img src="photos/02-10.jpg" alt="投影片 10" loading="lazy"><figcaption><span class="src src-slide">📄 10</span> 診斷標準與病例分組</figcaption></figure><figure class="fig"><img src="photos/02-11.jpg" alt="投影片 11" loading="lazy"><figcaption><span class="src src-slide">📄 11</span> 資料收集與統計分析</figcaption></figure><ul><li><span class="src src-slide">📄</span> <strong>眼球保留組 50 隻</strong>：只做定期眼科追蹤（拍照、眼壓、隅角鏡）；病灶相對早期、沒有繼發青光眼、有視力，或飼主拒絕手術。</li><li><span class="src src-slide">📄</span> <strong>眼球摘除組 35 隻</strong>：摘除並送病理；病灶進展快、有 dyscoria、繼發青光眼或葡萄膜炎、高度懷疑惡性。</li><li><span class="src src-slide">📄</span> 兩組初診年齡和品種分布沒有顯著差異（P &gt; 0.05）。</li><li><span class="src src-slide">📄</span> 追蹤間隔中位數 4.5 個月；評估病灶面積變化、繼發青光眼／葡萄膜炎、遠端轉移。Kaplan-Meier 存活曲線、log-rank test 比較兩組，P &lt; 0.05 為顯著。</li></ul></div></div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">📊</div>
+      <h2>3. 結果</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>病例基本資料與臨床進展</h3><figure class="fig"><img src="photos/02-12.jpg" alt="投影片 12" loading="lazy"><figcaption><span class="src src-slide">📄 12</span> 結果 I：病例基本資料</figcaption></figure><figure class="fig"><img src="photos/02-13.jpg" alt="投影片 13" loading="lazy"><figcaption><span class="src src-slide">📄 13</span> 結果 II：臨床症狀與疾病進展</figcaption></figure><ul><li><span class="src src-slide">📄</span> 平均 11.5 歲（3–18 歲）；公貓 45%（38/85）、母貓 55%（47/85）；米克斯 75%（64/85）。</li><li><span class="src src-slide">📄</span> <strong>單眼 95%</strong>（81/85）；初診型態斑點狀 60%、瀰漫性 40%。</li><li><span class="src src-slide">📄</span> 病灶擴大 65%（55/85），平均 24 個月；dyscoria 20%（17/85），強烈暗示基質被侵犯；繼發青光眼 15%（13/85），平均在初診後 36 個月；葡萄膜炎 10%（9/85）。</li><li><span class="src src-slide">📄</span> 小結：<strong>病灶擴大幾乎是必經過程</strong>，會不會出現青光眼、何時出現，才是要不要摘除的關鍵。</li></ul></div><div class="subsection"><h3>眼球保留率與存活</h3><figure class="fig"><img src="photos/02-14.jpg" alt="投影片 14" loading="lazy"><figcaption><span class="src src-slide">📄 14</span> 結果 III：治療結果與眼球保留率</figcaption></figure><figure class="fig"><img src="photos/02-15.jpg" alt="投影片 15" loading="lazy"><figcaption><span class="src src-slide">📄 15</span> 結果 IV：存活數據</figcaption></figure><ul><li><span class="src src-slide">📄</span> 保留組：<strong>84%（42/50）保住眼球</strong>到研究結束或死亡；16%（8/50）因惡化最後摘除。</li><li><span class="src src-slide">📄</span> 摘除組：病理 <strong>31%（11/35）是良性 melanosis</strong>，69%（24/35）是 FDIM → 凸顯過度治療的風險。</li><li><span class="src src-slide">📄</span> 中位存活時間：保留組 <strong>1450 天</strong>、摘除組 <strong>1520 天</strong>，P = 0.68，沒有顯著差異。</li><li><span class="src src-slide">📄</span> 腫瘤轉移相關死亡：保留組 12%（6/50）vs 摘除組 14%（5/35），P = 0.75。</li></ul></div><div class="subsection"><h3>原文病例照片</h3><figure class="fig"><img src="photos/02-16.jpg" alt="投影片 16" loading="lazy"><figcaption><span class="src src-slide">📄 16</span> Figure 2｜確診 FDIM 的縱向變化（原文 p.5）</figcaption></figure><figure class="fig"><img src="photos/02-18.jpg" alt="投影片 18" loading="lazy"><figcaption><span class="src src-slide">📄 18</span> Figure 3｜進展與組織病理（原文 p.5）</figcaption></figure><ul><li><span class="src src-slide">📄</span> Fig. 2：三例都摘除並經病理確診，進展速度差很多：11 歲母貓 10 個月、7 歲公貓 2 個月、3 歲母貓 23 個月。</li><li><span class="src src-slide">📄</span> Fig. 3：7 歲公貓 2020/4 → 2023/2（間隔 34 個月），2024/12 摘除；腫瘤侵犯虹膜葉、前睫狀體、睫狀裂及角膜後方，病理為 FDIM 合併繼發性青光眼。</li></ul></div><div class="subsection"><h3>晚期高風險特徵</h3><figure class="fig"><img src="photos/02-17.jpg" alt="投影片 17" loading="lazy"><figcaption><span class="src src-slide">📄 17</span> 臨床影像分析：晚期高風險特徵</figcaption></figure><ul><li><span class="src src-slide">📄</span> 紅箭頭：虹膜表面明顯增厚，呈天鵝絨狀或結節狀凸起。黃箭頭：瞳孔邊緣不規則（dyscoria），代表括約肌或開大肌被浸潤。藍箭頭：色素擴展到虹膜角膜角，或伴隨角膜水腫（眼壓上升）。</li><li><span class="src src-slide">📄</span> 出現任何一項，都強烈暗示已經惡化，建議停止追蹤、摘除眼球。</li></ul><div class="flag"><span class="src src-fix">⚠️ 勘誤</span> 這張圖說提到紅、黃、藍三種箭頭，但圖上看不到箭頭；標題寫「Figure 2」，但原文 Figure 2 是投影片 16 的六格圖。建議確認圖片來源，或換成原文圖並標上箭頭。</div></div><div class="subsection"><h3>Kaplan-Meier 存活曲線</h3><figure class="fig"><img src="photos/02-19.jpg" alt="投影片 19" loading="lazy"><figcaption><span class="src src-slide">📄 19</span> 存活曲線解析（投影片註明「依原文 Figure 5 模擬」）</figcaption></figure><ul><li><span class="src src-slide">📄</span> 兩條曲線重疊，再次說明整體存活沒有顯著差異。</li><li><span class="src src-slide">📄</span> 限制：曲線尾端樣本數少，會出現大幅階梯狀下降（右尾效應）；沒有完全排除非腫瘤死亡，老年貓的共病（如慢性腎病）可能有干擾。</li></ul><div class="flag"><span class="src src-fix">⚠️ 勘誤</span> <strong>這張重畫的曲線和數據矛盾。</strong>X 軸只畫到約 600 天，存活率在 400 天左右就降到 0.5，可是同一份簡報寫的中位存活是 1450／1520 天。這是「模擬」圖，不是原文數據，請以原文 Figure 5 為準。</div></div></div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">⚖️</div>
+      <h2>4. 討論與實證評估</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>作者觀點與文獻比較</h3><figure class="fig"><img src="photos/02-20.jpg" alt="投影片 20" loading="lazy"><figcaption><span class="src src-slide">📄 20</span> 討論：作者觀點</figcaption></figure><figure class="fig"><img src="photos/02-21.jpg" alt="投影片 21" loading="lazy"><figcaption><span class="src src-slide">📄 21</span> 文獻比較矩陣</figcaption></figure><ul><li><span class="src src-slide">📄</span> ① 早期、沒有結構破壞的 FIH，<strong>定期追蹤是安全的選擇</strong>。② 進展速度因貓而異，<strong>個體化的監測頻率</strong>比單一標準重要。③ 過早摘除雖然能阻斷轉移，但良性摘除率很高；作者建議以<strong>出現併發症</strong>當手術門檻。</li><li><span class="src src-slide">📄</span> 和 Kalishman 1998 比較：過去研究分析已摘除眼球的病理與轉移率，建議一診斷就摘除；本研究首次針對未摘除的追蹤組做長期存活分析，挑戰「見黑即摘」。</li></ul></div><div class="subsection"><h3>研究優勢與限制</h3><figure class="fig"><img src="photos/02-22.jpg" alt="投影片 22" loading="lazy"><figcaption><span class="src src-slide">📄 22</span> EBM：研究優勢</figcaption></figure><figure class="fig"><img src="photos/02-23.jpg" alt="投影片 23" loading="lazy"><figcaption><span class="src src-slide">📄 23</span> EBM：研究限制與偏差</figcaption></figure><ul><li><span class="src src-slide">📄</span> 優勢：追蹤 4.5 個月到 14 年；比較真實世界最常見的兩種決策；結合存活時間和病理確診。</li><li><span class="src src-slide">📄</span> <strong>選擇偏差</strong>：保留組初診時可能本來就比較輕微或長得慢，摘除組一開始就有高惡性特徵 → 「存活無差異」不能直接推廣到所有病例。</li><li><span class="src src-slide">📄</span> <strong>失訪</strong>：回溯研究的通病，部分失訪病例可能已經轉移死亡，可能高估存活率。</li><li><span class="src src-slide">📄</span> <strong>診斷極限</strong>：保留組沒有病理切片，不知道其中多少其實已是 FDIM，只能稱為 FIH。</li></ul></div></div>
+  </div>
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🩺</div>
+      <h2>5. 臨床應用</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>初診檢查與紅綠燈</h3><figure class="fig"><img src="photos/02-24.jpg" alt="投影片 24" loading="lazy"><figcaption><span class="src src-slide">📄 24</span> 臨床應用 I：標準化初診檢查</figcaption></figure><figure class="fig"><img src="photos/02-25.jpg" alt="投影片 25" loading="lazy"><figcaption><span class="src src-slide">📄 25</span> 臨床應用 II：高風險特徵辨識矩陣</figcaption></figure><ul><li><span class="src src-slide">📄</span> 初診建立基準線：<strong>高解析度拍照</strong>（正面光＋側邊裂隙光）、<strong>雙眼眼壓</strong>（注意微小不對稱）、<strong>隅角鏡</strong>（強烈建議）、全身檢查（肝腎功能、胸腔 X 光）。</li><li><span class="src src-slide">📄</span> 綠燈（可保守追蹤）：色素扁平、PLR 正常且瞳孔邊緣平滑、眼壓正常對稱且隅角開放、病灶面積多次追蹤無明顯變化。</li><li><span class="src src-slide">📄</span> 紅燈（轉診／摘除）：虹膜表面天鵝絨狀增厚或結節、dyscoria 或活動力受限、隅角鏡下可見色素細胞侵犯、難控制的青光眼或持續葡萄膜炎、色素脫落散布在前房。</li></ul></div><div class="subsection"><h3>追蹤計畫與決策流程</h3><figure class="fig"><img src="photos/02-26.jpg" alt="投影片 26" loading="lazy"><figcaption><span class="src src-slide">📄 26</span> 臨床應用 III：長期追蹤計畫</figcaption></figure><figure class="fig"><img src="photos/02-27.jpg" alt="投影片 27" loading="lazy"><figcaption><span class="src src-slide">📄 27</span> 臨床應用 IV：FIH 診療決策演算法</figcaption></figure><ul><li><span class="src src-slide">📄</span> 初診後每 2–3 個月回診，建立個體惡化速度；穩定的可延長到每 6 個月；面積擴大但沒有紅燈 → 縮短到每 1–2 個月。</li><li><span class="src src-slide">📄</span> 回診必檢 3 項：同光源、同角度對比照；雙眼眼壓；裂隙燈（前房閃輝、虹膜厚度）。</li><li><span class="src src-slide">📄</span> 流程：有紅燈 → 胸腔 X 光＋腹部超音波評估轉移 → 無轉移則早期摘除＋病理；已轉移則安寧緩和。沒有紅燈 → 安全追蹤路徑。</li></ul></div><div class="subsection"><h3>飼主溝通與 5 個黃金法則</h3><figure class="fig"><img src="photos/02-28.jpg" alt="投影片 28" loading="lazy"><figcaption><span class="src src-slide">📄 28</span> 臨床應用 V：飼主溝通策略</figcaption></figure><figure class="fig"><img src="photos/02-29.jpg" alt="投影片 29" loading="lazy"><figcaption><span class="src src-slide">📄 29</span> 結論：5 個黃金法則</figcaption></figure><ul><li><span class="src src-slide">📄</span> 飼主常問「長黑斑是不是癌症？要馬上摘嗎？」→ 回應：摘除病例有 31% 是良性，保留組存活和摘除組沒有顯著差異。</li><li><span class="src src-slide">📄</span> 保守追蹤的代價是<strong>必須嚴格遵守回診</strong>；事先講好「停損點」：出現青光眼或 dyscoria 時，摘除就是必要選項。</li><li><span class="src src-slide">📄</span> 5 法則：① FIH ≠ 立即摘除 ② 存活率無顯著差異 ③ 面積擴大未必惡性，但<strong>立體增厚、dyscoria</strong> 是強烈惡化指標 ④ <strong>隅角鏡</strong>是關鍵：隅角被侵犯或繼發青光眼 → 立即摘除 ⑤ 標準化影像紀錄是評估進展的唯一客觀工具。</li></ul></div></div>
+  </div>
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🔦</div>
+      <h2>6. 第二篇：AS-OCT 分期（Komatsu 2024）</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>封面與大綱</h3><figure class="fig"><img src="photos/02-30.jpg" alt="投影片 30" loading="lazy"><figcaption><span class="src src-slide">📄 30</span> Komatsu H et al. A Pilot Study to Evaluate the Usefulness of Optical Coherence Tomography for Staging Iris Pigmented Lesions in Cats. Vet Sci 2024;11:261（MDPI，開放取用）</figcaption></figure><figure class="fig"><img src="photos/02-31.jpg" alt="投影片 31" loading="lazy"><figcaption><span class="src src-slide">📄 31</span> 大綱</figcaption></figure></div><div class="subsection"><h3>臨床困境與 AS-OCT</h3><figure class="fig"><img src="photos/02-32.jpg" alt="投影片 32" loading="lazy"><figcaption><span class="src src-slide">📄 32</span> 良性 melanosis vs 早期 FDIM 的兩難</figcaption></figure><figure class="fig"><img src="photos/02-33.jpg" alt="投影片 33" loading="lazy"><figcaption><span class="src src-slide">📄 33</span> 什麼是 AS-OCT</figcaption></figure><ul><li><span class="src src-slide">📄</span> 兩者外觀都是扁平色素斑，裂隙燈難判斷深淺；傳統超音波解析度約 100 µm，抓不到早期的微小增厚。</li><li><span class="src src-slide">📄</span> 太早摘：飼主抗拒（尤其還有視力）、不必要的手術；太晚摘：錯過時機。</li><li><span class="src src-slide">📄</span> AS-OCT 用 820–840 nm 近紅外低相干光，做角膜、虹膜、水晶體的斷層影像；SD-OCT 快、無創，多半不需鎮靜，10 分鐘內完成雙眼。</li></ul></div><div class="subsection"><h3>病例與測量參數</h3><figure class="fig"><img src="photos/02-34.jpg" alt="投影片 34" loading="lazy"><figcaption><span class="src src-slide">📄 34</span> 研究樣本：18 隻單眼虹膜色素病變貓</figcaption></figure><figure class="fig"><img src="photos/02-35.jpg" alt="投影片 35" loading="lazy"><figcaption><span class="src src-slide">📄 35</span> 參數：MIT 與 PN ratio</figcaption></figure><ul><li><span class="src src-slide">📄</span> 無病理對照組：疑似 melanosis 8 隻。病理確診組：melanosis 3 隻、早期 FDIM 4 隻、中晚期 FDIM 3 隻。患眼和健康對側眼都在手術前一個月內做 OCT。</li><li><span class="src src-slide">📄</span> <strong>MIT（平均虹膜厚度）</strong>：病灶區根部、中央、邊緣三點厚度的平均。盲點：每隻貓虹膜厚度不同，單看絕對值容易失準。</li><li><span class="src src-slide">📄</span> <strong>PN ratio</strong> = 患眼病灶區 MIT ÷ 對側健康眼同區 MIT，排除個體差異，量化病灶的「相對增厚」。</li></ul></div><div class="subsection"><h3>OCT 影像與厚度結果</h3><figure class="fig"><img src="photos/02-36.jpg" alt="投影片 36" loading="lazy"><figcaption><span class="src src-slide">📄 36</span> OCT 影像：A 疑似 melanosis、B 確診 melanosis、C 早期 FDIM、D 晚期 FDIM</figcaption></figure><figure class="fig"><img src="photos/02-37.jpg" alt="投影片 37" loading="lazy"><figcaption><span class="src src-slide">📄 37</span> MIT 無差異，PN ratio 有差異</figcaption></figure><ul><li><span class="src src-slide">📄</span> 晚期 FDIM 虹膜嚴重增厚，光學穿透受限，無法完整評估 → <strong>OCT 適合早期鑑別</strong>，晚期要回到超音波。</li><li><span class="src src-slide">📄</span> 絕對厚度：疑似組 290 µm、確診 melanosis 352 µm、早期 FDIM 353 µm，<strong>沒有顯著差異</strong>（p = 0.61）。</li><li><span class="src src-slide">📄</span> PN ratio：melanosis 約 1.0；早期 FDIM <strong>1.28 ± 0.18</strong>（p &lt; 0.05）。早期惡性只增厚「數十微米」，所以肉眼和超音波看不出來。</li></ul></div><div class="subsection"><h3>高反射線與病理對照</h3><figure class="fig"><img src="photos/02-38.jpg" alt="投影片 38" loading="lazy"><figcaption><span class="src src-slide">📄 38</span> 質性標記：高反射線</figcaption></figure><figure class="fig"><img src="photos/02-39.jpg" alt="投影片 39" loading="lazy"><figcaption><span class="src src-slide">📄 39</span> OCT 與病理對照</figcaption></figure><ul><li><span class="src src-slide">📄</span> OCT 橫截面上，部分病灶表面有一條比基質更亮的白線：疑似 melanosis 75%（6/8）、確診 melanosis 100%（3/3）、<strong>早期 FDIM 0%</strong>。</li><li><span class="src src-slide">📄</span> Melanosis：色素細胞只堆在表面 → 表面高密度 vs 內部低密度基質，形成強烈對比 → 高反射線。</li><li><span class="src src-slide">📄</span> 早期 FDIM：腫瘤細胞突破表面、浸潤基質 → 密度落差消失 → <strong>高反射線消失＋基質增厚（PN ratio 上升）</strong>。</li></ul></div><div class="subsection"><h3>OCT 判讀流程與 Take-home</h3><figure class="fig"><img src="photos/02-40.jpg" alt="投影片 40" loading="lazy"><figcaption><span class="src src-slide">📄 40</span> AS-OCT 判讀流程</figcaption></figure><figure class="fig"><img src="photos/02-41.jpg" alt="投影片 41" loading="lazy"><figcaption><span class="src src-slide">📄 41</span> Take-Home Message</figcaption></figure><ul><li><span class="src src-slide">📄</span> 平坦色素斑 → 雙眼 AS-OCT。路徑 A：有高反射線＋PN ratio 接近 1.0 → 偏向 melanosis，定期 OCT 監控。路徑 B：高反射線消失＋PN ratio 明顯上升 → 高度懷疑早期 FDIM，積極介入（虹膜切除或摘除）。</li><li><span class="src src-slide">📄</span> 限制：晚期嚴重增厚的病灶看不穿，要用超音波；未鎮靜時可能有假影。</li><li><span class="src src-add">💡</span> PN ratio 和高反射線是<strong>小樣本先導研究</strong>（早期 FDIM 只有 4 隻）的結果，還需要更大規模驗證。</li></ul><div class="flag"><span class="src src-fix">⚠️ 勘誤</span> 投影片 40 用「PN ratio &gt; 1.2」當分界。原文報告的是早期 FDIM 平均 1.28 ± 0.18，不確定原文是否有提出 1.2 這個切點；如果是主報自訂，建議註明。</div></div></div>
+  </div>
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">📋</div>
+      <h2>7. 速查：兩篇怎麼一起用</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3><span class="src src-add">💡 整理</span> 整合兩篇的門診流程</h3><div class="tbl-wrap"><table>
+<tr><th>情境</th><th>Gregorio 2026（追蹤／存活）</th><th>Komatsu 2024（AS-OCT）</th></tr>
+<tr><td>扁平色素斑、無紅燈</td><td>保留眼球，每 2–3 個月拍照＋眼壓＋隅角鏡建立基準</td><td>有 OCT 的話雙眼掃描：高反射線在、PN ≈ 1.0 → 支持良性</td></tr>
+<tr><td>面積擴大但仍扁平</td><td>縮短到每 1–2 個月</td><td>PN ratio 上升或高反射線消失 → 提早介入</td></tr>
+<tr><td>增厚、dyscoria、隅角侵犯、繼發青光眼</td><td>紅燈：評估轉移 → 早期摘除＋病理</td><td>晚期 OCT 看不穿，改用超音波</td></tr>
+</table></div>
+<p class="p"><span class="src src-add">💡</span> 兩篇都是小樣本或回溯研究；保留組沒有病理，「存活無差異」受選擇偏差影響。和飼主溝通時講清楚：保守追蹤的前提是<strong>規律回診</strong>。</p></div></div>
+  </div>
+
+  <div class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🎤</div>
+      <h2>8. 讀書會討論</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="pending">讀書會錄音與蔡醫師講評整理中，之後補上。</div></div>
+  </div>
+
+  <div class="next-up">
+    <p>眼科讀書會兩週一次，下一次預計 12 月中。</p>
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+
+// Scrollspy
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=1"></script>
+</body>
+</html>
