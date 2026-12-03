@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>從腎臟看高血壓｜卓越講堂・腎臟系列</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('excellenceKidneyGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #0369A1;
+    --primary-light: #E0F2FE;
+    --secondary: #0891b2;
+    --accent: #0369a1;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #082F49;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #7DD3FC; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #0C4A6E;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #7DD3FC; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #7DD3FC;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #0C4A6E;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #5B9BC4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #0C4A6E 0%, #0284C7 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  h3.sub { font-size: 15px; font-weight: 700; color: var(--primary); margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--primary-light); }
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #082F49; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #0C4A6E; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #fce7f3; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #BAE6FD; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #f0f9ff; }
+</style>
+<style>
+  .fig.live img { border-color: #BAE6FD; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<a class="home-link-fab" href="index.html">← 腎臟系列</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← 卓越講堂・腎臟系列</a>
+  <div class="logo">
+    <h2>01｜從腎臟看高血壓</h2>
+    <p>Hypertension from renal aspect｜2026-12-03｜講義＋錄音</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">場次資訊</a>
+    <a href="#s1">1. 怎麼正確量血壓</a>
+    <a href="#s1-cuff">　工具、袖帶與擺位</a>
+    <a href="#s1-wc">　白袍效應與環境</a>
+    <a href="#s2">2. Gabapentin 與在家量血壓</a>
+    <a href="#s3">3. CKD 的高血壓：分期與機轉</a>
+    <a href="#s4">4. RAAS：經典與替代路徑</a>
+    <a href="#s4-drugs">　藥物對 RAAS 的影響</a>
+    <a href="#s5">5. 病例 Oreo：難治型高血壓＋急性失明</a>
+    <a href="#s5-er">　犬高血壓急症用藥</a>
+    <a href="#s6">6. 病例：17.5 歲波斯貓視網膜剝離</a>
+    <a href="#s6-er">　貓高血壓急症用藥</a>
+    <a href="#s7">7. 犬貓差異與 amlodipine 該不該單用</a>
+    <a href="#s8">8. AKI 的高血壓</a>
+    <a href="#s9">9. Take home message</a>
+    <a href="#s10">10. Q&amp;A</a>
+  </nav>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <div class="page-header">
+    <h1>從腎臟看高血壓</h1>
+    <p>Hypertension from renal aspect｜講者：林懿雙 獸醫師（伊甸園動物醫院）</p>
+    <p>2026 年 12 月 3 日｜聯盟獸醫教育中心 卓越講堂</p>
+    <div class="tags">
+      <span class="tag">全身性高血壓 SHT</span><span class="tag">CKD</span><span class="tag">AKI</span><span class="tag">IRIS 分期</span><span class="tag">RAAS／ACE2</span><span class="tag">amlodipine</span><span class="tag">telmisartan</span><span class="tag">白袍效應</span><span class="tag">gabapentin</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 講義</span> 講者投影片 PDF
+    <span class="src src-rec">🎤 錄音</span> 講者口述（課堂錄音整理）
+    <span class="src src-hand">✍️ 筆記</span> 你的課堂筆記
+    <span class="src src-photo">📸 現場</span> 現場投影片截圖（講義沒有）
+    <span class="src src-add">💡 補充</span> 整理者補充（非講者內容）
+    <br><span class="muted">講者投影片 PDF（Hypertension (handout).pdf，64 張）全部依序放入，編號即 PDF 頁碼。講者口述與 Q&amp;A 依課堂錄音（約 1 小時 10 分＋20 分鐘 Q&amp;A）整理；<strong>錄音從投影片 7 附近開始，投影片 1–6 沒有錄到</strong>。錄音辨識不清、無法確定的數字標 ❔。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li><strong>量對才談得上治療</strong>：固定同一台儀器、袖帶寬度為肢體周長 <strong>30–40%</strong>（犬約 40%、貓約 30%）、安靜房間、袖帶與右心房同高、量 5–7 次丟掉第一次取平均</li>
+      <li><strong>白袍效應</strong>很大：院內比在家 SBP 平均高 <strong>27.7 mmHg</strong>；狗主人不在場 SBP 明顯升高；年輕貓戴耳機可降約 11 mmHg</li>
+      <li><strong>Gabapentin 會降血壓</strong>：10 mg/kg 單劑，CKD 貓 129 vs 155 mmHg；量血壓前盡量不給，非給不可用低劑量，避免傳統 20 mg/kg</li>
+      <li>IRIS 分期：&lt;140 正常／140–159 前期／160–179 高血壓／≥180 嚴重；<strong>除非已有 TOD，一定要重複測量確認持續性</strong></li>
+      <li>視覺獵犬（灰狗等）用<strong>品種專屬參考值</strong>判斷風險</li>
+      <li>RAAS 有<strong>經典（Ang II／AT1R，壞）</strong>與<strong>替代（ACE2→Ang 1-7／Mas、AT2R，好）</strong>兩條路；蛋白尿 CKD 犬替代路徑已上升</li>
+      <li>非高血壓 CKD 貓與 SAH 貓<strong>循環 RAAS 沒有活化</strong>；<strong>amlodipine 會活化循環 RAAS</strong>（貓研究醛固酮不一定增加，另一研究醛固酮 ↑↑↑）</li>
+      <li><strong>犬 → RAAS 抑制劑優先（避免 CCB 單用）</strong>；<strong>貓 → amlodipine 優先</strong>；犬研究 <strong>telmisartan＋amlodipine 降壓最多（−45 mmHg）</strong></li>
+      <li>犬多為腎絲球病（PLN，UPC &gt;2），amlodipine 只擴張入球小動脈 → 腎絲球壓↑；L/T 型 CCB（azelnidipine）可同時擴張出球小動脈</li>
+      <li>高血壓急症要<strong>漸進降壓</strong>；ACEi＋ARB 併用要監測<strong>腎功能惡化（WRF）</strong>，併用 furosemide（OR 5.05）、原本就氮血症（OR 3.21）風險更高</li>
+      <li><strong>AKI</strong>：犬 80%、貓 60% 有高血壓，常是<strong>容積過載</strong>；SBP 維持 &lt;160、<strong>amlodipine 第一線</strong>、hydralazine／acepromazine 第二線、<strong>避免 ACEi/ARB</strong></li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">📌</div>
+      <h2>場次資訊</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-01-slide.jpg" alt="封面：封面：Hypertension from renal aspect｜2026.12.03｜伊甸園動物醫院 林懿雙獸醫師" loading="lazy"><figcaption>📄 封面｜封面：Hypertension from renal aspect｜2026.12.03｜伊甸園動物醫院 林懿雙獸醫師</figcaption></figure>
+<figure class="fig"><img src="photos/01-02-slide.jpg" alt="投影片 2：Outline" loading="lazy"><figcaption>📄 投影片 2｜Outline</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 怎麼正確量血壓？環境、儀器、gabapentin 的影響</li>
+<li><span class="src src-slide">📄</span> CKD 的高血壓 → 降壓藥介入 → AKI 的高血壓</li>
+<li><span class="src src-slide">📄</span> 病例討論（穿插三個病例）</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">🩺</div>
+      <h2>1. 怎麼正確量血壓</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<h3 class="sub" id="s1-cuff">工具、袖帶與擺位</h3>
+<figure class="fig"><img src="photos/01-03-slide.jpg" alt="投影片 3：Measurement of blood pressure：Doppler、Oscillometric、HDO；ISFM 血壓評估表" loading="lazy"><figcaption>📄 投影片 3｜Measurement of blood pressure：Doppler、Oscillometric、HDO；ISFM 血壓評估表</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 量測要注意四件事：<strong>工具</strong>（Doppler、oscillometric、HDO 高解析示波法）、<strong>部位</strong>、<strong>袖帶大小</strong>、<strong>安靜的房間</strong>。</li>
+<li><span class="src src-slide">📄</span> 投影片附 iCatCare／ISFM 的<strong>血壓評估表</strong>：記錄姿勢、袖帶位置、儀器、袖帶尺寸、操作者、緊迫程度，以及每次讀數與平均。</li>
+</ul>
+<figure class="fig"><img src="photos/01-04-slide.jpg" alt="投影片 4：Cuff size choice：袖帶寬度為肢體周長 30–40%" loading="lazy"><figcaption>📄 投影片 4｜Cuff size choice：袖帶寬度為肢體周長 30–40%</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>物種</th><th>袖帶寬度</th></tr>
+<tr><td>犬</td><td>約為量測部位肢體周長的 <strong>40%</strong></td></tr>
+<tr><td>貓</td><td>約為量測部位肢體周長的 <strong>30%</strong></td></tr>
+<tr><td>通則</td><td>袖帶放置處肢體周長的 <strong>30–40%</strong></td></tr>
+</table></div>
+<figure class="fig"><img src="photos/01-05-slide.jpg" alt="投影片 5：Cuff placement：DO's and DON'Ts（catvets.com hypertension toolkit）" loading="lazy"><figcaption>📄 投影片 5｜Cuff placement：DO's and DON'Ts（catvets.com hypertension toolkit）</figcaption></figure>
+<div class="grid2">
+<div class="card-mini"><h4>✅ DO</h4><ul><li>袖帶乾淨、魔鬼氈完好</li><li>傳導管線朝向遠離貓的方向</li><li>袖帶與心臟同高</li><li>側躺時綁在<strong>上方（非受壓側）</strong>的腳</li></ul></div>
+<div class="card-mini"><h4>❌ DON'T</h4><ul><li>魔鬼氈沾滿毛</li><li>管線朝向貓</li><li>袖帶低於心臟</li><li>綁在側躺時壓在下面的腳</li></ul></div>
+</div>
+<figure class="fig"><img src="photos/01-06-slide.jpg" alt="投影片 6：Measurement of blood pressure（回到量測重點）" loading="lazy"><figcaption>📄 投影片 6｜Measurement of blood pressure（回到量測重點）</figcaption></figure>
+
+<h3 class="sub" id="s1-wc">白袍效應與環境</h3>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 白袍效應不只是「白袍」：<strong>醫院的味道、上次被抽血的記憶、診間環境</strong>都會讓動物緊張；第一次來就被做很多事，第二、三次回診更容易緊張、血壓偏高。</li>
+<li><span class="src src-rec">🎤</span> 有時間就先安撫：零食轉移注意力、讓牠適應。<strong>不要第一次見面量一次偏高就認定高血壓</strong>，常要回診 2–3 次才確認（前提是沒有視網膜病變、剝離等嚴重 TOD）；沒有 TOD 時可 3–4 週後再確認。</li>
+</ul>
+<figure class="fig"><img src="photos/01-07-slide.jpg" alt="投影片 7：病例 Yummy：在家 HDO 140 mmHg，院內 200–220 mmHg" loading="lazy"><figcaption>📄 投影片 7｜病例 Yummy：在家 HDO 140 mmHg，院內 200–220 mmHg</figcaption></figure>
+<div class="alert alert-info"><span class="alert-icon">🐱</span><div><strong>病例 Yummy</strong>：14 歲 FS 蘇格蘭摺耳貓，PKD、ASD 與 HCM（曾胸水）、胰臟炎。2019/12 BUN 112、Crea 3.4，腎性貧血需靠 darbepoetin（DPO）。<strong>在家 HDO 140 mmHg</strong>，<strong>院內心跳 174 bpm、血壓 200–220 mmHg</strong> → 典型白袍效應。</div></div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 這是講者自己的病例：飼主在別院買了 HDO、學會自己量，<strong>在家量一週平均約 140</strong>；院內用震盪式、Doppler 怎麼量都是 <strong>180–200</strong>（口述數字，投影片寫 200–220）。這隻貓也在打 DPO，原本擔心是 DPO 或腎病本身造成高血壓。</li>
+<li><span class="src src-rec">🎤</span> 文獻平均差距沒那麼大，但<strong>個體差異可以很大</strong>（這隻差到 60 以上）→ 診斷高血壓要小心，盡量讓動物放鬆。</li>
+</ul>
+<figure class="fig"><img src="photos/01-08-slide.jpg" alt="投影片 8：Koo & Carr 2022（Can J Vet Res）：在家 vs 院內量血壓" loading="lazy"><figcaption>📄 投影片 8｜Koo & Carr 2022（Can J Vet Res）：在家 vs 院內量血壓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 犬貓院內（office）比在家量的血壓高：<strong>SBP 平均 +27.7 mmHg</strong>（95% CI 17.1–38.3，P &lt; 0.001）、<strong>DBP +12.9 mmHg</strong>（95% CI 6.4–19.5，P = 0.0007）。</li>
+<li><span class="src src-rec">🎤</span> 這篇回顧中，醫師造成的<strong>白袍效應盛行率約 41%</strong>。</li>
+<li><span class="src src-rec">🎤</span> 約十年前也有研究認為在家與院內差不多，但那些多在<strong>教學醫院</strong>：可以把貓從早上十點放到下午五點慢慢等牠休息，不同機構結果會不一樣，個體差異（variation）仍然很大。</li>
+</ul>
+<figure class="fig"><img src="photos/01-09-slide.jpg" alt="投影片 9：Lyberg et al.（JVIM）：儀器與保定對清醒犬 SBP 的影響" loading="lazy"><figcaption>📄 投影片 9｜Lyberg et al.（JVIM）：儀器與保定對清醒犬 SBP 的影響</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>petMAP 比 HDO 平均高 14 mmHg</strong> → 追蹤要固定同一台儀器。</li>
+<li><span class="src src-slide">📄</span> <strong>獸醫人員保定 vs 主人陪同</strong>：整體 +7 mmHg，高血壓犬最多可差 <strong>+47 mmHg</strong>；只有主人在旁時 SBP 一貫較低。</li>
+<li><span class="src src-slide">📄</span> 同一次就診三個標準時間點平均沒有顯著差異，但個體波動最大可達 <strong>60 mmHg</strong>。研究族群包含 CKD 犬。</li>
+<li><span class="src src-rec">🎤</span> 震盪式通常比 HDO 高；一直用震盪式突然換 HDO，會「覺得 HDO 比較準」只因為數字比較低 → 其實是儀器差異。</li>
+<li><span class="src src-rec">🎤</span> 講者院內做法：<strong>袖帶綁好後人員離開診間，讓飼主自己按鍵</strong>重複測幾次。</li>
+<li><span class="src src-rec">🎤</span> 三個時間點＝候診區等待、放好軟針準備超音波（國外超音波要鎮靜）、腎臟造影前；彼此沒有顯著差異，但「來醫院」本身就會緊張。</li>
+</ul>
+<figure class="fig"><img src="photos/01-10-slide.jpg" alt="投影片 10：Sunahara et al.：量測環境與主人在場對院內犬血壓的影響" loading="lazy"><figcaption>📄 投影片 10｜Sunahara et al.：量測環境與主人在場對院內犬血壓的影響</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 14 隻健康犬，三種情境：① 主人＋候診室 ② 主人＋診間 ③ <strong>主人不在場</strong>。情境 3 的 SBP 明顯高於 1 和 2。</li>
+<li><span class="src src-hand">✍️</span> <strong>主人不在場，血壓就會上升</strong> → 量血壓時盡量讓主人陪在旁邊。</li>
+<li><span class="src src-rec">🎤</span> 例外：狗在主人身上反而「狗仗人勢」很激動時就不一定；如果主人在旁邊牠比較安靜，<strong>主人留下來比較好</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/01-11-slide.jpg" alt="投影片 11：Uematsu et al. 2023（JFMS）：Doppler 雜音與耳機對貓血壓的影響" loading="lazy"><figcaption>📄 投影片 11｜Uematsu et al. 2023（JFMS）：Doppler 雜音與耳機對貓血壓的影響</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 隨機交叉設計，量 Doppler 時讓貓戴耳機隔絕聲音 vs 不戴，間隔 14 天。</li>
+<li><span class="src src-slide">📄</span> 全部貓：133 ± 18 vs 141 ± 18 mmHg，<strong>無顯著差異</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>年輕貓</strong>（1–6 歲，n=18）：戴耳機 125 ± 15 vs 不戴 137 ± 17 mmHg，<strong>平均低 11 mmHg（P = 0.02）</strong>；老貓（≥7 歲，n=14）143 vs 145，無差異。</li>
+<li><span class="src src-rec">🎤</span> Doppler 都有耳機孔，戴耳機讓貓聽不到脈搏聲。全部貓中約<strong>一半不戴耳機時高出 10 mmHg 以上</strong>。</li>
+<li><span class="src src-rec">🎤</span> 老貓沒差的原因不確定：可能比較不好奇、較能適應聲音，或者 16 歲真的有點重聽（講者推測）。年輕貓建議戴耳機消除雜音。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">💊</div>
+      <h2>2. Gabapentin 與在家量血壓</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-12-slide.jpg" alt="投影片 12：Does gabapentin affect blood pressure in CKD patients?" loading="lazy"><figcaption>📄 投影片 12｜Does gabapentin affect blood pressure in CKD patients?</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 很多醫院會給 gabapentin：很兇但有心臟病的貓、看起來不緊張但在醫院會發抖的貓，都希望牠更放鬆。</li>
+</ul>
+<figure class="fig"><img src="photos/01-13-slide.jpg" alt="投影片 13：Quimby et al. 2024（JFMS）：gabapentin 對 CKD 與非 CKD 貓血壓的影響" loading="lazy"><figcaption>📄 投影片 13｜Quimby et al. 2024（JFMS）：gabapentin 對 CKD 與非 CKD 貓血壓的影響</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>Gabapentin 10 mg/kg PO 單劑，3 小時後 Doppler</th><th>Gabapentin</th><th>Placebo</th><th>P</th></tr>
+<tr><td>全部貓（n=29）</td><td>122（82–170）</td><td>150（102–191）</td><td>0.001</td></tr>
+<tr><td><strong>CKD 貓（n=13）</strong></td><td><strong>129（96–170）</strong></td><td><strong>155（102–191）</strong></td><td>0.008</td></tr>
+<tr><td>健康貓（n=16）</td><td>121（82–139）</td><td>137（102–177）</td><td>0.002</td></tr>
+</table></div>
+<p class="muted">數值為中位數（範圍），mmHg。</p>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 兩組中位數 SBP 都<strong>降約 12</strong>，但個體差異很大，<strong>有貓直接降到 &lt;100</strong>；講者自己也遇過吃完 gabapentin 只剩九十幾。</li>
+<li><span class="src src-rec">🎤</span> Gabapentin <strong>主要經腎臟排除</strong> → CKD 越嚴重清除越慢、濃度越高，鎮靜很好但血壓可能掉得更劇烈。</li>
+</ul>
+<figure class="fig"><img src="photos/01-14-slide.jpg" alt="投影片 14：2026 iCatCare CKD 共識：診斷 CKD 貓的全身性高血壓" loading="lazy"><figcaption>📄 投影片 14｜2026 iCatCare CKD 共識：診斷 CKD 貓的全身性高血壓</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 2026 iCatCare CKD 指引：用 Doppler 或 HDO，在<strong>安靜、少保定</strong>的地方量；<strong>理想上不應給就診前抗焦慮藥（gabapentin、pregabalin）</strong>，因為會降低 SBP。</li>
+<li><span class="src src-slide">📄</span> 白袍高血壓仍可能發生 → 要<strong>重複測量</strong>並評估標的器官損傷。袖帶寬度為尾巴或肢體周長 30–40%，放在<strong>右心房高度</strong>；收集 <strong>5–7 次讀數，捨棄第一次後取平均</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>如果非用不可，用低劑量</strong>；避免傳統的 <strong>20 mg/kg</strong> 高劑量。</li>
+<li><span class="src src-rec">🎤</span> 另一研究（只有 <strong>6 隻健康貓</strong>）把 radio telemetry device 放在股動脈直接量動脈壓，給 gabapentin 100 mg：吃了藥進診所<strong>血壓仍會飆升</strong>，與在家不同 → gabapentin 無法完全阻止白袍效應。（這篇不在講義 PDF 中）</li>
+<li><span class="src src-rec">🎤</span> 非給不可時的減量例子：傳統 <strong>100 mg/cat ≈ 20 mg/kg</strong> → 降到 <strong>10 mg/kg</strong>；有些 CKD 後期貓 <strong>4–5 mg/kg</strong> 可能就夠操作。</li>
+<li><span class="src src-rec">🎤</span> 吃了 gabapentin 平均會讓血壓低 <strong>10–20</strong>：吃藥後量到 160–170 且看起來情緒還好，真實血壓可能是 180–190。<strong>病歷要寫清楚劑量與給藥時間（2 小時、3 小時前）</strong>。</li>
+<li><span class="src src-rec">🎤</span> 不給藥的替代：降低環境壓力、費洛蒙、在診間適應 5–10 分鐘、飼主陪伴，或待在籠內蓋上籠布充分休息。</li>
+</ul>
+<figure class="fig"><img src="photos/01-15-slide.jpg" alt="投影片 15：Measurement BP at home?" loading="lazy"><figcaption>📄 投影片 15｜Measurement BP at home?</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 在家量的方法：<strong>出借血壓計</strong>給飼主，或請<strong>到府獸醫</strong>量。</li>
+<li><span class="src src-rec">🎤</span> 教飼主在家量（可出租血壓計），量多次後回報；講者會比對<strong>院內與在家的心跳</strong>（飼主摸得到心跳）來判斷在家量得準不準。</li>
+<li><span class="src src-rec">🎤</span> 台北有出診獸醫師：到府先跟飼主聊天、讓動物熟悉後再慢慢量，可避開醫院的緊迫。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">🫘</div>
+      <h2>3. CKD 的高血壓：分期與機轉</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-16-slide.jpg" alt="投影片 16：Hypertension in CKD：ACVIM 共識（2018）、IRIS 指引（2026 修訂）、Hypertension in the Dog and Cat（2020）" loading="lazy"><figcaption>📄 投影片 16｜Hypertension in CKD：ACVIM 共識（2018）、IRIS 指引（2026 修訂）、Hypertension in the Dog and Cat（2020）</figcaption></figure>
+<p class="p"><span class="src src-slide">📄</span> 主要依據三份資料：<strong>ACVIM 高血壓共識（Acierno 2018）</strong>、<strong>IRIS 指引（2026 修訂）</strong>、<strong>Elliott／Syme／Jepson《Hypertension in the Dog and Cat》（2020）</strong>。</p>
+<p class="p"><span class="src src-hand">✍️</span> <strong>IRIS 指引在 2026 年有修改過</strong>，引用時要用新版。</p>
+<p class="p"><span class="src src-rec">🎤</span> 2026 年 IRIS 指引有修改，但<strong>血壓部分沒有改太多</strong>。2020 年前的血壓研究可參考 Harry Elliott（錄音辨識為 Harry Singh）等人合著的高血壓專書。</p>
+<figure class="fig"><img src="photos/01-17-slide.jpg" alt="投影片 17：血壓調控的機轉（Taylor et al. 2017）" loading="lazy"><figcaption>📄 投影片 17｜血壓調控的機轉（Taylor et al. 2017）</figcaption></figure>
+<p class="p"><span class="src src-slide">📄</span> 動脈血壓＝心輸出量 × 全身血管阻力，受心臟、<strong>腎臟（鈉調節、renin／RAAS 活化）</strong>、腦（交感神經）、血管（兒茶酚胺、angiotensin、組織胺、kinins、內皮因子）共同調控。講者圈出<strong>腎臟</strong>。</p>
+<p class="p"><span class="src src-rec">🎤</span> 參與血壓調控的器官很多，最重要的是腎臟：除了鈉水平衡，還會分泌 renin 啟動 RAS。今天只談腎臟的部分。</p>
+<figure class="fig"><img src="photos/01-18-slide.jpg" alt="投影片 18：IRIS CKD 指引的高血壓亞分期" loading="lazy"><figcaption>📄 投影片 18｜IRIS CKD 指引的高血壓亞分期</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>分類</th><th>SBP</th><th>未來 TOD 風險</th></tr>
+<tr><td>Normotensive</td><td>&lt;140 mmHg</td><td>Minimal</td></tr>
+<tr><td>Prehypertensive</td><td>140–159 mmHg</td><td>Low</td></tr>
+<tr><td>Hypertensive</td><td>160–179 mmHg</td><td>Moderate</td></tr>
+<tr><td><strong>Severe hypertensive</strong></td><td><strong>≥180 mmHg</strong></td><td><strong>High</strong></td></tr>
+</table></div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 分期依「未來 TOD 風險」分四級；不能靠單次測量，理想上在<strong>不同次就診</strong>重複量。</li>
+<li><span class="src src-rec">🎤</span> 若飼主兩個月只能來一次，<strong>同一次就診至少間隔 2 小時</strong>再量一次也可以，但會拉長看診時間。</li>
+</ul>
+<figure class="fig"><img src="photos/01-19-slide.jpg" alt="投影片 19：特定品種：視覺獵犬的風險分級" loading="lazy"><figcaption>📄 投影片 19｜特定品種：視覺獵犬的風險分級</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>視覺獵犬（sight hounds）</th><th>SBP 高於品種專屬參考區間</th></tr>
+<tr><td>Minimal risk</td><td>&lt;10 mmHg</td></tr>
+<tr><td>Low risk</td><td>10–20 mmHg</td></tr>
+<tr><td>Moderate risk</td><td>20–40 mmHg</td></tr>
+<tr><td>High risk</td><td>&gt;40 mmHg</td></tr>
+</table></div>
+<p class="p"><span class="src src-hand">✍️</span> <strong>正常靈緹（greyhound）的收縮壓約 150 mmHg</strong>，比一般犬高，不要直接套用一般分級。</p>
+<p class="p"><span class="src src-rec">🎤</span> 例：靈緹臨界值約 150，量到 156 只高 6 mmHg（&lt;10）→ <strong>minimal risk</strong>。但這類獵犬若同時有 CKD 或已有高血壓就要小心。台灣較少見，國外很多 sight hound。</p>
+<figure class="fig"><img src="photos/01-20-slide.jpg" alt="投影片 20：Persistent hypertension! Repeat measurement" loading="lazy"><figcaption>📄 投影片 20｜Persistent hypertension! Repeat measurement</figcaption></figure>
+<div class="quote">高血壓要確認是「持續性」的 → 重複測量</div>
+<p class="p"><span class="src src-rec">🎤</span> 沒有視網膜出血／剝離或癲癇等急性神經症狀時，<strong>不要憑單一數字就急著開藥</strong>；1–2 週內回診，確認是否真的持續 ≥160。</p>
+<figure class="fig"><img src="photos/01-21-slide.jpg" alt="投影片 21：CKD 與高血壓互為因果的惡性循環" loading="lazy"><figcaption>📄 投影片 21｜CKD 與高血壓互為因果的惡性循環</figcaption></figure>
+<p class="p"><span class="src src-slide">📄</span> CKD 會造成高血壓，高血壓又會加速 CKD 惡化，形成循環。</p>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> CKD → 高血壓的三大機轉：<strong>排鈉能力改變、RAS 過度活化、交感神經活性過高</strong> → 鈉水滯留、周邊小動脈收縮、心輸出量與血管阻力上升。</li>
+<li><span class="src src-rec">🎤</span> 高血壓 → 傷腎：<strong>腎絲球內壓上升</strong>、腎血流下降，間質細胞、足細胞、上皮細胞發炎，腎絲球通透性與過濾變差；受損腎臟再刺激 RAS 產生 Ang II、IL-1β、TNF-α、TGF-β1 等纖維化路徑 → 越壞越快。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">🔁</div>
+      <h2>4. RAAS：經典與替代路徑</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-22-slide.jpg" alt="投影片 22：RAAS（Ames et al. 2019）" loading="lazy"><figcaption>📄 投影片 22｜RAAS（Ames et al. 2019）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> Ang II 作用在 <strong>AT1R</strong>：血管收縮、鈉水滯留、醛固酮分泌 → 動脈高血壓、<strong>血管重塑</strong>。</li>
+<li><span class="src src-slide">📄</span> 醛固酮作用在 mineralocorticoid receptor：鈉再吸收、鉀恆定。</li>
+<li><span class="src src-rec">🎤</span> AT1 是「我們不喜歡」的受體；Ang II 還有另一個<strong>比較友善的 AT2 受體</strong>（血管舒張、改善內皮、抗發炎、抗纖維化），作用和 AT1 大致相反。</li>
+</ul>
+<figure class="fig"><img src="photos/01-23-slide.jpg" alt="投影片 23：Angiotensin 受體特性（Hypertension in the Dog and Cat, Table 11.1）" loading="lazy"><figcaption>📄 投影片 23｜Angiotensin 受體特性（Hypertension in the Dog and Cat, Table 11.1）</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>AT1 受體</th><th>AT2 受體 👍</th><th>Mas 受體</th></tr>
+<tr><td>表現</td><td>持續表現</td><td>緊迫或受傷時表現</td><td>尚不清楚</td></tr>
+<tr><td>活化物</td><td>Ang II</td><td>Ang II</td><td>Ang 1-7</td></tr>
+<tr><td>血管張力</td><td>收縮</td><td>擴張（NO）</td><td>擴張（NO）</td></tr>
+<tr><td>鈉</td><td>滯留</td><td>排鈉</td><td>排鈉</td></tr>
+<tr><td>交感神經</td><td>增加</td><td>無影響</td><td>無影響</td></tr>
+<tr><td>發炎／增生／纖維化</td><td>促發炎、促增生、促纖維化</td><td>抗發炎、抑制增生、抗纖維化</td><td>抗發炎、抑制增生、抗纖維化</td></tr>
+</table></div>
+<figure class="fig"><img src="photos/01-24-slide.jpg" alt="投影片 24：RAAS 路徑圖：ACE、ACE2、NEP 與 ACEi／ARB 作用點" loading="lazy"><figcaption>📄 投影片 24｜RAAS 路徑圖：ACE、ACE2、NEP 與 ACEi／ARB 作用點</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> Angiotensinogen（肝）→ renin（腎）→ Ang I → <strong>ACE</strong>（肺）→ Ang II → AT1R（收縮、增生、纖維化 ☹️）。</li>
+<li><span class="src src-slide">📄</span> 替代路徑：<strong>ACE2</strong> 把 Ang I → Ang 1-9、Ang II → <strong>Ang 1-7</strong>；NEP 也能把 Ang I → Ang 1-7。Ang 1-7 作用在 <strong>Mas 受體</strong>（擴張、抗發炎、抗增生 🙂）；AT2R 同樣是好的一側。</li>
+<li><span class="src src-slide">📄</span> <strong>ACEi</strong> 擋 ACE（也擋 Ang 1-9→1-7 這一步）；<strong>ARB</strong> 擋 AT1R。</li>
+<li><span class="src src-rec">🎤</span> <strong>Telmisartan（ARB）</strong>精準擋 AT1，<strong>保留 AT2</strong> 這條想要的路。</li>
+<li><span class="src src-rec">🎤</span> ACE2 是較新發現的路徑：Ang I 是 10 個胺基酸，ACE2 切掉尾端一個 → <strong>Ang 1-9</strong>；切掉兩個 → <strong>Ang 1-7</strong>，再接到 Mas 受體（講者畫笑臉的部分）。</li>
+<li><span class="src src-rec">🎤</span> <strong>ACEi（benazepril、enalapril）沒那麼專一</strong>：好壞一起擋，AT2 與 Ang 1-7 這些保護路徑也不能保留。</li>
+</ul>
+<figure class="fig"><img src="photos/01-25-slide.jpg" alt="投影片 25：BSAVA 腎臟泌尿手冊：降壓藥與排除途徑" loading="lazy"><figcaption>📄 投影片 25｜BSAVA 腎臟泌尿手冊：降壓藥與排除途徑</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>類別</th><th>藥物</th><th>排除</th></tr>
+<tr><td rowspan="2">ACEi</td><td>Enalapril</td><td>犬：<strong>腎臟 95%</strong></td></tr>
+<tr><td>Benazepril</td><td>犬：腎 45%＋肝 55%；貓：<strong>肝約 85%</strong></td></tr>
+<tr><td>ARB</td><td>Telmisartan</td><td></td></tr>
+<tr><td>CCB</td><td>Amlodipine</td><td></td></tr>
+</table></div>
+<p class="p"><span class="src src-rec">🎤</span> 舊理論認為 benazepril 主要不靠腎臟排除，CKD 用它比 enalapril 好；但幾篇研究<strong>沒看到臨床上腎指數或惡化速度有顯著差異</strong>。依藥理想偏好 benazepril 也可以。</p>
+<figure class="fig"><img src="photos/01-26-slide.jpg" alt="投影片 26：RAS fingerprint（Sotillo et al. 2023）：經典 vs 替代" loading="lazy"><figcaption>📄 投影片 26｜RAS fingerprint（Sotillo et al. 2023）：經典 vs 替代</figcaption></figure>
+<p class="p"><span class="src src-slide">📄</span> <strong>RAS fingerprint</strong> 同時量 Ang I、II、III、IV、Ang 1-7、Ang 1-5 與醛固酮，球越大代表濃度越高。經典側（紅，☹️）：血管收縮、鈉水滯留、心肌與血管纖維化；替代側（綠，🙂）：血管擴張、利鈉利尿、減少纖維化。</p>
+<p class="p"><span class="src src-rec">🎤</span> 用質譜儀定量所有血管張力素，<strong>很精準但非常昂貴，只用在研究</strong>；目的是看高血壓、CKD 的病患 RAS 到底發生什麼、哪個藥較好。台灣也有學妹在做這方面研究。一切都還在研究中。</p>
+
+<h3 class="sub" id="s4-drugs">藥物對 RAAS 的影響</h3>
+<figure class="fig"><img src="photos/01-27-slide.jpg" alt="投影片 27：Murdoch et al. 2024（JVIM）：蛋白尿 CKD 犬的循環 RAAS" loading="lazy"><figcaption>📄 投影片 27｜Murdoch et al. 2024（JVIM）：蛋白尿 CKD 犬的循環 RAAS</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 20 隻蛋白尿 CKD 犬 vs 20 隻健康犬（SBP 149 ± 20 vs 125 ± 16 mmHg；UPC 3.9 ± 3.1）。</li>
+<li><span class="src src-slide">📄</span> CKD 犬<strong>替代路徑上升</strong>：Ang 1-7 51.2 vs 25.0、Ang 1-5 130.8 vs 45.8 pmol/L。</li>
+<li><span class="src src-rec">🎤</span> 可惜這篇不是以高血壓分組，而是比較<strong>還沒用藥的蛋白尿 CKD 犬</strong>（文中提到多數也合併高血壓，只是沒有區分）。</li>
+<li><span class="src src-rec">🎤</span> Ang II 與醛固酮圖上看起來較大，但<strong>統計上沒有顯著差異</strong>；替代路徑（Ang 1-7、1-5）放大，代表還沒用藥時身體的<strong>保護機制已經自己在提高</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/01-28-slide.jpg" alt="投影片 28：Enalapril（n=17）vs Telmisartan（n=19）治療 30 天" loading="lazy"><figcaption>📄 投影片 28｜Enalapril（n=17）vs Telmisartan（n=19）治療 30 天</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>pmol/L</th><th>Enalapril 基線 → 第 30 天</th><th>Telmisartan 基線 → 第 30 天</th></tr>
+<tr><td>Ang I</td><td>119.1 → 700.1</td><td>120.9 → <strong>1152.6</strong></td></tr>
+<tr><td>Ang II</td><td>41.0 → <strong>12.7</strong></td><td>60.7 → <strong>383.6</strong></td></tr>
+<tr><td>Ang 1-7</td><td>59.8 → 89.9</td><td>49.8 → <strong>507.5</strong></td></tr>
+<tr><td>Ang 1-5</td><td>116.5 → 6.5</td><td>76.3 → <strong>800.7</strong></td></tr>
+<tr><td>Aldo</td><td>59.9 → 27.4</td><td>37.7 → &lt;20.0</td></tr>
+</table></div>
+<p class="p"><span class="src src-slide">📄</span> 兩組基線 SBP 都約 157 mmHg。Enalapril 降 Ang II；telmisartan 擋住受體後 Ang II 大量堆積，但<strong>替代路徑（Ang 1-7、1-5）大幅上升</strong>。</p>
+<p class="p"><span class="src src-rec">🎤</span> 這解釋了最近的趨勢：<strong>telmisartan 可能比 enalapril 更好</strong>，用濃度佐證 telmisartan 帶來較多想要的血管舒張效果，未來可能取代 enalapril。</p>
+<figure class="fig"><img src="photos/01-29-slide.jpg" alt="投影片 29：Lourenço et al. 2026（JVIM）：非高血壓 CKD 貓與 SAH 貓的循環 RAAS" loading="lazy"><figcaption>📄 投影片 29｜Lourenço et al. 2026（JVIM）：非高血壓 CKD 貓與 SAH 貓的循環 RAAS</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 非高血壓 CKD 貓（n=17）、全身性動脈高血壓貓（SAH，n=6，均有 CKD）、健康貓（n=17）。</li>
+<li><span class="src src-slide">📄</span> <strong>非高血壓 CKD 或 SAH 組都沒有循環 RAAS 活化</strong>；SAH 組 Ang I 13.6、Ang II 40.7 反而偏低，醛固酮 170.1。</li>
+<li><span class="src src-rec">🎤</span> 可惜高血壓＋CKD 的貓只收 6 隻，都是治療前的數據。</li>
+<li><span class="src src-rec">🎤</span> 過去以為 CKD 貓醛固酮會大量活化，但<strong>血中沒有統計差異</strong>；同一團隊另一篇直接驗<strong>腎臟組織</strong>，才發現 CKD 貓組織內醛固酮較高 → 血液濃度不一定反映組織。</li>
+</ul>
+<figure class="fig"><img src="photos/01-30-slide.jpg" alt="投影片 30：同研究：SAH 貓 amlodipine 治療前後" loading="lazy"><figcaption>📄 投影片 30｜同研究：SAH 貓 amlodipine 治療前後</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> Amlodipine 0.625 mg PO q24h，2–4 週後：Ang I 13.6 → 21.6、Ang II 40.7 → 71.7、Ang 1-7 7.8 → 13.1、Ang 1-5 24.6 → 45.1、Aldo 170.1 → 155.5。</li>
+<li><span class="src src-slide">📄</span> <strong>Amlodipine 會活化循環 RAAS（cRAAS）</strong>，但醛固酮沒有差異。</li>
+<li><span class="src src-rec">🎤</span> 有趣的是：沒用藥時循環 RAS 沒活化，<strong>吃了 amlodipine 才活化</strong>（除 Ang IV 外多項顯著上升，好壞路徑都有）。過去研究若是在給 amlodipine 後才驗醛固酮，結果可能被藥物影響。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">🐕</div>
+      <h2>5. 病例 Oreo：難治型高血壓＋急性失明</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-31-slide.jpg" alt="投影片 31：Case" loading="lazy"><figcaption>📄 投影片 31｜Case</figcaption></figure>
+<figure class="fig"><img src="photos/01-32-slide.jpg" alt="投影片 32：Signalment & Presentation" loading="lazy"><figcaption>📄 投影片 32｜Signalment & Presentation</figcaption></figure>
+<div class="alert alert-info"><span class="alert-icon">🐕</span><div><strong>Oreo</strong>，8 歲 MN 米克斯犬（2020 年就診時），17.2–20.7 kg，BCS 3/9、肌肉萎縮，QAR。水合正常至<strong>過度水合、後肢水腫</strong>。2020/02/25 因<strong>難治型高血壓（SBP 258 mmHg）＋急性失明</strong>轉診（CKD 病患）。<br>2020/03/01：<strong>UPC 7.08</strong>、PCV 26.3%、<strong>BUN 96、Crea 11.2 mg/dL</strong>、Na 150、<strong>K 5.7</strong>、Cl 116 mmol/L。</div></div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 來時狀況已很差：BUN 96、Crea 11.2、BIC 7.8；已治療過，有<strong>輕微腹水</strong>，可能因打皮下點滴造成<strong>後肢水腫</strong>（20 kg 時已有水腫）。另有腎性貧血、高血鉀。</li>
+<li><span class="src src-rec">🎤</span> 外院治療期間血壓一直 &gt;200 降不下來，這兩天<strong>急性失明</strong>——狗因高血壓失明很少見。</li>
+</ul>
+<figure class="fig"><img src="photos/01-33-slide.jpg" alt="投影片 33：Medication history" loading="lazy"><figcaption>📄 投影片 33｜Medication history</figcaption></figure>
+<p class="p"><span class="src src-slide">📄</span> 轉診前用藥：<strong>amlodipine 0.1 mg/kg SID</strong>、<strong>telmisartan 1 mg/kg SID</strong>、<strong>benazepril 0.25 mg/kg BID</strong>（已經 ACEi＋ARB＋CCB 三種併用）。</p>
+<p class="p"><span class="src src-rec">🎤</span> 講者請大家想：第四期、血壓這麼高、還有蛋白尿，拿到外院藥單你會怎麼改？</p>
+<figure class="fig"><img src="photos/01-34-slide.jpg" alt="投影片 34：What will you do in this patient?" loading="lazy"><figcaption>📄 投影片 34｜What will you do in this patient?</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 考量：末期 CKD、嚴重蛋白尿、鉀偏高、後肢水腫。</li>
+<li><span class="src src-slide">📄</span> 要限水嗎？要算 in-out 嗎？</li>
+<li><span class="src src-slide">📄</span> <strong>嚴重高血壓＋TOD（失明）＝高血壓急症（hypertensive emergency）</strong>。</li>
+<li><span class="src src-rec">🎤</span> 先<strong>評估水合</strong>：會不會是 <strong>over-hydration 造成的高血壓</strong>？若尿不太出來，可能需要一點利尿劑。</li>
+<li><span class="src src-rec">🎤</span> 已急性失明 → 高血壓急症，需較快矯正，但<strong>不是一次大量給藥從 250 直接壓到 100</strong>；要密集監控，留院最好，或請飼主一天早晚兩次帶來量。</li>
+</ul>
+<figure class="fig"><img src="photos/01-35-slide.jpg" alt="投影片 35：Target organ damage（TOD）" loading="lazy"><figcaption>📄 投影片 35｜Target organ damage（TOD）</figcaption></figure>
+<p class="p"><span class="src src-slide">📄</span> 高血壓的標的器官：<strong>腦、心臟、腎臟、眼睛</strong>（以及血管）。</p>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 腦：中風等；心臟：心超可見心肌肥厚、主動脈直徑擴大，甚至主動脈逆流；腎：加速惡化；<strong>貓最常見視網膜剝離</strong>，這隻狗也發生了。</li>
+<li><span class="src src-rec">🎤</span> 高血壓貓常很散瞳，不點散瞳劑也看得到 tapetum；有眼底鏡可直接看到視網膜出血或剝離。<strong>判讀需要練習</strong>，還沒散瞳但已有病變時更需要散瞳與眼底鏡。</li>
+</ul>
+<figure class="fig live"><img src="photos/01-35b-tod-tables-live.jpg" alt="現場投影片：高血壓標的器官損傷（Hypertension in the Dog and Cat Table 12.2、Taylor 2017 Table 13.2）與貓高血壓眼底照片" loading="lazy"><figcaption>📸 現場投影片（講義 PDF 沒有）｜TOD 的病理、臨床表現與盛行率（Elliott et al. 2020 Table 12.2；Taylor et al. 2017 Table 13.2）</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>器官</th><th>病理</th><th>臨床表現</th><th>盛行率（約）</th></tr>
+<tr><td>腦與脊髓</td><td>腦血管增生性動脈硬化、白質水腫、微出血 → <strong>高血壓腦病</strong>，可能中風；缺血性脊髓病</td><td>行為改變（<strong>夜間嚎叫</strong>、意識混亂／失智樣）、精神改變、運動失調、癲癇、局部神經缺損（含中樞性失明）、昏迷；脊髓：不全麻痺、癱瘓、脊椎痛</td><td>15%</td></tr>
+<tr><td>心臟</td><td>左心室與心室中隔肥厚；少數左心衰竭，罕見主動脈瘤／剝離</td><td>新出現的心雜音、心律不整、奔馬律；心超左心室向心性肥厚；左心衰竭徵象、出血（如鼻出血）</td><td>50–80%</td></tr>
+<tr><td>腎臟</td><td>腎絲球高壓與硬化、腎硬化、腎小管萎縮、間質性腎炎 → <strong>CKD 惡化</strong></td><td>尿比重下降、<strong>蛋白尿</strong>／微白蛋白尿、肌酸酐與 SDMA 上升、GFR 下降</td><td></td></tr>
+<tr><td>眼睛</td><td>高血壓視網膜病／脈絡膜病：眼內出血、視網膜水腫、<strong>視網膜剝離</strong>、動脈彎曲、視乳頭水腫、青光眼；受損處日後出現視網膜退化灶（高反光）</td><td>視覺缺損、<strong>急性失明</strong>、前房出血、瞳孔放大、繼發青光眼</td><td>60–80%</td></tr>
+</table></div>
+<p class="muted">📸 右下為貓高血壓視網膜病的眼底照片（Taylor 2017）。</p>
+<figure class="fig"><img src="photos/01-36-slide.jpg" alt="投影片 36：ACVIM 高血壓控制流程（Acierno et al.）" loading="lazy"><figcaption>📄 投影片 36｜ACVIM 高血壓控制流程（Acierno et al.）</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>SBP</th><th>處置</th></tr>
+<tr><td>&lt;160 mmHg</td><td>3–6 個月複查</td></tr>
+<tr><td>&gt;160 mmHg ＋ <strong>有 TOD 徵象</strong></td><td>找潛在疾病、<strong>建議開始降壓治療</strong></td></tr>
+<tr><td>160–179 mmHg、無 TOD</td><td><strong>8 週內</strong>再量兩次、複查 TOD；仍 &gt;160 → 找潛在疾病、建議治療</td></tr>
+<tr><td>&gt;180 mmHg、無 TOD</td><td><strong>14 天內</strong>再量兩次、複查 TOD；仍 &gt;160 → 找潛在疾病、建議治療</td></tr>
+</table></div>
+<p class="p"><span class="src src-rec">🎤</span> Oreo 258 mmHg（&gt;160）且已有 TOD → <strong>一定要立即開始治療</strong>。</p>
+<figure class="fig"><img src="photos/01-37-slide.jpg" alt="投影片 37：犬高血壓初始治療的逐步流程（Hypertension in the Dog and Cat, Fig. 13.2）" loading="lazy"><figcaption>📄 投影片 37｜犬高血壓初始治療的逐步流程（Hypertension in the Dog and Cat, Fig. 13.2）</figcaption></figure>
+<div class="grid2">
+<div class="card-mini"><h4>BP &lt;180 mmHg</h4><ul><li>ACEi 0.5–1 mg/kg q24h</li><li>未控制（≥140）→ ACEi 改 0.5–1 mg/kg <strong>q12h</strong> 或換 ARB</li><li>仍未控制 → ACEi 上限 2 mg/kg q24h 或 ARB 適當劑量 → 進雙重治療</li></ul></div>
+<div class="card-mini"><h4>BP ≥180 mmHg 或嚴重／快速進展 TOD</h4><ul><li><strong>雙重治療</strong>：ACEi 0.5–1 mg/kg q24h ＋ amlodipine 0.1–0.25 mg/kg q24h</li><li>未控制 → ACEi 改 q12h 或換 ARB，或 amlodipine 加 25–50%</li><li>再未控制 → ACEi 最高 2 mg/kg q24h 及／或 amlodipine 最高 0.75 mg/kg q24h</li><li>仍未控制 → 檢查服藥順從性、潛在疾病，啟動第二線</li></ul></div>
+</div>
+<div class="alert alert-warn"><span class="alert-icon">⚠️</span><div>BP &lt;120 mmHg 且有臨床症狀，或任何時候 &lt;110 mmHg → 降壓藥要減量。</div></div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 狗的首選是 <strong>ACEi</strong>，未來可能加入 ARB；但 &gt;180 很緊急時不能等 ACEi 慢慢降，要<strong>加 amlodipine</strong>。</li>
+<li><span class="src src-rec">🎤</span> 長期目標：狗心平氣和休息時 <strong>&lt;140</strong>；很嚴重的高血壓犬有時很難做到。</li>
+</ul>
+<figure class="fig"><img src="photos/01-38-slide.jpg" alt="投影片 38：Choi et al. 2022：犬降壓藥療效系統性回顧" loading="lazy"><figcaption>📄 投影片 38｜Choi et al. 2022：犬降壓藥療效系統性回顧</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>嚴重高血壓犬</th><th>治療前 SBP</th><th>治療 1 週後</th><th>下降</th></tr>
+<tr><td>ARB（n=7）</td><td>188.6</td><td>160.0</td><td>−28.6</td></tr>
+<tr><td>CCB（n=8）</td><td>181.3</td><td>160.6</td><td>−20.6</td></tr>
+<tr><td>ACEi＋CCB（n=16）</td><td>187.5</td><td>159.4</td><td>−28.1</td></tr>
+<tr><td><strong>ARB＋CCB（n=11）</strong></td><td>196.4</td><td>151.4</td><td><strong>−45.0</strong></td></tr>
+</table></div>
+<p class="p"><span class="src src-slide">📄</span> <strong>Telmisartan＋amlodipine 最有效。</strong></p>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 已有 TOD 的高血壓犬約 <strong>69%</strong> 初始 SBP &gt;180；ARB＋CCB 第一週平均就降約 40，個案可降 45。</li>
+<li><span class="src src-rec">🎤</span> 這篇用的 ACEi 是 <strong>ramipril</strong>，不管單用或併用都降得緩慢、效率不顯著。</li>
+<li><span class="src src-rec">🎤</span> 講者心中的降壓強度：<strong>amlodipine &gt; telmisartan &gt; ACEi</strong>（但狗不建議單用 amlodipine）；前兩名併用效果最顯著。</li>
+</ul>
+
+<h3 class="sub" id="s5-er">犬高血壓急症用藥（ACVIM 2018 共識）</h3>
+<figure class="fig"><img src="photos/01-39-slide.jpg" alt="投影片 39：Emergency treatment options for severely hypertensive patients（dogs）" loading="lazy"><figcaption>📄 投影片 39｜Emergency treatment options for severely hypertensive patients（dogs）</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>藥物</th><th>機轉</th><th>劑量</th></tr>
+<tr><td>Amlodipine＋ACEi／ARB（口服）</td><td>CCB（周邊動脈擴張）＋RAAS 抑制</td><td>Benazepril 0.5 mg/kg PO ＋ amlodipine 0.2–0.4 mg/kg PO</td></tr>
+<tr><td>Hydralazine</td><td>直接動脈擴張</td><td>負荷 0.1 mg/kg IV（2 分鐘），接 CRI 1.5–5.0 μg/kg/min</td></tr>
+<tr><td>Nitroprusside</td><td>NO 供體，非特異周邊血管擴張</td><td>0.5–3.5 μg/kg/min IV CRI</td></tr>
+<tr><td>Labetalol</td><td>α＋β 阻斷</td><td>0.25 mg/kg IV（2 分鐘），重複至總量 3.75 mg/kg，接 CRI 25 μg/kg/min</td></tr>
+<tr><td>Phentolamine</td><td>短效 α 阻斷（嗜鉻細胞瘤）</td><td>負荷 0.1 mg/kg IV；CRI 1–2 μg/kg/min</td></tr>
+</table></div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> Oreo 還能走動、只是看不到，<strong>還能灌藥</strong> → 口服 amlodipine＋ACEi（或 ARB）。昏迷、癲癇無法口服 → 重症住院。</li>
+<li><span class="src src-rec">🎤</span> Amlodipine、ACEi、ARB 都只有口服；不能口服時退而求其次用 <strong>hydralazine</strong> 或 <strong>nitroprusside CRI</strong>。Phentolamine 通常用於嗜鉻細胞瘤。講者只用過前兩種，labetalol、phentolamine 沒用過。</li>
+</ul>
+<figure class="fig"><img src="photos/01-40-slide.jpg" alt="投影片 40：Oreo：Signalment & Presentation（回顧）" loading="lazy"><figcaption>📄 投影片 40｜Oreo：Signalment & Presentation（回顧）</figcaption></figure>
+<figure class="fig"><img src="photos/01-41-slide.jpg" alt="投影片 41：Management" loading="lazy"><figcaption>📄 投影片 41｜Management</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>高血壓與蛋白尿</strong>：amlodipine（最高 0.5 mg/kg BID）、benazepril／telmisartan；<strong>hydralazine（最高 1 mg/kg BID）</strong>用於急症。</li>
+<li><span class="src src-slide">📄</span> <strong>CKD／CKD-MBD</strong>：Al(OH)₃、lanthanum carbonate（Fosrenal）、calcitriol（9 ng/kg q3.5d）。</li>
+<li><span class="src src-slide">📄</span> <strong>支持療法</strong>：maropitant、mirtazapine、lansoprazole、silymarin／Denamarin。</li>
+</ul>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> <strong>Amlodipine</strong>：外院 0.1 mg/kg 太低；很嚴重時可到 <strong>0.5 mg/kg BID（一天總量 1 mg/kg，最高劑量）</strong>，有些教科書寫 0.75。</li>
+<li><span class="src src-rec">🎤</span> 想保留 <strong>benazepril＋telmisartan</strong>（還有蛋白尿），但牠已高血鉀，再加 ARB 或 ACEi 劑量血鉀會更高 → 若要用，請飼主買<strong>鉀離子結合劑（Lokelma、Kalimate）</strong>，吃降壓藥同時降血鉀。ARB／ACEi 也可能讓腎指數更高，回診要抽血監控。</li>
+<li><span class="src src-rec">🎤</span> <strong>Hydralazine</strong>：若住院或能密集回診，從很低劑量 <strong>0.25–0.5 mg/kg</strong> 開始，先給一次再量血壓，看能否先降到較安全的數值（例如 260 → 210–220）；血壓越高越需要密集測量。</li>
+<li><span class="src src-rec">🎤</span> 其餘為 CKD 控制：降磷、注意低血鈣、止吐、肝指數偏高給保肝藥、腸胃保護。</li>
+<li><span class="src src-rec">🎤</span> 錄音中講者<strong>沒有交代 Oreo 之後的病程與結果</strong>。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">🐈</div>
+      <h2>6. 病例：17.5 歲波斯貓視網膜剝離</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-42-slide.jpg" alt="投影片 42：Case" loading="lazy"><figcaption>📄 投影片 42｜Case</figcaption></figure>
+<figure class="fig"><img src="photos/01-43-slide.jpg" alt="投影片 43：Patient Signalment & Initial Presentation" loading="lazy"><figcaption>📄 投影片 43｜Patient Signalment & Initial Presentation</figcaption></figure>
+<div class="alert alert-info"><span class="alert-icon">🐈</span><div><strong>17.5 歲 FS 波斯貓</strong>，2025/06/12 因<strong>急性雙眼失明（雙側視網膜剝離）</strong>轉診。<br>病史：兩週前眼睛混濁，<strong>兩天內急性失明</strong>；一年內體重 3.9 → 2.96 kg；多貓家庭中最老的；每月吐毛球 3–4 次。<br>理學檢查：BCS 2.5/9（中度肌肉流失）、HR 144、輕度脫水、口腔狀況差、雙側瞳孔放大；<strong>初次 SBP &gt;300 mmHg</strong>（Doppler、#2 袖帶、右前肢）。</div></div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 飼主不確定何時失明：兩週前覺得眼睛霧霧的（講者看沒有白內障），這兩天開始撞牆。</li>
+<li><span class="src src-rec">🎤</span> 第一次量就 <strong>&gt;300</strong>：雖然第一次來、看不見又到陌生環境會緊張，但<strong>已經有 TOD（失明）</strong>，就是高血壓。</li>
+</ul>
+<figure class="fig"><img src="photos/01-44-slide.jpg" alt="投影片 44：Diagnostics & Problem List" loading="lazy"><figcaption>📄 投影片 44｜Diagnostics & Problem List</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 2025/06/12：CBC、CHEM10、TT4（2.2）都在參考範圍內（<strong>肌肉流失可能掩蓋真正的肌酸酐</strong>）；<strong>低血鉀 3.2 mmol/L</strong>。</li>
+<li><span class="src src-slide">📄</span> 2025/08/03：fBNP 陰性。</li>
+<li><span class="src src-slide">📄</span> 目前診斷：<strong>全身性高血壓（TOD：雙側視網膜剝離）</strong>、<strong>CKD IRIS stage II</strong>（PU/PD，BUN/Crea 24/1.9 mg/dL）、慢性低血鉀。</li>
+<li><span class="src src-rec">🎤</span> 因為很瘦，<strong>creatinine 只有 1.7</strong>；甲狀腺正常；最近吃不好所以低血鉀 3.2，之後回診不補鉀也常在 3.0–3.5。</li>
+<li><span class="src src-rec">🎤</span> 飼主不願做心超，只做 fBNP 快篩（陰性）。飼主說最近多喝多尿 → 應有腎病。</li>
+<li><span class="src src-rec">🎤</span> 講者問：血壓破 300、雙眼視網膜剝離，但還能走、沒有喘、沒倒下，你會怎麼介入？</li>
+</ul>
+<figure class="fig"><img src="photos/01-45-slide.jpg" alt="投影片 45：貓高血壓分級與 CKD 貓的高血壓診斷流程" loading="lazy"><figcaption>📄 投影片 45｜貓高血壓分級與 CKD 貓的高血壓診斷流程</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> catvets 分級：Normal &lt;150、Prehypertension 150–159、Hypertension 160–179、Severe ≥180 mmHg。</li>
+<li><span class="src src-slide">📄</span> CKD 貓流程：SBP &lt;160 → 每 3 個月追蹤；<strong>≥160 → 評估眼底 TOD</strong>。<strong>有 TOD → 直接開始治療</strong>；無 TOD → 7–14 天內再量並看眼底，持續 ≥160 或出現眼部 TOD → 開始治療。</li>
+<li><span class="src src-slide">📄</span> <strong>眼部 TOD</strong> 是貓最常見的表現（Lawson 2021）。</li>
+<li><span class="src src-rec">🎤</span> 貓的建議追蹤比狗<strong>更密集</strong>（講者猜是因為貓多在休息睡覺，飼主看不出控制好不好）：血壓高但沒 TOD 也建議 <strong>2 週</strong>就複查，不要拖到 8 週。</li>
+<li><span class="src src-rec">🎤</span> 確診 CKD 的貓<strong>即使血壓正常，也建議每 3 個月量兩次</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/01-46-slide.jpg" alt="投影片 46：2026 iCatCare CKD 指引 Table 6：CKD 貓高血壓的藥物選擇（Taylor et al. 2026）" loading="lazy"><figcaption>📄 投影片 46｜2026 iCatCare CKD 指引 Table 6：CKD 貓高血壓的藥物選擇（Taylor et al. 2026）</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>藥物與劑量</th><th>備註</th></tr>
+<tr><td><strong>第一線</strong><br>CCB</td><td>Amlodipine 0.125–0.25 mg/kg q24h（0.625 或 1.25 mg/cat q24h）；嚴重高血壓可能需更高（如 0.5 mg/kg）</td><td>常可單獨使用；副作用：低血壓、牙齦增生；經皮 amlodipine 效果不如口服。<strong>一般可降 30–70 mmHg</strong></td></tr>
+<tr><td><strong>第二線</strong><br>ARB</td><td>Telmisartan 2 mg/kg q24h（講者註：或 1–3 mg/kg q24h）</td><td><strong>一般降 20–25 mmHg</strong>；單獨使用 2 mg/kg q24h；與 amlodipine 併用起始 ≤1 mg/kg q24h</td></tr>
+<tr><td>ACEi</td><td>Benazepril 0.5–1.0、enalapril 0.25–0.5、ramipril 0.125–0.25 mg/kg q24h</td><td>不建議單獨治療高血壓（尤其 SBP &gt;180）；benazepril 可與 amlodipine 併用。<strong>一般只降 10–20 mmHg</strong></td></tr>
+</table></div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 和狗不同：貓 <strong>first line 是 amlodipine</strong>，ARB、ACEi 是 second line。降壓幅度 amlodipine &gt; ARB &gt; ACEi。</li>
+<li><span class="src src-rec">🎤</span> 貓若除了高血壓還有<strong>蛋白尿</strong>，才會用到 second line 的 ARB／ACEi；沒有蛋白尿首選仍是 amlodipine。</li>
+</ul>
+
+<h3 class="sub" id="s6-er">貓高血壓急症用藥（Hypertension in the Dog and Cat 2020）</h3>
+<figure class="fig"><img src="photos/01-47-slide.jpg" alt="投影片 47：Emergency treatment options for severely hypertensive patients（cats）" loading="lazy"><figcaption>📄 投影片 47｜Emergency treatment options for severely hypertensive patients（cats）</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>藥物</th><th>機轉</th><th>劑量</th></tr>
+<tr><td>Amlodipine</td><td>CCB</td><td>0.625–1.25 mg/cat，每 4–8 小時重複，上限 2.5 mg/cat q24h。<strong>Fast track</strong>：每 4 小時評估 SBP 與 TOD 直到穩定</td></tr>
+<tr><td>Hydralazine</td><td>直接動脈擴張</td><td>0.2–0.5 mg/cat SC，必要時 15 分鐘後重複</td></tr>
+<tr><td>Acepromazine</td><td>Phenothiazine，非特異血管擴張＋鎮靜</td><td>50–100 μg/cat IV 或 SC</td></tr>
+<tr><td>Nitroprusside</td><td>NO 供體</td><td>0.5–1 μg/kg/min CRI，必要時可增至 3 μg/kg/min；需持續監測 SBP</td></tr>
+<tr><td>Esmolol</td><td>β 阻斷</td><td>投影片寫 50–100 mg/kg/min CRI ❔，每 10 分鐘依 SBP 調整</td></tr>
+</table></div>
+<p class="muted"><span class="src src-add">💡</span> Esmolol CRI 常見單位是 <strong>μg/kg/min</strong>（50–100 μg/kg/min），投影片的「mg」應為筆誤，使用前請核對原書。</p>
+<p class="p"><span class="src src-rec">🎤</span> 貓的急症和狗很像，但不那麼著重 ACEi／ARB：能口服就用 amlodipine，其他還有 hydralazine、acepromazine、nitroprusside、esmolol。講者口述沒有提到 esmolol 的單位。</p>
+<h3 class="sub">這隻貓的處置與後續</h3>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 第一天給<strong>較高劑量 amlodipine 1.25 mg/cat</strong>，另開 hydralazine 備用（劑量錄音不清，約 0.25 mg/kg ❔）。飼主住對面：早上吃 amlodipine，下午來量血壓再決定要不要吃 hydralazine。</li>
+<li><span class="src src-rec">🎤</span> 下午仍很高（約 250–260，接近 300）→ 吃一次 hydralazine。13 號回診降到 <strong>170</strong>，於是先停 hydralazine；隔天沒吃 hydralazine 又回到 <strong>約 280</strong>。</li>
+<li><span class="src src-rec">🎤</span> 於是加入 <strong>enalapril（ACEi）</strong>，從很低劑量試反應，回診血壓仍高就慢慢往上加。對 3 kg 的瘦貓，amlodipine 1.25 mg 已算高劑量。</li>
+<li><span class="src src-rec">🎤</span> 目前血壓約 <strong>160–170</strong>（到醫院仍會緊張）；<strong>視網膜沒有貼回去，仍然失明</strong>。目前 enalapril 約 <strong>0.36 mg/kg</strong>（另一個「每貓 1.34」的數字錄音不清 ❔）。驗<strong>蛋白尿：沒有</strong>。</li>
+<li><span class="src src-rec">🎤</span> 飼主不太配合、很久才回診一次，沒驗血不知道有沒有高血鉀或腎指數上升 → <strong>不敢大幅增加 ACEi</strong>。若能更密集回診、更密集驗血，應該會再大幅增加降壓藥（目前仍沒有降到 160 以下）。</li>
+<li><span class="src src-rec">🎤</span> 為什麼選 ACEi 而不是 ARB？見 Q&amp;A 第 1 題。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">⚖️</div>
+      <h2>7. 犬貓差異與 amlodipine 該不該單用</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<div class="alert alert-success"><span class="alert-icon">💡</span><div><strong>為什麼犬貓首選不同？</strong>（整理者把投影片 46、49–54 串起來的總結；講者在錄音中的說法與此一致，見下方 🎤）
+<ol class="notes" style="margin-top:6px">
+<li><strong>病不一樣</strong>（投影片 49）：狗多是<strong>腎絲球病（PLN）</strong>、常 UPC &gt;2；貓多是<strong>間質性（TIN）</strong>、早期蛋白尿輕微。狗要先護腎絲球，貓要先把血壓降下來。</li>
+<li><strong>Amlodipine 單用對狗的腎絲球不利</strong>（投影片 49、53、54）：L 型 CCB 只擴張入球小動脈 → 全身血壓直接傳進腎絲球、<strong>腎絲球壓 ↑</strong>，對已有蛋白尿的狗更傷。所以狗先用 RAAS 抑制劑，amlodipine 只「搭配」使用。</li>
+<li><strong>RAAS 狀態不一樣</strong>（投影片 27–30、50、52）：蛋白尿 CKD 犬有 RAAS 變化，ACEi／ARB 打在機轉上；CKD 貓與高血壓貓<strong>循環 RAAS 沒有活化</strong>，RAAS 抑制劑可著力的地方少。</li>
+<li><strong>貓的降壓幅度</strong>（投影片 46）：amlodipine 降 <strong>30–70 mmHg</strong>、ARB 20–25、ACEi 只有 <strong>10–20 mmHg</strong>；貓常一發現就很高（本場波斯貓 &gt;300 mmHg），ACEi 單用壓不下來。</li>
+</ol>
+<strong>一句話：</strong>狗是蛋白尿型腎絲球病 → 先用降腎絲球壓、減蛋白尿的 <strong>RAAS 抑制劑</strong>；貓是間質性、蛋白尿輕、血壓常很高 → 先用降壓最強的 <strong>amlodipine</strong>。</div></div>
+<figure class="fig"><img src="photos/01-48-slide.jpg" alt="投影片 48：Hypertension: dogs vs cats（Acierno et al. 2020）" loading="lazy"><figcaption>📄 投影片 48｜Hypertension: dogs vs cats（Acierno et al. 2020）</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>犬</th><th>貓</th></tr>
+<tr><td><strong>第一線</strong></td><td><strong>RAAS 抑制劑</strong><br>Enalapril／benazepril 0.5–2.0 mg/kg PO q12h<br>ARB：telmisartan 1.0 mg/kg PO q24h</td><td><strong>CCB</strong><br>Amlodipine besylate<br>&lt;200 mmHg：0.625 mg/cat/day<br>&gt;200 mmHg：1.25 mg/cat/day</td></tr>
+<tr><td><strong>第二線</strong><br>（尤其 SBP &gt;200）</td><td><strong>CCB</strong>：amlodipine 0.1–0.5 mg/kg PO q24h（<strong>搭配 RAAS 抑制劑</strong>）</td><td><strong>RAAS 抑制劑</strong>：ARB、ACEi</td></tr>
+</table></div>
+<div class="alert alert-warn"><span class="alert-icon">⚠️</span><div>ACEi＋ARB 併用可能造成<strong>氮血症急性惡化</strong>。</div></div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 狗：ACEi 或 ARB 第一線，二線才加 amlodipine；貓完全相反。</li>
+<li><span class="src src-rec">🎤</span> 像 Oreo 那樣 amlodipine＋telmisartan＋ACEi 一起用？文獻不是不行，但<strong>會高血鉀、氮血症更容易上升</strong>，要小心。</li>
+<li><span class="src src-rec">🎤</span> 講者的想法：如果 ARB 比較好，<strong>為什麼不只用 ARB、把劑量開高</strong>，而一定要加 ACEi？建議劑量約 1 mg/kg，但 PubMed 上可到 <strong>1–3 mg/kg</strong>，劑量可以往上開。</li>
+</ul>
+<figure class="fig"><img src="photos/01-49-slide.jpg" alt="投影片 49：What's difference between dogs and cats" loading="lazy"><figcaption>📄 投影片 49｜What's difference between dogs and cats</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>犬</th><th>貓</th></tr>
+<tr><td>常見腎病</td><td><strong>PLN、腎絲球疾病</strong></td><td><strong>TIN、間質性</strong></td></tr>
+<tr><td>蛋白尿</td><td>常 <strong>UPC &gt;2.0</strong></td><td>CKD 早期無或輕度蛋白尿</td></tr>
+</table></div>
+<p class="p"><span class="src src-slide">📄</span> <strong>Amlodipine 擴張入球小動脈</strong> → 系統血壓傳進腎絲球，對以腎絲球病為主、蛋白尿嚴重的犬不利。</p>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 狗多是腎絲球性腎病，高血壓常合併嚴重腎絲球損傷與蛋白尿（UPC 常 &gt;2 甚至 &gt;5），腎絲球微血管很脆弱。</li>
+<li><span class="src src-rec">🎤</span> Amlodipine 擴張<strong>入球</strong>小動脈 → 更多血流進腎絲球 → 腎絲球高壓；ACEi／ARB 則是舒張<strong>出球</strong>小動脈來洩壓。狗長期單用 amlodipine，蛋白尿可能不改善甚至更傷腎絲球。</li>
+<li><span class="src src-rec">🎤</span> 貓多是腎小管間質性腎炎，<strong>蛋白尿常到第四期才出現</strong>；早期沒有或輕微蛋白尿時，腎絲球對壓力耐受度高很多，加上 amlodipine 降壓好 → 貓單用 amlodipine 較安全、效果較好。</li>
+</ul>
+<figure class="fig"><img src="photos/01-50-slide.jpg" alt="投影片 50：犬與貓的循環 RAAS 比較" loading="lazy"><figcaption>📄 投影片 50｜犬與貓的循環 RAAS 比較</figcaption></figure>
+<p class="p"><span class="src src-slide">📄</span> 蛋白尿 CKD 犬有 RAAS 變化（替代路徑上升）；貓在<strong>非高血壓 CKD 或 SAH 都沒有循環 RAAS 活化</strong>。</p>
+<p class="p"><span class="src src-rec">🎤</span> 另一種解釋：貓或許不需要靠 ACEi／ARB 去阻止醛固酮刺激，給 amlodipine 控制血壓就好。但<strong>腎臟組織濃度與血中濃度不同</strong>，目前仍在爭論中。</p>
+<figure class="fig"><img src="photos/01-51-slide.jpg" alt="投影片 51：Should be amlodipine use alone?" loading="lazy"><figcaption>📄 投影片 51｜Should be amlodipine use alone?</figcaption></figure>
+<figure class="fig"><img src="photos/01-52-slide.jpg" alt="投影片 52：Adin et al. 2023（Animals）：使用 amlodipine 的高血壓貓 RAAS" loading="lazy"><figcaption>📄 投影片 52｜Adin et al. 2023（Animals）：使用 amlodipine 的高血壓貓 RAAS</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 比較正常血壓貓（NT）與服用 amlodipine 的 SHT／CKD 貓：<strong>醛固酮 128.9 → 393.0 ↑↑↑</strong>、Ang II 87.2 → 146.8。</li>
+<li><span class="src src-slide">📄</span> <strong>替代路徑 ↑↑↑</strong>：Ang 1-7 6.5 → 30.9、Ang 1-5 51.0 → 311.0；<strong>ACE2 ↑↑↑</strong>。</li>
+<li><span class="src src-rec">🎤</span> 2023 年同類團隊的研究（那時還沒把有／無高血壓的 CKD 分開）：9 隻健康貓 vs 5 隻<strong>長期服 amlodipine（中位數 1.5 年）</strong>的高血壓 CKD 貓。</li>
+<li><span class="src src-rec">🎤</span> 作者觀點：長期單用 amlodipine，保護路徑也上升；但醛固酮上升是不想要的 → 未來是否要用<strong>礦物皮質素受體拮抗劑（MRA，如 spironolactone、finerenone）</strong>擋掉？貓目前還沒有更多研究。</li>
+</ul>
+<figure class="fig"><img src="photos/01-53-slide.jpg" alt="投影片 53：Other types of CCB? Azelnidipine" loading="lazy"><figcaption>📄 投影片 53｜Other types of CCB? Azelnidipine</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>L 型 CCB（amlodipine）</strong>：只擴張<strong>入球</strong>小動脈 → <strong>腎絲球微血管壓 ↑</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>L／T 型 CCB（azelnidipine）</strong>：入球、出球小動脈都擴張 → <strong>腎絲球微血管壓 ↓</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/01-54-slide.jpg" alt="投影片 54：CCB 的種類與臨床意義（Furukawa et al. 2009）" loading="lazy"><figcaption>📄 投影片 54｜CCB 的種類與臨床意義（Furukawa et al. 2009）</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>阻斷</th><th>L 型</th><th>T 型</th><th>N 型</th></tr>
+<tr><td>代表藥物</td><td>Nifedipine、<strong>amlodipine</strong>（只有 L 型，N 型 ?）</td><td>Efonidipine、nilvadipine、<strong>azelnidipine</strong>、benidipine</td><td>Benidipine、cilnidipine</td></tr>
+<tr><td>腎臟</td><td><strong>腎絲球壓 ↑</strong></td><td>腎絲球壓 ↓</td><td>腎絲球壓 ↓</td></tr>
+<tr><td>心臟／交感</td><td>收縮力 ↓、脈搏 ↑</td><td>心跳 ↓、脈搏 ↓</td><td>心跳 ↓、脈搏 ↓</td></tr>
+<tr><td>腎上腺</td><td></td><td>醛固酮分泌 ↓</td><td></td></tr>
+</table></div>
+<p class="p"><span class="src src-rec">🎤</span> 人類有更多選擇：amlodipine 主要只作用 L 型；T 型可降腎絲球壓、甚至降醛固酮分泌，N 型也降腎絲球壓。<strong>Benidipine</strong> 三型都有作用，相抵下來較不擔心入球小動脈過度擴張，或許比狗要「amlodipine 再加 ACEi／ARB」更有效。這是藥理討論，犬貓尚未使用。</p>
+<figure class="fig"><img src="photos/01-55-slide.jpg" alt="投影片 55：Amlodipine 改善 CKD 犬的 SDMA（Front Vet Sci 2025）" loading="lazy"><figcaption>📄 投影片 55｜Amlodipine 改善 CKD 犬的 SDMA（Front Vet Sci 2025）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> CKD 犬：高血壓組（n=20）vs 非高血壓組（n=25），<strong>都沒有用 ACEi 或 ARB</strong>。</li>
+<li><span class="src src-slide">📄</span> 血管擴張提高心輸出量 → 增加腎灌流與 GFR；兩組治療後 SDMA 都下降。</li>
+<li><span class="src src-slide">📄</span> <strong>88% 非高血壓犬 SDMA 改善且沒有低血壓</strong>；牙齦增生僅 2.2%；腎存活中位數 559 天。</li>
+<li><span class="src src-rec">🎤</span> 2017–2024 回溯研究，45 隻 SDMA 升高的 CKD 犬單用 amlodipine 追蹤 28 天；講者最近也遇到一隻吃 amlodipine 牙齦增生。</li>
+<li><span class="src src-rec">🎤</span> 結論不是要推翻指引：這些都是<strong>第一期早期 CKD</strong>，沒測尿蛋白、沒做 RAS fingerprint，也沒有 2–4 期。</li>
+<li><span class="src src-rec">🎤</span> 可能的用途：很容易高血壓但飼主不願用其他降壓藥、ACEi／ARB 無效或一用腎指數就惡化、或 ACEi／ARB 腸胃不適的狗 → 退而求其次單用 amlodipine 仍可能有臨床意義。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fee2e2">🚑</div>
+      <h2>8. AKI 的高血壓</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-56-slide.jpg" alt="投影片 56：Hypertension in AKI" loading="lazy"><figcaption>📄 投影片 56｜Hypertension in AKI</figcaption></figure>
+<figure class="fig"><img src="photos/01-57-slide.jpg" alt="投影片 57：Ross 2022（VCNA）：Acute Kidney Injury in Dogs and Cats" loading="lazy"><figcaption>📄 投影片 57｜Ross 2022（VCNA）：Acute Kidney Injury in Dogs and Cats</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> AKI 動物常有高血壓，<strong>IV 輸液會讓它更嚴重</strong>：一研究 37% AKI 犬入院時有高血壓，住院期間 <strong>&gt;80%（62% 嚴重）</strong>；另一研究入院 75%，住院期間 56% 嚴重。</li>
+<li><span class="src src-slide">📄</span> 治療：amlodipine（犬 0.2–0.4 mg/kg PO q24h、貓 0.18–0.3 mg/kg PO q24h）；ACEi 可能降低腎灌流，最好避免；<strong>過度水合時要減少輸液速率</strong>。</li>
+<li><span class="src src-rec">🎤</span> 照顧 AKI 時大家注意尿量、高血鉀、電解質，<strong>很容易忽略血壓</strong>，實際上很常高。</li>
+</ul>
+<figure class="fig"><img src="photos/01-58-slide.jpg" alt="投影片 58：IRIS AKI 共識（Segev et al. 2024, Vet J）：Volume overload!" loading="lazy"><figcaption>📄 投影片 58｜IRIS AKI 共識（Segev et al. 2024, Vet J）：Volume overload!</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> AKI 高血壓盛行率：<strong>犬 80%、貓 60%</strong>。</li>
+<li><span class="src src-hand">✍️</span> AKI 的高血壓<strong>很多都是過度水合（overhydration）造成的</strong> → 先檢查輸液量與體重，而不是直接加降壓藥。</li>
+<li><span class="src src-slide">📄</span> 共識聲明：<strong>容積過載會危及生命</strong>，可能延遲腎臟恢復並使高血壓惡化，必須避免（100% 同意）。嚴重容積過載定義為體液蓄積造成<strong>體重增加 ≥10%</strong>；徵象包括皮膚膠凍感、周邊水腫、結膜水腫、漿液性鼻分泌物；超音波可見體腔積液、左心房擴大、肺 B-lines。</li>
+<li><span class="src src-rec">🎤</span> 最常見原因不是腎衰竭本身，而是<strong>醫源性輸液過載</strong>：已經無尿還繼續輸液 → 高血壓。最常見的併發症是<strong>癲癇、視網膜剝離</strong>，並會縮短存活時間。</li>
+</ul>
+<figure class="fig"><img src="photos/01-59-slide.jpg" alt="投影片 59：IRIS AKI 高血壓處置三步驟" loading="lazy"><figcaption>📄 投影片 59｜IRIS AKI 高血壓處置三步驟</figcaption></figure>
+<ol class="notes">
+<li><span class="src src-slide">📄</span> <strong>量血壓</strong>：依病程每天至少 2–4 次（排除疼痛與緊迫）。</li>
+<li><span class="src src-slide">📄</span> <strong>維持 BP &lt;160 mmHg</strong>。</li>
+<li><span class="src src-slide">📄</span> 用藥：① <strong>amlodipine 第一線</strong> ② hydralazine／acepromazine 第二線 ③ <strong>AKI 時避免 ACEi 與 ARB</strong> ④ fenoldopam 在犬貓尚未嚴謹評估。</li>
+</ol>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 有神經症狀、失明或病情很糟時要量更多次；重症住院、術後疼痛、緊張都要先排除。</li>
+<li><span class="src src-rec">🎤</span> AKI 的用藥邏輯和 CKD 不同：第一首選和貓一樣是 amlodipine；<strong>ACEi／ARB 反而要避免</strong>——它們擴張出球小動脈會降低 GFR，AKI 的 GFR 已經很差，病患可能還沒補足水分、仍在脫水，會讓腎功能更惡化。</li>
+<li><span class="src src-rec">🎤</span> Fenoldopam 只是人醫在 AKI 高血壓會用，犬貓還沒有實證。</li>
+</ul>
+<figure class="fig"><img src="photos/01-60-slide.jpg" alt="投影片 60：Geigy et al. 2011（JSAP）：AKI 犬的高血壓與 amlodipine（52 隻中 40 隻為鉤端螺旋體病）" loading="lazy"><figcaption>📄 投影片 60｜Geigy et al. 2011（JSAP）：AKI 犬的高血壓與 amlodipine（52 隻中 40 隻為鉤端螺旋體病）</figcaption></figure>
+<div class="tbl-wrap"><table>
+<tr><th>項目</th><th>做法</th></tr>
+<tr><td>適應症</td><td>嚴重 SHT（SBP ≥180 mmHg）</td></tr>
+<tr><td>起始劑量</td><td><strong>0.25 mg/kg PO</strong></td></tr>
+<tr><td>調整</td><td><strong>每 1–3 小時重複 0.25 mg/kg（每日上限 1 mg/kg）</strong></td></tr>
+<tr><td>目標 SBP</td><td>140–160 mmHg</td></tr>
+<tr><td>延後給藥</td><td>非急症時若 SBP 已降 ≥20 mmHg，延後 2 小時</td></tr>
+<tr><td>頑固性嘔吐</td><td><strong>直腸給藥</strong>（溶於水，劑量與頻率相同）</td></tr>
+<tr><td>維持</td><td>依 24 小時累積劑量（中位數 0.38 mg/kg/day，SID–BID）</td></tr>
+</table></div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 常被問：AKI 住院 amlodipine 從 0.1 mg/kg 開始，大家很怕加到 0.4；這篇研究顯示照這個方法加上去<strong>蠻安全，沒有明顯低血壓</strong>。</li>
+<li><span class="src src-rec">🎤</span> 給完藥若已降 &gt;20（但還沒太低），下一次追加和測量就往後延 2 小時，避免降太快。直腸給藥用於 3 隻一直吐的狗，效果不錯。</li>
+</ul>
+<figure class="fig"><img src="photos/01-61-slide.jpg" alt="投影片 61：Lee et al.（JVIM）：犬 ACEi 治療後腎功能惡化的危險因子" loading="lazy"><figcaption>📄 投影片 61｜Lee et al.（JVIM）：犬 ACEi 治療後腎功能惡化的危險因子</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> ACEi 治療後 <strong>WRF（腎功能惡化）27/156（17%）</strong>；120 隻用 enalapril、36 隻用 benazepril。</li>
+<li><span class="src src-slide">📄</span> 顯著危險因子：<strong>併用 furosemide</strong>（OR 5.05，95% CI 2.05–12.4，P &lt; .001）、<strong>原本就有氮血症</strong>（OR 3.21，95% CI 1.28–8.03，P = .01）。</li>
+<li><span class="src src-rec">🎤</span> WRF 定義：用藥一個月內 <strong>creatinine 上升 &gt;0.3</strong>（定義很嚴格）；上升的多數很輕微（約 AKI grade I），真正惡化的很少，但還是有。</li>
+<li><span class="src src-rec">🎤</span> 講者口述：併用利尿劑（心臟病犬）風險增加 <strong>5 倍</strong>；本身是 CKD 且氮血症嚴重者風險可達 <strong>14 倍</strong>（投影片的 OR 為 3.21 ❔，以投影片為準）。</li>
+<li><span class="src src-rec">🎤</span> 結論：腎功能沒那麼差、沒有會導致脫水的狀況時，大多安全。講者遇過長期吃 ACEi＋利尿劑的心臟病犬（CKD stage 2）得胰臟炎、不吃不喝，<strong>腎指數突然上升很多</strong>；給足水分（不要搞到 over-hydration）多半較容易恢復。</li>
+</ul>
+<figure class="fig"><img src="photos/01-62-slide.jpg" alt="投影片 62：RAAS Inhibition in Dogs & Cats" loading="lazy"><figcaption>📄 投影片 62｜RAAS Inhibition in Dogs & Cats</figcaption></figure>
+<div class="grid3">
+<div class="card-mini"><h4>1. 單一藥物（ACEi 或 ARB）</h4><ul><li>RCT 中未加速腎病進展</li><li>延長腎存活尚未證實</li><li>剛開始用時肌酸酐輕度上升很常見</li></ul></div>
+<div class="card-mini"><h4>2. 雙重阻斷（ACEi＋ARB）</h4><ul><li>犬：蛋白尿降更多，但<strong>氮血症與高血鉀風險較高</strong></li><li>只有小型回溯研究，沒有長期結果</li><li>貓：沒有研究</li></ul></div>
+<div class="card-mini"><h4>3. AKI</h4><ul><li><strong>避免 ACEi／ARB</strong>（2024 IRIS AKI 共識）</li><li>證據等級：專家共識，沒有前瞻性試驗</li></ul></div>
+</div>
+    </div>
+  </div>
+
+  <div class="section" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">🏁</div>
+      <h2>9. Take home message</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-63-slide.jpg" alt="投影片 63：Take home message" loading="lazy"><figcaption>📄 投影片 63｜Take home message</figcaption></figure>
+<div class="grid2">
+<div class="card-mini"><h4>Measure Right</h4><ul><li>同一台儀器</li><li>袖帶 30–40%</li><li>避免常規給 gabapentin</li><li>確認持續性（除非已有 TOD）</li></ul></div>
+<div class="card-mini"><h4>CKD First-Line</h4><ul><li>犬 → RAAS 抑制劑（避免 CCB 單用）</li><li>貓 → amlodipine</li></ul></div>
+<div class="card-mini"><h4>Safety</h4><ul><li>急症時逐步降壓</li><li>ACEi＋ARB → 監測 WRF（氮血症／furosemide）</li></ul></div>
+<div class="card-mini"><h4>AKI</h4><ul><li>避免容積過載，SBP &lt;160</li><li>Amlodipine 第一線，避免 ACEi／ARB</li></ul></div>
+</div>
+<ul class="notes">
+<li><span class="src src-rec">🎤</span> 血壓要量得準：用任何方式讓狗貓不要那麼緊張（主人陪、選對袖帶）；gabapentin 要不要用要想一下，除非真的很 aggressive；確認是持續高，不是只看一次。</li>
+<li><span class="src src-rec">🎤</span> CKD 首選：狗 ACEi，避免 amlodipine 單用；貓 first line amlodipine。</li>
+<li><span class="src src-rec">🎤</span> 在降壓與保護腎臟之間抓好安全界限：很高時要<strong>慢慢降</strong>，避免降太快造成腎損傷。蛋白尿嚴重也可一起考慮；用 ACEi／ARB 要小心氮血症惡化，尤其併用利尿劑或原本就是 CKD。</li>
+<li><span class="src src-rec">🎤</span> AKI：盡量避免醫源性 fluid overload 造成高血壓，目標 &lt;160，首選 amlodipine，避開會讓腎指數惡化或引起高血鉀的藥。</li>
+</ul>
+<figure class="fig"><img src="photos/01-64-slide.jpg" alt="投影片 64：Q & A" loading="lazy"><figcaption>📄 投影片 64｜Q & A</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="section" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f1f5f9">💬</div>
+      <h2>10. Q&amp;A</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<div class="qa"><div class="q">Q1（張醫師）血壓 300 的那隻貓，為什麼選 ACEi 而不是 ARB？</div><div class="a"><span class="src src-rec">🎤</span> 很簡單：<strong>飼主依從度不高</strong>，常問能不能 2–3 個月才回診，也不太想常驗血。Telmisartan 降壓效果比較好，但<strong>高血鉀與腎指數上升的幅度也比 ACEi 高</strong>；飼主不讓我密切監控，三個月後回來不知道有沒有好好吃飯、有沒有脫水，所以不選 ARB。這是很實際的考量，<strong>不是比較好的做法</strong>；飼主依從性高的話，建議從 ARB 開始。</div></div>
+<div class="qa"><div class="q">Q1 追問：不驗血的情況下，用 ACEi 比較安全嗎？</div><div class="a"><span class="src src-rec">🎤</span> 不會說「安全」。學理上 ACEi 會連我們想要的腎臟保護路徑一起擋掉；但正因為它不專一，<strong>不想要的事（氮血症、高血鉀）也比較不會那麼急劇地發生</strong>。</div></div>
+<div class="qa"><div class="q">Q2（主持人經驗分享）狗好像比較容易因緊張而血壓高；沒有高血壓的貓即使很緊張，量起來也很少超過 160。第一次來就 160，是不是已經有點怪？</div><div class="a"><span class="src src-rec">🎤</span> 講者的病患幾乎都是腎病，前提已固定，所以高血壓盛行率真的不低，一整天量下來常常 150、160；偶爾幫飼主家裡其他七、八歲的貓健檢，血壓多半正常。也提到有些貓診所放費洛蒙、很安靜，環境影響很大，要看醫院的定位。</div></div>
+<div class="qa"><div class="q">Q3 超過 160 幾次才開始治療？還是會先看有沒有 TOD？</div><div class="a"><span class="src src-rec">🎤</span> <strong>有 TOD 證據就一定直接治療</strong>。沒有證據、&gt;160 的話，<strong>至少量兩次以上</strong>，飼主很緊張、願意密集回診時會到三次。飼主願意的話安排「專門量血壓」的回診：提前一小時到、帶玩具，空一間診間讓牠休息。真的要確定，也可以請出診獸醫。</div></div>
+<div class="qa"><div class="q">Q4 會照指引的回診頻率，還是更密集？</div><div class="a"><span class="src src-rec">🎤</span> <strong>只會比指引更密集，不會更久</strong>。台灣只來量血壓的費用比國外便宜很多，在乎血壓的飼主通常可以密集回診；指引說 8 週內量兩次，沒說不能量三次，在習慣的醫院量越多次、平均值越準。</div></div>
+<div class="qa"><div class="q">Q5（張醫師）CKD 貓有輕度脫水，可以安心用 ACEi 或 ARB 嗎？</div><div class="a"><span class="src src-rec">🎤</span> 最好是<strong>先不要脫水</strong>：先矯正脫水才能安心用。臨床上「輕度脫水」很難判斷，摸得出皮膚乾、彈性差時其實可能已是中度。貓的首選本來就是 amlodipine，所以血壓 300 的貓不會直接用 ACEi／ARB。<br>若高血壓又有蛋白尿：蛋白尿會不會是高血壓造成的？會<strong>先用 amlodipine 控制血壓，再複查蛋白尿</strong>，再決定要不要用 ACEi／ARB。蛋白尿不會馬上致命，除非嚴重到腹水、水腫。<br>主持人補充：只有蛋白尿沒有高血壓時迫切性較低；amlodipine 沒有「要先矯正脫水」的前提，AKI 也能用。</div></div>
+<div class="qa"><div class="q">Q6 Amlodipine 直腸給予，劑量和口服一樣嗎？</div><div class="a"><span class="src src-rec">🎤</span> 一樣（Geigy 2011）：<strong>0.25 mg/kg</strong>，1–3 小時後若仍高，再給 0.25 mg/kg。</div></div>
+<div class="qa"><div class="q">Q7（劉醫師）CKD 貓打皮下點滴，怕 over-hydration，要怎麼建議飼主？</div><div class="a"><span class="src src-rec">🎤</span> Over-hydration 造成高血壓主要是<strong>住院 AKI 已無尿</strong>還沒監控尿量一直打；CKD 大多還有尿，除非 end stage。<br>講者的快速估算：<strong>先以每公斤 20（mL ❔）起始</strong>，回診評估還有沒有脫水，仍脫水就是不夠。不太喜歡一天打一次，可以的話分早晚，但常受限於飼主上班或家裡狀況。國外第三期貓、第二三期狗常放鼻胃管或食道胃管，可以灌水，這是和台灣最不一樣的地方。<br>大家常說一週打兩三次就好，但五公斤的貓禮拜一打完，禮拜三就明顯脫水。可以找<strong>磷不太高、牠愛吃的罐頭</strong>騙水，或加湯水鼓勵飲水，減少皮下需求。</div></div>
+<div class="qa"><div class="q">Q7 追問：每公斤 20 是每天嗎？</div><div class="a"><span class="src src-rec">🎤</span> 那只是講者自己的起始標準。<strong>重點是看貓有沒有脫水</strong>：很脫水的話前幾天先每天打，三天後回診水合不錯就開始拉長間隔。皮下點滴<strong>不是抗生素</strong>，沒有固定「每公斤多少、一天幾次」的準則。腎性尿崩的貓照一週兩次打，禮拜一打完馬上尿光，之後幾天都在脫水。講者手上週打兩次、三次、尿崩症一天一次的都有。</div></div>
+<div class="qa"><div class="q">Q8 BUN &gt;100、creatinine 約 10 的 CKD 貓，沒有脫水、症狀穩定，給降蛋白尿藥會不會讓腎指數上升、症狀惡化？</div><div class="a"><span class="src src-rec">🎤</span> <strong>有可能，也可能不會。</strong>越後期的病患給 ACEi／ARB，即使沒脫水都可能讓腎指數上升，因為機轉本身就會降低腎絲球灌流；當然沒脫水是必要前提。臨床惡化多半是先腎指數上升再惡化；貓吃 telmisartan 出現腸胃副作用很少見，主要是指數上升與高血鉀。講者病患多為晚期，後期一下用太高劑量 telmisartan，指數真的會上升很多。<br>有研究認為先用 ARB 指數上升了，但臨床症狀沒有惡化。整理十幾年文獻，<strong>沒有研究證實 ACEi／ARB 能顯著延長存活，也沒有研究顯示會縮短存活</strong>；學理上控制高血壓與蛋白尿對腎臟較好。答案是：<strong>用了才知道，但要跟飼主講清楚。</strong></div></div>
+<div class="qa"><div class="q">Q8 追問：這類病患起始劑量會更低嗎？從多少開始？</div><div class="a"><span class="src src-rec">🎤</span> 會降低，目的是<strong>測耐受度，不是要看效果</strong>：這個劑量回診時不期待蛋白尿下降，而是看牠受不受得了。如果連 0.3–0.5 都讓腎指數和血鉀上升（尤其是狗），根本不用給到 1 就受不了了。<br>平均從 <strong>0.5</strong> 開始；若飼主說<strong>四週才回診</strong>，可能給 <strong>0.25</strong>。回診越近，膽子可以越大。<span class="muted">（藥名與單位錄音沒講清楚，從上下文看應是 telmisartan mg/kg ❔）</span></div></div>
+    </div>
+  </div>
+
+  <div class="next-up">
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=2"></script>
+</body>
+</html>
