@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>犬貓 CT 判讀入門｜謝淯紘醫師 CT 課程</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('alexCtGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #9F3A50;
+    --primary-light: #FCE7EC;
+    --secondary: #0891b2;
+    --accent: #9F3A50;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #2E161E;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #F4B6C6; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #5C2433;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #F4B6C6; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #F4B6C6;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #5C2433;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #C98A9A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #5C2433 0%, #BE5A72 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  h3.sub { font-size: 15px; font-weight: 700; color: var(--primary); margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--primary-light); }
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #2E161E; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #5C2433; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #FCE7EC; color: #7A2638; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #fce7f3; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #FCE7EC; color: #7A2638; }
+  .pending { border: 2px dashed #F5C2CF; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #FFF5F7; }
+</style>
+<style>
+  .fig.live img { border-color: #F5C2CF; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<a class="home-link-fab" href="index.html">← CT 課程</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← 謝淯紘醫師 CT 課程</a>
+  <div class="logo">
+    <h2>01｜犬貓 CT 判讀入門</h2>
+    <p>CT 臨床運用與病歷解析｜講義版（47 張）</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">場次資訊與讀片流程</a>
+    <a href="#s1">1. CT 基礎：HU、窗位、切面、時相</a>
+    <a href="#s2">2. 頭部</a>
+    <a href="#h1">　病例：反覆單側流鼻血</a>
+    <a href="#h2">　病例：歪頭／耳部症狀</a>
+    <a href="#h3">　病例：單側眼球突出</a>
+    <a href="#s3">3. 胸部</a>
+    <a href="#t1">　病例：下呼吸道疾病</a>
+    <a href="#t2">　病例：多發肺結節</a>
+    <a href="#t3">　病例：胸腔大型腫塊</a>
+    <a href="#s4">4. 腹部</a>
+    <a href="#a1">　病例：嘔吐＋小腸擴張</a>
+    <a href="#a2">　病例：肝臟團塊術前評估</a>
+    <a href="#a3">　病例：門體分流</a>
+    <a href="#s5">5. 脊椎</a>
+    <a href="#p1">　病例：急性後肢無力</a>
+    <a href="#p2">　病例：外傷後脊椎</a>
+    <a href="#p3">　病例：持續脊椎疼痛</a>
+    <a href="#s6">6. 總結：CT 報告的結論</a>
+    <a href="#s7">7. 補充：CBCT vs 螺旋 CT</a>
+    <a href="#s8">8. 課程資訊與致謝</a>
+  </nav>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <div class="page-header">
+    <h1>犬貓 CT 判讀入門</h1>
+    <p>CT 臨床運用與病歷解析：頭部、胸部、腹部與脊椎｜講者：謝淯紘 Yu Hung (Alex) Hsieh, DVM, MS, DACVR</p>
+    <p>愛叮寶犬貓影像專科醫院（ATinsight Veterinary Diagnostic Imaging Specialty Center）</p>
+    <div class="tags">
+      <span class="tag">CT</span><span class="tag">HU／窗位</span><span class="tag">MPR</span><span class="tag">造影時相</span><span class="tag">鼻腔腫瘤</span><span class="tag">中耳炎</span><span class="tag">眼球突出</span><span class="tag">肺結節</span><span class="tag">胸腺瘤</span><span class="tag">腸阻塞</span><span class="tag">肝細胞癌</span><span class="tag">門體分流</span><span class="tag">IVDD</span><span class="tag">椎間盤脊椎炎</span><span class="tag">CBCT</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 講義</span> 講者投影片（Canva 簡報）
+    <span class="src src-add">💡 補充</span> 整理者補充（非講者內容）
+    <br><span class="muted">講者 Canva 簡報 47 張全部依序放入，編號即 Canva 頁碼（投影片右下角的頁碼與 Canva 頁碼不完全一致）。原簡報中的 CT 影像多為<strong>可捲動的動態影片</strong>，這裡只是擷取當下畫面，<strong>不一定剛好停在病灶切面</strong>，請以文字所見為準。每個病例先看病史與讀片問題，再點開「揭曉」。尚無課堂錄音。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li>讀片四步驟：<strong>定位 → 描述 → 判斷 → 驗證</strong>；頭、胸、腹、脊椎都用同一套流程</li>
+      <li>HU：空氣約 −1000、水 0、脂肪低於 0、皮質骨高衰減；<strong>窗寬／窗位</strong>決定哪些 HU 以灰階顯示</li>
+      <li>同一套影像要用<strong>肺窗、軟組織窗、骨窗</strong>各看一遍</li>
+      <li><strong>MPR</strong>：橫切面看左右／背腹，矢狀面看頭尾＋節段，背側面看頭尾＋左右、追血管路徑</li>
+      <li>造影時相：造影前（基準、礦化）、動脈期、門脈期、延遲期（延遲顯影、尿路排泄）</li>
+      <li>頭部：先<strong>比較左右</strong>，再看病灶有沒有<strong>跨越解剖邊界</strong>（篩板、眼眶、鼓室泡）</li>
+      <li>胸部：先分<strong>肺／縱膈／胸膜腔／胸壁</strong>，重力依賴區可有肺塌陷，要結合體位與麻醉</li>
+      <li>腹部三種定位法：沿腸管找<strong>轉折點</strong>、沿肝葉找<strong>附著點</strong>、沿血管找<strong>起訖</strong></li>
+      <li>脊椎：<strong>矢狀面確認節段</strong>、<strong>橫切面確認側別與壓迫</strong>；CT 看骨與礦化，MRI 看脊髓實質</li>
+      <li>報告結論：<strong>病灶位置＋最有用的所見＋判斷與後續</strong>，用一句話回答送檢問題</li>
+      <li>CBCT 擅長骨與牙齒細節；<strong>軟組織、血管、顯影要用螺旋 CT</strong>，CBCT 看不清楚不代表沒有病灶</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#FCE7EC">📌</div>
+      <h2>場次資訊與讀片流程</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-01-slide.jpg" alt="投影片 1：封面：CT 臨床運用與病歷解析——電腦斷層判讀入門（頭部、胸部、腹部與脊椎）" loading="lazy"><figcaption>📄 投影片 1｜封面：CT 臨床運用與病歷解析——電腦斷層判讀入門（頭部、胸部、腹部與脊椎）</figcaption></figure>
+<figure class="fig"><img src="photos/01-02-slide.jpg" alt="投影片 2：課程架構：讀片流程與課程安排" loading="lazy"><figcaption>📄 投影片 2｜課程架構：讀片流程與課程安排</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 先熟悉窗位、切面與造影時相，再用同一套流程練習四個部位，每個部位 3 個病例（共 12 例）。</li>
+<li><span class="src src-slide">📄</span> <strong>定位</strong>：病灶在哪個解剖區？　<strong>描述</strong>：最有診斷依據的是什麼？　<strong>判斷</strong>：哪些鑑別診斷最符合？　<strong>驗證</strong>：哪項資料能支持結論？</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f1f5f9">🧮</div>
+      <h2>1. CT 基礎：HU、窗位、切面、時相</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-03-slide.jpg" alt="投影片 3：衰減值與 CT 窗位" loading="lazy"><figcaption>📄 投影片 3｜衰減值與 CT 窗位</figcaption></figure>
+<div class="vs"><div class="tbl-wrap"><table><tr><th>組織</th><th>衰減（HU）</th></tr><tr><td>空氣</td><td>約 −1000</td></tr><tr><td>脂肪</td><td>通常低於 0</td></tr><tr><td>水</td><td>0</td></tr><tr><td>皮質骨</td><td>高衰減</td></tr></table></div><div class="tbl-wrap"><table><tr><th>窗位</th><th>看什麼</th></tr><tr><td>肺窗</td><td>肺實質、氣道</td></tr><tr><td>軟組織窗</td><td>器官、團塊、血管</td></tr><tr><td>骨窗</td><td>骨皮質、齒根、鼻甲</td></tr></table></div></div>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> CT 以 HU 表示衰減；窗寬與窗位決定哪些衰減值以灰階呈現。</li>
+</ul>
+<ul class="notes">
+<li><span class="src src-add">💡</span> 脂肪一般約 −100 HU 上下；軟組織窗常用 WL 約 40／WW 約 400，肺窗約 −600／1500，骨窗約 500／2000（各院設定不同）。</li>
+</ul>
+<figure class="fig"><img src="photos/01-04-slide.jpg" alt="投影片 4：三個切面與多平面重組（MPR）" loading="lazy"><figcaption>📄 投影片 4｜三個切面與多平面重組（MPR）</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>橫切面</strong>：左右與背腹關係 → 判斷側別與病灶中心。</li>
+<li><span class="src src-slide">📄</span> <strong>矢狀面</strong>：頭尾與背腹關係 → 確認脊椎節段與縱向範圍。</li>
+<li><span class="src src-slide">📄</span> <strong>背側面</strong>：頭尾與左右關係 → 追蹤跨區病灶或血管路徑。</li>
+<li><span class="src src-slide">📄</span> 捲動連續切面，確認影像方向標記，追到同一個解剖位置。</li>
+</ul>
+<figure class="fig"><img src="photos/01-05-slide.jpg" alt="投影片 5：造影前後與掃描時相" loading="lazy"><figcaption>📄 投影片 5｜造影前後與掃描時相</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>造影前</strong>：建立衰減基準，辨認原本就較高衰減的內容物（例如礦化）。</li>
+<li><span class="src src-slide">📄</span> <strong>動脈期</strong>：追動脈來源與部分病灶的早期顯影。</li>
+<li><span class="src src-slide">📄</span> <strong>門脈期</strong>：追蹤腹部門脈系統、比較肝實質。</li>
+<li><span class="src src-slide">📄</span> <strong>延遲期</strong>：較晚的顯影變化，或依協定評估尿路排泄。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#FCE7EC">🐶</div>
+      <h2>2. 頭部</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-06-slide.jpg" alt="投影片 6：頭部 CT 的讀片順序" loading="lazy"><figcaption>📄 投影片 6｜頭部 CT 的讀片順序</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 先比較左右，再確認病灶是否跨越解剖邊界。</li>
+<li><span class="src src-slide">📄</span> <strong>鼻腔與鼻竇</strong>：從吻側往尾側追蹤鼻甲、鼻中隔與額竇，最後確認<strong>篩板</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>齒列與眼眶</strong>：沿齒根掃到上顎與眼眶，看眼球位置和眼眶後脂肪。</li>
+<li><span class="src src-slide">📄</span> <strong>中耳與顱腔</strong>：比較鼓室泡內容物與骨壁，再看顱底、顱腔與淋巴結。</li>
+<li><span class="src src-slide">📄</span> 骨窗看鼻甲、篩板、齒根、鼓室泡壁；軟組織窗看造影前後的軟組織病灶與延伸。橫切面看鼻腔左右對稱；矢狀與背側面確認篩板與顱底。</li>
+</ul>
+<figure class="fig"><img src="photos/01-07-slide.jpg" alt="投影片 7：頭部病灶的起點與範圍" loading="lazy"><figcaption>📄 投影片 7｜頭部病灶的起點與範圍</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>鼻腔</strong>：從哪一側開始？記錄鼻甲、篩板及眼眶是否受影響。</li>
+<li><span class="src src-slide">📄</span> <strong>鼓室泡</strong>：裡面有什麼？同時描述骨壁增厚、骨溶解、單側或雙側。</li>
+<li><span class="src src-slide">📄</span> <strong>後眼窩</strong>：追蹤病灶與上顎齒根、鼻腔、眼眶的連續性，區分原發與延伸。</li>
+<li><span class="src src-slide">📄</span> 可疑骨缺損時，用相鄰切面和另一個平面確認。</li>
+</ul>
+<h3 class="sub" id="h1">頭部病例 01｜反覆單側流鼻血</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>10 歲 FS 柴犬，鼻腔流血持續一個多月，活力食慾正常。</div></div>
+<figure class="fig"><img src="photos/01-08-slide.jpg" alt="投影片 8：討論：橫切面／矢狀面・骨窗" loading="lazy"><figcaption>📄 投影片 8｜討論：橫切面／矢狀面・骨窗</figcaption></figure>
+<figure class="fig"><img src="photos/01-09-slide.jpg" alt="投影片 9：討論：橫切面／矢狀面・造影後軟組織窗" loading="lazy"><figcaption>📄 投影片 9｜討論：橫切面／矢狀面・造影後軟組織窗</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>病灶從哪一側、哪個區段開始？</li><li>鼻甲、篩板與眼眶有何變化？</li><li>哪個影像特徵會影響採樣位置？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-10-slide.jpg" alt="投影片 10：揭曉：鼻腔腫瘤（組織病理）" loading="lazy"><figcaption>📄 投影片 10｜揭曉：鼻腔腫瘤（組織病理）</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>右側鼻腔邊界不清、不均質顯影的軟組織腫塊，佔據整個右側鼻腔；鼻甲骨溶解、右側腭骨垂直板前腹側局部溶解；延伸至右側蝶竇、兩側鼻咽道及鼻咽前段。</td></tr><tr><th>影像結論與依據</th><td>持續鼻出血＋單側破壞性表現 → 最可能<strong>鼻腔腫瘤</strong>，優先考慮上皮細胞癌（腺癌、鱗狀上皮細胞癌）；肉瘤或淋巴瘤也要考慮。</td></tr><tr><th>確診或追蹤</th><td>病理：低分化的上皮腫瘤細胞群（核大小不一、核濃染、極性喪失）→ 傾向<strong>低分化腺癌</strong>；建議 pancytokeratin 免疫組化確認上皮來源。</td></tr></table></div>
+</details>
+<h3 class="sub" id="h2">頭部病例 02｜歪頭或耳部症狀</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>11 歲 MN 馬爾濟斯，右耳道反覆發炎伴明顯外耳分泌物，多家醫院治療皆無好轉。</div></div>
+<figure class="fig"><img src="photos/01-11-slide.jpg" alt="投影片 11：討論：鼓室泡骨窗／造影後軟組織窗" loading="lazy"><figcaption>📄 投影片 11｜討論：鼓室泡骨窗／造影後軟組織窗</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>鼓室泡是單側還是雙側受影響？</li><li>內容物、骨壁與周邊軟組織有何變化？</li><li>鼻腔、鼻咽或外耳道有連續病灶嗎？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-12-slide.jpg" alt="投影片 12：揭曉：雙側鼓室泡比較" loading="lazy"><figcaption>📄 投影片 12｜揭曉：雙側鼓室泡比較</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>右側水平耳道內、鼓膜外側有邊緣不規則的顯影軟組織物，伴少量無顯影液體；右耳道壁輕微增厚且顯影增加；右側鼓泡內無顯影物質伴黏膜顯影，鼓泡壁輕度增厚並有點狀溶骨灶。</td></tr><tr><th>影像結論與依據</th><td>右水平耳道腫塊病理為<strong>發炎性耳息肉</strong>，伴活動性右側外耳炎（病灶已先手術切除，附著位置與起源無法確定）。右鼓室泡變化最符合<strong>中耳炎及骨炎</strong>。</td></tr><tr><th>影像建議</th><td>建議外科評估；若做中耳介入，採右鼓泡內容物培養，實質組織送病理。</td></tr></table></div>
+</details>
+<h3 class="sub" id="h3">頭部病例 03｜單側眼球突出</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>11 歲 MN DSH，右側眼球突出 1 個月；口腔檢查發現右上顎最後一顆臼齒後方有腫脹／腫塊。</div></div>
+<figure class="fig"><img src="photos/01-13-slide.jpg" alt="投影片 13：討論：橫切面骨窗／造影後軟組織窗" loading="lazy"><figcaption>📄 投影片 13｜討論：橫切面骨窗／造影後軟組織窗</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>病灶中心落在哪個解剖區？</li><li>相鄰軟組織、鼻腔與骨壁有何變化？</li><li>哪個影像證據最支持你的來源判斷？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-14-slide.jpg" alt="投影片 14：揭曉：判斷淋巴結病灶的來源" loading="lazy"><figcaption>📄 投影片 14｜揭曉：判斷淋巴結病灶的來源</figcaption></figure>
+<figure class="fig"><img src="photos/01-15-slide.jpg" alt="投影片 15：揭曉：判斷眼眶後病灶的來源（組織病理）" loading="lazy"><figcaption>📄 投影片 15｜揭曉：判斷眼眶後病灶的來源（組織病理）</figcaption></figure>
+<p class="p"><strong>淋巴結（投影片 14）</strong></p><div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>右側內咽後淋巴結顯著腫大並空洞化（約 2.9 × 2.4 cm）；雙側下頜、左內咽後、右外咽後及雙側深頸淋巴結也腫大（最大約 1.6 × 0.7 cm）。</td></tr><tr><th>影像結論與依據</th><td>最符合轉移性腫瘤或淋巴瘤；鑑別包括反應性淋巴結增生與腫瘤性病變。</td></tr><tr><th>確診或追蹤</th><td>細胞學：顯著嗜中性球性至混合細胞性發炎，液體樣背景，<strong>未見淋巴結組織</strong>。</td></tr></table></div>
+<p class="p"><strong>眼眶後腫塊（投影片 15）</strong></p><div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>右眼球後方邊界不清、輪廓不規則、部分空洞化、造影後不均質顯影的腫塊；鄰近右腭骨垂直板骨溶解，延伸至右鼻腔，伴右鼻腔、鼻咽道、蝶竇、額竇積液；向腹側再向後延伸至鼻咽及右翼肌區。</td></tr><tr><th>影像結論與依據</th><td>右眼球後方侵襲性腫塊造成眼球突出；影像上優先考慮腫瘤（淋巴瘤、肉瘤如貓限制性眼眶肌纖維母細胞肉瘤、癌），膿瘍或黴菌性肉芽腫（如隱球菌）可能性較低。</td></tr><tr><th>確診或追蹤</th><td>組織病理：<strong>重度多發性化膿性肉芽腫性炎症，病灶內有黴菌菌絲</strong>。</td></tr></table></div>
+<div class="alert alert-warn"><span class="alert-icon">💡</span><div>這例的影像排序把黴菌放在後面，最後病理卻是黴菌性肉芽腫：影像只能排序鑑別診斷，侵襲性、骨溶解的眼眶後腫塊仍要靠採樣確認。</div></div>
+</details>
+    </div>
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">🫁</div>
+      <h2>3. 胸部</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-16-slide.jpg" alt="投影片 16：胸部 CT 的讀片順序" loading="lazy"><figcaption>📄 投影片 16｜胸部 CT 的讀片順序</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>肺窗</strong>：追蹤各肺葉支氣管，記錄病灶分布、衰減與肺葉體積。</li>
+<li><span class="src src-slide">📄</span> <strong>軟組織窗（造影前後對照）</strong>：檢視縱膈、淋巴結、心臟與大血管，再掃胸膜腔與胸壁。</li>
+<li><span class="src src-slide">📄</span> <strong>回到掃描條件</strong>：確認體位、呼吸狀態與動作偽影，再解讀低處的肺實質高衰減。</li>
+<li><span class="src src-slide">📄</span> 先分肺、縱膈、胸膜腔或胸壁，再用另一個平面追蹤病灶與周圍結構的連續性。</li>
+</ul>
+<figure class="fig"><img src="photos/01-17-slide.jpg" alt="投影片 17：胸腔病灶的分布與來源" loading="lazy"><figcaption>📄 投影片 17｜胸腔病灶的分布與來源</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>肺實質高衰減</strong>：把分布與體位、肺葉體積、麻醉及呼吸狀態一起判讀。</li>
+<li><span class="src src-slide">📄</span> <strong>肺結節</strong>：用連續薄層切面追蹤結節與血管，逐葉記錄數量、大小與分布。</li>
+<li><span class="src src-slide">📄</span> <strong>大型腫塊</strong>：找支氣管與肺血管的連續性，再評估器官位移與壓迫。</li>
+<li><span class="src src-slide">📄</span> 重力依賴區可出現肺塌陷，必要時結合其他區域的影像變化與臨床資料再判斷。</li>
+</ul>
+<h3 class="sub" id="t1">胸部病例 01｜下呼吸道疾病</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>12 歲 MN DSH，近一年偶見咳嗽，近期咳嗽加劇，伴鼻分泌物及偶見鼻塞。</div></div>
+<figure class="fig"><img src="photos/01-18-slide.jpg" alt="投影片 18：討論：橫切面／背側切面・肺窗" loading="lazy"><figcaption>📄 投影片 18｜討論：橫切面／背側切面・肺窗</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>分布符合下呼吸道疾病嗎？</li><li>有肺葉體積縮小或擴張嗎？</li><li>哪些線索會讓你提高下呼吸道疾病的排序？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-19-slide.jpg" alt="投影片 19：揭曉：把分布與體位合起來看" loading="lazy"><figcaption>📄 投影片 19｜揭曉：把分布與體位合起來看</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>右前葉、右中葉及左前葉後段輕度至中度非結構性間質至肺泡型態；其餘肺葉瀰漫性支氣管型態及網狀型態，支氣管壁增厚及「樹芽狀」表現。</td></tr><tr><th>影像結論與依據</th><td>最可能為<strong>慢性下呼吸道疾病（貓氣喘／慢性支氣管炎）</strong>，合併繼發性肺塌陷與／或支氣管肺炎；樹芽狀型態在貓代表細支氣管被黏液、膿液或液體阻塞。</td></tr><tr><th>建議與追蹤</th><td>依氣管及肺部微生物培養結果調整抗生素，並考慮 BAL 做細胞學與病原檢測。</td></tr></table></div>
+</details>
+<h3 class="sub" id="t2">胸部病例 02｜分期檢查發現多發肺結節</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>10 歲 FS DSH，有乳腺瘤病史，胸腔 CT 評估病灶型態。</div></div>
+<figure class="fig"><img src="photos/01-20-slide.jpg" alt="投影片 20：討論：肺窗／造影後軟組織窗・團塊與結節" loading="lazy"><figcaption>📄 投影片 20｜討論：肺窗／造影後軟組織窗・團塊與結節</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>哪些圓形影像可追蹤為血管？</li><li>真正的結節分布在哪些肺葉？</li><li>還有什麼其他病灶？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-21-slide.jpg" alt="投影片 21：揭曉：確認結節及報告分布（細胞學）" loading="lazy"><figcaption>📄 投影片 21｜揭曉：確認結節及報告分布（細胞學）</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>右前肺葉邊界不清、邊緣不規則、局部礦化且不均質顯影的腫塊；各肺葉多發邊界不清、局部礦化的軟組織結節；雙側胸水，胸膜增厚並顯影；右棘上肌內邊界不清、略空腔化、不均質顯影的腫塊。</td></tr><tr><th>影像結論與依據</th><td>考量乳腺癌病史，最疑<strong>轉移性腫瘤（乳腺癌轉移）</strong>；原發肺腫瘤（如肺腺癌）合併肺內轉移亦需考慮。胸水合併胸膜增厚顯影 → 腫瘤性胸水／胸膜癌轉移；棘上肌腫塊及右腹側胸鋸肌結節 → 最疑肌肉轉移。</td></tr><tr><th>建議與追蹤</th><td>細針採樣肺與肌肉病灶；細胞學：<strong>惡性上皮性腫瘤</strong>，主要鑑別為轉移性乳腺腺癌或肺腺癌。</td></tr></table></div>
+</details>
+<h3 class="sub" id="t3">胸部病例 03｜胸腔內的大型腫塊</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>10 歲 MN DSH，因呼吸急促就診，胸腔 X 光見前胸腔軟組織團塊。</div></div>
+<figure class="fig"><img src="photos/01-22-slide.jpg" alt="投影片 22：討論：橫切面・造影劑前" loading="lazy"><figcaption>📄 投影片 22｜討論：橫切面・造影劑前</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>哪個構造可追蹤到腫塊內？</li><li>肺葉、氣道和縱膈器官如何移位？</li><li>哪些所見會影響採樣或手術評估？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-23-slide.jpg" alt="投影片 23：揭曉：判斷肺或縱膈來源（組織病理）" loading="lazy"><figcaption>📄 投影片 23｜揭曉：判斷肺或縱膈來源（組織病理）</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>前縱膈邊界清楚、邊緣不規則、略呈空腔樣、不均質顯影的軟組織腫塊，造成心臟、前腔靜脈、氣管、食道及左前肺葉前段偏移與壓迫；兩側胸膜腔腹側少量無顯影液體；右氣管支氣管淋巴結及部分前縱膈淋巴結輕度腫大。</td></tr><tr><th>影像結論與依據</th><td>依位置與型態最可能為<strong>胸腺瘤</strong>；無侵犯附近器官與組織；少量胸水最可能與腫塊相關；淋巴結輕度腫大鑑別反應性、轉移或淋巴瘤。</td></tr><tr><th>建議與追蹤</th><td>粗針採樣前縱膈團塊；組織病理：<strong>富含淋巴球型胸腺瘤</strong>。</td></tr></table></div>
+</details>
+    </div>
+  </div>
+
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">🍽️</div>
+      <h2>4. 腹部</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-24-slide.jpg" alt="投影片 24：腹部 CT 的讀片順序" loading="lazy"><figcaption>📄 投影片 24｜腹部 CT 的讀片順序</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 先確認造影時相，再按器官系統檢查病灶與血管。</li>
+<li><span class="src src-slide">📄</span> <strong>實質器官</strong>：依序看肝膽、脾、胰、腎與腎上腺。</li>
+<li><span class="src src-slide">📄</span> <strong>腸道與泌尿道</strong>：追蹤腸道口徑與腸壁，再看輸尿管、膀胱與尿道。</li>
+<li><span class="src src-slide">📄</span> <strong>血管與腹腔</strong>：追門脈、主動脈與後腔靜脈，再看腹膜、後腹腔與淋巴結。</li>
+<li><span class="src src-slide">📄</span> 病灶衰減與顯影會隨時相變化：動脈期看動脈與早期顯影，門脈期追門脈分支與肝實質。</li>
+</ul>
+<figure class="fig"><img src="photos/01-25-slide.jpg" alt="投影片 25：腹部病灶的三種定位方法" loading="lazy"><figcaption>📄 投影片 25｜腹部病灶的三種定位方法</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>腸道阻塞</strong>：沿腸管追蹤擴張處到口徑轉折處，並評估遠端及腸壁。</li>
+<li><span class="src src-slide">📄</span> <strong>肝臟團塊</strong>：用多時相影像追肝葉，確認與肝門、門脈及後腔靜脈的關係。</li>
+<li><span class="src src-slide">📄</span> <strong>門體分流</strong>：逐段追蹤異常血管，指出門脈端起點及體靜脈端匯入處。</li>
+<li><span class="src src-slide">📄</span> 肝臟團塊的顯影特徵可協助排列鑑別診斷；病理類型仍依實際採樣結果。</li>
+</ul>
+<h3 class="sub" id="a1">腹部病例 01｜持續嘔吐與小腸擴張</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>10 歲 FS 拳師犬，週五晚間嘔吐，隔天整天持續嘔吐且無食慾，傍晚飼主發現反覆蹲下想排便但未排出。</div></div>
+<figure class="fig"><img src="photos/01-26-slide.jpg" alt="投影片 26：討論：橫切面・小腸擴張處／重組面・疑似轉折處" loading="lazy"><figcaption>📄 投影片 26｜討論：橫切面・小腸擴張處／重組面・疑似轉折處</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>近端與遠端腸管的口徑如何？</li><li>可以追到明確的轉折點嗎？</li><li>腸腔與腸壁有何異常？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-27-slide.jpg" alt="投影片 27：揭曉：找出阻塞與其他相關發現" loading="lazy"><figcaption>📄 投影片 27｜揭曉：找出阻塞與其他相關發現</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>幽門竇、升十二指腸及空腸內多發線狀及長方形礦化構造，伴繼發性管腔擴張；一段空腸呈摺疊狀；鄰近異物的升十二指腸壁變薄且不均質顯影。</td></tr><tr><th>影像結論與依據</th><td>1. 胃內異物（幽門竇）。2. 十二指腸及空腸異物，伴繼發機械性阻塞、疑似升十二指腸穿孔，及空腸中段摺疊。</td></tr><tr><th>確診或追蹤</th><td>建議<strong>探索性剖腹手術</strong>。</td></tr></table></div>
+<div class="alert alert-info"><span class="alert-icon">💡</span><div>「線狀＋摺疊（plication）」是線性異物的典型表現；腸壁變薄、不均質顯影要警覺穿孔。</div></div>
+</details>
+<h3 class="sub" id="a2">腹部病例 02｜肝臟團塊的術前評估</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>7 歲 MN DSH，超音波發現肝臟多囊樣腫塊。</div></div>
+<figure class="fig"><img src="photos/01-28-slide.jpg" alt="投影片 28：討論：延遲期・肝葉附著處／背側面" loading="lazy"><figcaption>📄 投影片 28｜討論：延遲期・肝葉附著處／背側面</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>哪個肝葉或肝分區最可能是來源？</li><li>團塊與肝門、門脈和後腔靜脈有何關係？</li><li>哪些影像資訊會改變採樣或手術規劃？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-29-slide.jpg" alt="投影片 29：揭曉：辨認肝葉來源與主要血管關係" loading="lazy"><figcaption>📄 投影片 29｜揭曉：辨認肝葉來源與主要血管關係</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>左外側葉、左內側葉及方形葉一處空洞化、顯著不均質顯影的腫塊，造成鄰近器官移位，約 5 × 7.1 × 5.6 cm；與門靜脈入肝處（肝門）非常接近，但無明顯侵犯附近血管。</td></tr><tr><th>影像結論與依據</th><td>肝臟空洞化腫塊（左外側、左內側、方形葉），最可能為腫瘤（如肝細胞癌、血管肉瘤）；肝膿瘍較不可能。</td></tr><tr><th>確診或追蹤</th><td>建議細針或切片確診 → 最終診斷<strong>肝細胞癌</strong>；建議外科、放療或化療。<strong>Palladia 治療後</strong>，10 個月到一年半追蹤，團塊剩約 1 cm。</td></tr></table></div>
+</details>
+<h3 class="sub" id="a3">腹部病例 03｜懷疑門脈分流</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>2 歲 FS 吉娃娃，去年 3 月健檢發現 ALT 高，之後追蹤都在 310–870 U/L，起初懷疑肝炎，口服藥輔助下肝指數無明顯變化。</div></div>
+<figure class="fig"><img src="photos/01-30-slide.jpg" alt="投影片 30：討論：門脈期薄層・分流起點／三維容積重建" loading="lazy"><figcaption>📄 投影片 30｜討論：門脈期薄層・分流起點／三維容積重建</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>異常血管從哪裡起始？</li><li>走行在肝內或肝外，最後匯入何處？</li><li>手術方式應該選擇何種最好？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-31-slide.jpg" alt="投影片 31：揭曉：追蹤異常血管的完整走向" loading="lazy"><figcaption>📄 投影片 31｜揭曉：追蹤異常血管的完整走向</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>左胃靜脈區域一條異常血管，向前延伸至後縱膈腔，在橫膈前方與<strong>奇靜脈</strong>相連。</td></tr><tr><th>影像結論與依據</th><td>單一<strong>肝外門體分流</strong>（脾靜脈–奇靜脈／左胃靜脈–奇靜脈分流）。</td></tr><tr><th>建議與相關處置</th><td>內科治療後外科諮詢，擬定後續治療計畫。</td></tr></table></div>
+</details>
+    </div>
+  </div>
+
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef9c3">🦴</div>
+      <h2>5. 脊椎</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-32-slide.jpg" alt="投影片 32：脊椎 CT 的讀片順序" loading="lazy"><figcaption>📄 投影片 32｜脊椎 CT 的讀片順序</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 用矢狀面確認節段，再用橫切面描述側別與壓迫範圍。</li>
+<li><span class="src src-slide">📄</span> <strong>定位與節段</strong>：結合神經學定位，從可靠的解剖地標計數並確認掃描範圍。</li>
+<li><span class="src src-slide">📄</span> <strong>骨窗</strong>：沿椎體、終板、椎弓與關節突找對位異常、骨折或骨溶解。</li>
+<li><span class="src src-slide">📄</span> <strong>椎管與椎旁</strong>：看椎管、椎間孔及椎旁軟組織，記錄所見與症狀的側別。</li>
+<li><span class="src src-slide">📄</span> <strong>CT vs MRI</strong>：CT 看骨性變化與礦化或高衰減的椎間盤物質；MRI 看脊髓實質及部分軟組織病灶。</li>
+</ul>
+<figure class="fig"><img src="photos/01-33-slide.jpg" alt="投影片 33：脊椎病灶的橫切面定位" loading="lazy"><figcaption>📄 投影片 33｜脊椎病灶的橫切面定位</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 描述節段、左或右、背或腹，以及病灶沿椎管延伸的範圍。</li>
+<li><span class="src src-slide">📄</span> <strong>椎管內物質</strong>：衰減、偏側、椎管佔位、與相鄰椎間盤的關係。</li>
+<li><span class="src src-slide">📄</span> <strong>骨折或脫位</strong>：涉及哪些骨性構造、對位、骨片方向與椎管影響程度。</li>
+<li><span class="src src-slide">📄</span> <strong>終板病變</strong>：比較兩相鄰終板，看椎間隙、椎體和椎旁組織的變化。</li>
+<li><span class="src src-slide">📄</span> 發現椎間盤礦化後，仍要確認椎管內有沒有異常物質，並和神經學定位對照。</li>
+</ul>
+<h3 class="sub" id="p1">脊椎病例 01｜急性後肢無力</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>8 歲 FI 臘腸犬，在家突然拱背、尖叫後後肢癱瘓；神經學定位 L4–S1。</div></div>
+<figure class="fig"><img src="photos/01-34-slide.jpg" alt="投影片 34：討論：橫切面・胸腰椎／脊髓造影" loading="lazy"><figcaption>📄 投影片 34｜討論：橫切面・胸腰椎／脊髓造影</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>病灶在哪一個節段，偏哪一側？</li><li>與相鄰椎間盤及神經學定位吻合嗎？</li><li>該做什麼建議？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-35-slide.jpg" alt="投影片 35：揭曉：椎間盤相關病灶的節段與側別" loading="lazy"><figcaption>📄 投影片 35｜揭曉：椎間盤相關病灶的節段與側別</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>L2 及 L2–L3 椎管右腹側增加的軟組織物質，對脊髓中度至重度壓迫；L3–L4（右腹側，輕度）、L4–L5（中度，部分礦化）、L5–L6（右腹側，中度至重度）椎管腹側也有軟組織物質。</td></tr><tr><th>影像結論與依據</th><td>L2／L2–L3、L4–L5、L5–L6 腹側中度至重度<strong>硬膜外壓迫性脊髓病變</strong>，由椎間盤物質突出／擠出繼發椎間盤疾病；影像提示慢性，但不能排除急性病因。</td></tr><tr><th>確診或追蹤</th><td>建議神經科會診制定治療計畫。</td></tr></table></div>
+<div class="alert alert-info"><span class="alert-icon">💡</span><div>多節段都有壓迫時，要用神經學定位（這例 L4–S1）決定哪一處是「造成症狀」的病灶。</div></div>
+</details>
+<h3 class="sub" id="p2">脊椎病例 02｜外傷後的脊椎評估</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>10 歲 MN 貴賓犬，遭流浪狗咬傷後四肢癱瘓。</div></div>
+<figure class="fig"><img src="photos/01-36-slide.jpg" alt="投影片 36：討論：矢狀面・骨窗／三維容積重建" loading="lazy"><figcaption>📄 投影片 36｜討論：矢狀面・骨窗／三維容積重建</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>有哪些骨骼構造受到影響？</li><li>椎體如何位移，是否有壓迫到脊髓？</li><li>還有其他節段或相鄰構造的外傷嗎？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-37-slide.jpg" alt="投影片 37：揭曉：確認骨折範圍與椎管關係（3D 重建）" loading="lazy"><figcaption>📄 投影片 37｜揭曉：確認骨折範圍與椎管關係（3D 重建）</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>相較 C6，C7 棘突向右旋轉；C7 椎體前側相對 C6 椎體後側呈背側移位 → 椎管變形，輕至中度脊髓壓迫；C6–C7 椎體周圍極輕微顯影增加。</td></tr><tr><th>影像結論與依據</th><td><strong>C6–C7 半脫位伴旋轉</strong>，繼發輕至中度硬脊膜外壓迫性脊髓病變；可能伴鄰近肌肉輕度肌炎，出血可能性較低；依病史最可能為外傷所致。</td></tr><tr><th>確診或追蹤</th><td>臨床需要時外科諮詢，擬定後續治療。</td></tr></table></div>
+</details>
+<h3 class="sub" id="p3">脊椎病例 03｜持續脊椎疼痛</h3>
+<div class="alert alert-info"><span class="alert-icon">🐾</span><div><strong>病例資料：</strong>8 歲 MI 德國狼犬（German Wolfhound），飼主表示近期左前肢偶見無力，做頭頸部 CT。</div></div>
+<figure class="fig"><img src="photos/01-38-slide.jpg" alt="投影片 38：討論：矢狀面・相鄰終板骨窗／橫切面・椎管與椎旁組織" loading="lazy"><figcaption>📄 投影片 38｜討論：矢狀面・相鄰終板骨窗／橫切面・椎管與椎旁組織</figcaption></figure>
+<p class="p"><strong>讀片問題</strong></p>
+<ol class="notes"><li>兩側相鄰終板和椎間隙有什麼變化？</li><li>有脊髓受到影響的線索嗎？</li><li>哪項資料可協助確認病因？</li></ol>
+<details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700;color:var(--primary)">先自己想，再點開看揭曉 ▸</summary>
+<figure class="fig"><img src="photos/01-39-slide.jpg" alt="投影片 39：揭曉：辨認以終板與椎間隙為中心的病灶" loading="lazy"><figcaption>📄 投影片 39｜揭曉：辨認以終板與椎間隙為中心的病灶</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th style="width:120px">關鍵影像所見</th><td>T3–T5 相對終板邊界不清的透亮區，伴硬化及退行性脊椎病；T3–T5 椎管腹側增加的軟組織物質，脊髓輕度腹側壓迫；第 3–6 胸骨節相對緣亦溶解及硬化，該區胸骨向背側傾斜並有退行性變化。</td></tr><tr><th>影像結論與依據</th><td>T3–T5 <strong>椎間盤脊椎炎（discospondylitis）</strong>，伴輕度腹側硬脊膜外壓迫性脊髓病變；第 3–6 胸骨節骨髓炎與右胸骨淋巴結腫大 → 提示<strong>多發性血源性骨骼感染</strong>。</td></tr><tr><th>確診或追蹤</th><td>對照神經學檢查與胸腰椎觸診；做<strong>尿液培養</strong>及<strong>犬布魯氏桿菌檢測</strong>；可考慮 CT 或超音波導引細針抽吸。</td></tr></table></div>
+</details>
+    </div>
+  </div>
+
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">📝</div>
+      <h2>6. 總結：CT 報告的結論</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-40-slide.jpg" alt="投影片 40：課程總結：CT 報告的結論" loading="lazy"><figcaption>📄 投影片 40｜課程總結：CT 報告的結論</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 用一句結論回答送檢問題，再補充會影響處置的發現。</li>
+<li><span class="src src-slide">📄</span> <strong>病灶位置</strong>：器官或解剖區、側別或節段，必要時交代大小。</li>
+<li><span class="src src-slide">📄</span> <strong>最有用的所見</strong>：病灶分布、衰減、顯影，以及與周圍結構的關係。</li>
+<li><span class="src src-slide">📄</span> <strong>判斷與後續</strong>：依證據排列鑑別診斷，交代判讀限制及可驗證的資料。</li>
+<li><span class="src src-slide">📄</span> 回家練習：用提供的病例，寫出一條可以直接放進報告的結論。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f3e8ff">🔍</div>
+      <h2>7. 補充：CBCT vs 螺旋 CT</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<p class="muted">這 5 張接在總結之後（投影片頁碼標為 CT 基礎 06–08），依原順序放在這裡。</p>
+<figure class="fig"><img src="photos/01-41-slide.jpg" alt="投影片 41：CBCT 與螺旋 CT 的成像方式" loading="lazy"><figcaption>📄 投影片 41｜CBCT 與螺旋 CT 的成像方式</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 兩者都能重建 3D 體積影像，差別在射束形狀、偵測器與掃描路徑。</li>
+<li><span class="src src-slide">📄</span> <strong>螺旋 CT（多切面 CT）</strong>：窄的扇形射束＋多排偵測器；機架連續旋轉、檢查床同步前進；沿螺旋路徑收集資料，可快速涵蓋全身。</li>
+<li><span class="src src-slide">📄</span> <strong>CBCT（錐狀射束 CT）</strong>：寬的錐狀射束＋平板偵測器；通常單次旋轉 180–360°，病患與檢查床不動；一次取得整個視野的體積資料。</li>
+</ul>
+<figure class="fig"><img src="photos/01-42-slide.jpg" alt="投影片 42：兩種 CT 的影像特性" loading="lazy"><figcaption>📄 投影片 42｜兩種 CT 的影像特性</figcaption></figure>
+<div class="tbl-wrap"><table><tr><th></th><th>螺旋 CT</th><th>CBCT</th></tr><tr><td>空間解析度</td><td>次毫米切片，足以評估多數結構</td><td>等向性小體素，骨與牙齒細節更清楚</td></tr><tr><td>軟組織對比</td><td>較佳，器官與團塊邊界清楚</td><td>較差，散射與雜訊較多</td></tr><tr><td>衰減值</td><td>經過校正，HU 可量測與比較</td><td>灰階值隨機型與設定改變，<strong>不等同 HU</strong></td></tr><tr><td>掃描範圍</td><td>可一次涵蓋頭部到全身</td><td>受偵測器限制，多為局部視野</td></tr><tr><td>掃描速度</td><td>旋轉快，適合多時相造影</td><td>單次旋轉較久，易有動作偽影</td></tr><tr><td>輻射劑量</td><td>依協定而異，通常較高</td><td>局部小視野時通常較低</td></tr></table></div>
+<figure class="fig"><img src="photos/01-43-slide.jpg" alt="投影片 43：依臨床問題選擇設備" loading="lazy"><figcaption>📄 投影片 43｜依臨床問題選擇設備</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> <strong>CBCT → 骨與牙齒細節</strong>：牙齒、齒根與牙周骨；顳顎關節與上下顎骨折；鼻甲、鼓室泡壁等細小骨構造；四肢遠端與關節的骨骼。</li>
+<li><span class="src src-slide">📄</span> <strong>螺旋 CT → 軟組織、血管與範圍</strong>：軟組織團塊與侵犯範圍；血管、門脈分流與多時相造影；胸腹部檢查與腫瘤分期；椎間盤突出等椎管內病灶。</li>
+<li><span class="src src-slide">📄</span> <strong>CBCT 上軟組織看不清楚，不代表沒有病灶</strong>；需要評估軟組織或顯影時，改用螺旋 CT。</li>
+</ul>
+<figure class="fig"><img src="photos/01-44-slide.jpg" alt="投影片 44：CBCT 掃「非」牙科影像：6 歲 MN 德國牧羊犬血腹，CT 目標為尋找血腹原因" loading="lazy"><figcaption>📄 投影片 44｜CBCT 掃「非」牙科影像：6 歲 MN 德國牧羊犬血腹，CT 目標為尋找血腹原因</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 造影後軟組織窗與骨窗（都已優化）仍充滿條紋、散射，腹腔軟組織幾乎無法判讀 → 示範 CBCT 不適合腹部軟組織問題。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f1f5f9">🎓</div>
+      <h2>8. 課程資訊與致謝</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+<figure class="fig"><img src="photos/01-45-slide.jpg" alt="投影片 45：課程資訊：獸醫 CT 線上完整課程" loading="lazy"><figcaption>📄 投影片 45｜課程資訊：獸醫 CT 線上完整課程</figcaption></figure>
+<figure class="fig"><img src="photos/01-46-slide.jpg" alt="投影片 46：課程內容與訂閱方式（16 個主題、110+ 堂影片）" loading="lazy"><figcaption>📄 投影片 46｜課程內容與訂閱方式（16 個主題、110+ 堂影片）</figcaption></figure>
+<figure class="fig"><img src="photos/01-47-slide.jpg" alt="投影片 47：Thank you for listening!｜愛力克獅獸醫影像學院" loading="lazy"><figcaption>📄 投影片 47｜Thank you for listening!｜愛力克獅獸醫影像學院</figcaption></figure>
+<ul class="notes">
+<li><span class="src src-slide">📄</span> 講者的線上 CT 課程：16 個主題（基礎、頭頸、胸、腹各器官、脊椎、腦、肌肉骨骼），每月初新增；連結見投影片。</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="next-up">
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=2"></script>
+</body>
+</html>

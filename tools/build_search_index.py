@@ -42,6 +42,7 @@ SPECIALTIES = [
     ('infect',   '感染與抗生素', '🧫', '#5B3EBD', '內科'),
     ('nutrition','營養與肥胖',   '🥣', '#65A30D', '內科'),
     ('us',       '超音波',       '🔊', '#0F5E9C', '影像'),
+    ('ct',       '電腦斷層',     '🩻', '#9F3A50', '影像'),
     ('clinpath', '臨床病理',     '🔬', '#4F46E5', '基礎與技能'),
     ('skills',   '臨床技能與病歷','📝', '#475569', '基礎與技能'),
 ]
@@ -61,6 +62,7 @@ SERIES = {
     'excellence-neuro':         '卓越講堂・神經系列',
     'excellence-surg-onc':      '卓越講堂・外科腫瘤系列',
     'excellence-kidney':        '卓越講堂・腎臟系列',
+    'alex-hsieh-ct':            '謝淯紘醫師 CT 課程',
     'kooistra-endocrine-2026':  'Kooistra 小動物內分泌學研討會',
     'ultrasound':              '超音波專區',
     'vcna-gi-2026':            'VCNA 腸胃學特刊 2026',
@@ -99,6 +101,7 @@ FOLDER_SPECS = {
     'excellence-neuro':      ['neuro'],
     'excellence-surg-onc':   ['onc', 'surg'],
     'excellence-kidney':     ['kidney'],
+    'alex-hsieh-ct':         ['ct'],
     'kooistra-endocrine-2026': ['endo'],
     'wu-yingchen-bacteria':  ['infect'],
 }
@@ -157,7 +160,7 @@ SPECS = {
 }
 
 # 有密碼保護的系列：只收標題，不收內文
-GATED = ('echocardiography/', 'fasava-2026/', 'lu-ming-ortho/', 'wu-yingchen-bacteria/', 'excellence-neuro/', 'excellence-surg-onc/', 'excellence-kidney/', 'kooistra-endocrine-2026/', 'ophthalmology-study/feline-iris-hyperpigmentation')
+GATED = ('echocardiography/', 'fasava-2026/', 'lu-ming-ortho/', 'wu-yingchen-bacteria/', 'excellence-neuro/', 'excellence-surg-onc/', 'excellence-kidney/', 'alex-hsieh-ct/', 'kooistra-endocrine-2026/', 'ophthalmology-study/feline-iris-hyperpigmentation')
 
 SKIP_TAGS = {'head', 'title', 'script', 'style', 'noscript', 'svg', 'template'}
 HEADINGS = {'h1', 'h2', 'h3'}
