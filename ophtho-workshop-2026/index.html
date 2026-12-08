@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 聯盟眼科實作課｜獸醫讀書筆記</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('ophthoWorkshopGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --accent:    #1D4ED8;
+    --accent-lt: #3B82F6;
+    --accent-dk: #1E3A8A;
+    --accent-bg: #EFF6FF;
+    --dark:      #0F1B33;
+    --text:      #334155;
+    --border:    #DBE4F0;
+    --bg:        #F8FAFC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "Segoe UI", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HOME LINK ── */
+  .home-bar {
+    padding: 16px 24px 0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .home-bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    opacity: .55;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+  .home-bar a:hover { opacity: .9; }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #f2f8f6 0%, #e2f0ec 100%);
+    border-bottom: 3px solid var(--accent);
+    color: var(--dark);
+    padding: 40px 24px 44px;
+    text-align: center;
+  }
+  .header-icon { font-size: 2.6rem; margin-bottom: 12px; }
+  header .kicker {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent-dk);
+    opacity: .75;
+    margin-bottom: 10px;
+  }
+  header h1 { font-size: 2rem; font-weight: 800; letter-spacing: .02em; color: var(--accent-dk); }
+  header p.dek {
+    margin: 10px auto 0;
+    max-width: 480px;
+    opacity: .65;
+    font-size: .95rem;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 36px 20px 80px; }
+
+  .stats {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .stat {
+    background: #fff; border-radius: 12px;
+    padding: 14px 20px;
+    box-shadow: 0 2px 8px rgba(23,36,32,.06);
+    flex: 1; min-width: 120px; text-align: center;
+    border: 1px solid var(--border);
+  }
+  .stat-num  { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+  .stat-label{ font-size: .75rem; opacity: .55; margin-top: 2px; }
+
+  .section-label {
+    font-size: .78rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text);
+    opacity: .55; margin: 0 0 14px;
+  }
+
+  /* ── CASE LIST ── */
+  .cases { display: flex; flex-direction: column; gap: 14px; }
+
+  .case-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(23,36,32,.06);
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    gap: 18px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    transition: transform .16s, box-shadow .16s;
+  }
+  .case-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(23,36,32,.12);
+  }
+  .case-num {
+    font-family: ui-monospace, "SF Mono", monospace;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    flex: none;
+  }
+  .case-body { flex: 1; min-width: 0; }
+  .case-tag {
+    font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent-dk); opacity: .7;
+    margin-bottom: 4px;
+  }
+  .case-title { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .case-desc  { font-size: .85rem; color: var(--text); opacity: .75; line-height: 1.55; }
+  .case-meta {
+    flex: none;
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between;
+    gap: 10px;
+  }
+  .case-date { font-size: .76rem; color: var(--text); opacity: .5; white-space: nowrap; }
+  .case-arrow {
+    font-size: .85rem; color: #fff;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent);
+  }
+
+  /* ── COMING SOON ── */
+  .case-soon {
+    background: #fdfefe;
+    border: 2px dashed var(--border);
+    box-shadow: none;
+    cursor: default;
+  }
+  .case-soon:hover { transform: none; box-shadow: none; }
+  .case-soon .case-num { color: var(--text); opacity: .4; background: transparent; }
+  .case-soon .case-title, .case-soon .case-tag { opacity: .4; }
+  .case-soon .case-desc { opacity: .35; }
+  .coming-badge {
+    font-size: .7rem; font-weight: 700;
+    background: var(--border); color: var(--text);
+    border-radius: 20px; padding: 3px 10px; opacity: .65;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    .header-icon { font-size: 2rem; }
+    .container { padding: 20px 14px 60px; }
+    .case-card { flex-direction: column; gap: 12px; }
+    .case-meta { flex-direction: row; align-items: center; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="home-bar">
+  <a href="../index.html">← <img src="../assets/logo-mark-96.png" alt="" style="width:1.3em;height:1.3em;vertical-align:-.32em;margin-right:.2em">獸醫讀書筆記</a>
+</div>
+<header>
+  <div class="header-icon">🔬</div>
+  <p class="kicker">Workshop · 聯盟眼科實作課</p>
+  <h1>2026 聯盟眼科實作課</h1>
+  <p class="dek">2026-12-09 高雄仁武。上午四堂眼科講座（蔡文智醫師與三位助教），依講者簡報整理成中文筆記，每張投影片依序收錄；課堂錄音課後補上。</p>
+</header>
+<div class="container">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="case-count">4</div>
+      <div class="stat-label">篇數</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">眼科</div>
+      <div class="stat-label">主要領域</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">📄</div>
+      <div class="stat-label">講義版</div>
+    </div>
+  </div>
+  <div class="section-label">📋 上午正課</div>
+  <div class="cases">
+    <a class="case-card" href="slit-lamp-ophthalmoscope.html">
+      <div class="case-num">01</div>
+      <div class="case-body">
+        <div class="case-tag">設備原理 · 裂隙燈 · 眼底鏡 · 講師：蔡文智 · 🔒</div>
+        <div class="case-title">眼科基本設備與原理：裂隙燈與眼底鏡的應用</div>
+        <div class="case-desc">Co-pivotal／Confocal／Isocentric、diffuse → 光學切片（0.1–0.2 mm、夾角 &gt;45°）、Tyndall／specular／retroillumination；直接眼底鏡先遠後近、間接眼底鏡旋轉 180°；七步檢查順序。38 張投影片。</div>
+      </div>
+      <div class="case-meta">
+        <span class="case-date">12/09 09:40</span>
+        <span class="case-arrow">→</span>
+      </div>
+    </a>
+    <a class="case-card" href="complete-eye-exam-cases.html">
+      <div class="case-num">02</div>
+      <div class="case-body">
+        <div class="case-tag">檢查流程 · 病例 · 講師：鄭涵潔 · 🔒</div>
+        <div class="case-title">從病例出發：透過完整眼科檢查釐清診斷</div>
+        <div class="case-desc">STT → 採樣 → 神經眼科 → 眼壓 → 暗室 → 螢光染色的順序與理由；三個病例：貓 FEK、老犬青光眼合併水晶體前脫位（OS 80 mmHg）、19 歲貓高血壓視網膜剝離（血壓 220）。36 張投影片＋講者備註。</div>
+      </div>
+      <div class="case-meta">
+        <span class="case-date">12/09 10:10</span>
+        <span class="case-arrow">→</span>
+      </div>
+    </a>
+    <a class="case-card" href="red-eye-dogs-cats.html">
+      <div class="case-num">03</div>
+      <div class="case-body">
+        <div class="case-tag">紅眼 · 犬貓分流 · 急診 · 講師：張祐維 · 🔒</div>
+        <div class="case-title">家醫科看眼睛不心虛！掌握犬貓紅眼的鑑別路徑與處方分歧</div>
+        <div class="case-desc">淺層 vs 深層充血、眼壓分流（青光眼 vs 葡萄膜炎）、貓絕不是小型的狗：FHV-1／披衣菌／黴漿菌、葡萄膜炎全身篩檢、老貓必測血壓；Red flags 與轉診前穩定處置。報告版 39 張＋完整版附錄。</div>
+      </div>
+      <div class="case-meta">
+        <span class="case-date">12/09 10:50</span>
+        <span class="case-arrow">→</span>
+      </div>
+    </a>
+    <a class="case-card" href="corneal-ulcer-management.html">
+      <div class="case-num">04</div>
+      <div class="case-body">
+        <div class="case-tag">角膜潰瘍 · 紅綠燈分流 · 講師：黃筠文 · 🔒</div>
+        <div class="case-title">見微知著：角膜潰瘍後的臨床攻略</div>
+        <div class="case-desc">表層／基質／descemetocele／穿孔／SCCED／melting 的辨識（軟、塌、快）；抗生素、自體血清、抗蛋白酶與禁忌藥；綠黃紅燈分流與診間行動流程。37 張投影片。</div>
+      </div>
+      <div class="case-meta">
+        <span class="case-date">12/09 11:20</span>
+        <span class="case-arrow">→</span>
+      </div>
+    </a>
+  </div>
+  <div class="section-label">🔗 相關</div>
+  <div class="cases">
+    <a class="case-card" href="https://tzuchitai.github.io/alliance-courses/2026-12-ophtho/" target="_blank" rel="noopener">
+      <div class="case-num">🏫</div>
+      <div class="case-body">
+        <div class="case-tag">課程網站</div>
+        <div class="case-title">眼科實作課學員網站</div>
+        <div class="case-desc">議程、下午分組輪站、動物小老師、線上眼科檢查表。</div>
+      </div>
+      <div class="case-meta"><span class="case-arrow">→</span></div>
+    </a>
+    <a class="case-card" href="../ophthalmology-study/index.html">
+      <div class="case-num">👁️</div>
+      <div class="case-body">
+        <div class="case-tag">系列</div>
+        <div class="case-title">眼科讀書會</div>
+        <div class="case-desc">兩週一次的線上眼科讀書會筆記。</div>
+      </div>
+      <div class="case-meta"><span class="case-arrow">→</span></div>
+    </a>
+  </div>
+</div>
+<script src="gate.js?v=1"></script>
+</body>
+</html>

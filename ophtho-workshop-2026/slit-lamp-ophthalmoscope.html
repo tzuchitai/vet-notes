@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>眼科基本設備與原理：裂隙燈與眼底鏡的應用｜2026 聯盟眼科實作課</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('ophthoWorkshopGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #1D4ED8;
+    --primary-light: #DBEAFE;
+    --secondary: #0891b2;
+    --accent: #1d4ed8;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #0B1A3A;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #BFDBFE; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #1E3A8A;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #BFDBFE; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #BFDBFE;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #1E3A8A;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #A86A88;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #831843 0%, #DB2777 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #0B1A3A; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #1E3A8A; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #dbeafe; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #BFDBFE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #f8fbff; }
+<style>
+  .fig img { border-color: #BFDBFE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+<style>
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; }
+  .flow-step { background:#dbeafe; color:#1e3a8a; border-radius:8px; padding:6px 10px; font-size:13.5px; font-weight:600; }
+  .flow-arrow { color:#1d4ed8; font-weight:700; }
+</style>
+<style>
+  .slide-pair { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .slide-pair { grid-template-columns: 1fr; } }
+  .flag { border-left: 4px solid #dc2626; background:#fef2f2; border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+</style>
+<style>
+  .src-note { background: #dcfce7; color: #166534; }
+  .pending { border:2px dashed #93c5fd; background:#eff6ff; border-radius:8px; padding:12px 16px; color:#1e3a8a; font-size:14px; margin:8px 0; }
+</style>
+</head>
+
+<body>
+<a class="home-link-fab" href="index.html">← 眼科實作課</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← 眼科實作課</a>
+  <div class="logo">
+    <h2>01｜裂隙燈與眼底鏡</h2>
+    <p>2026-12-09｜蔡文智醫師｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">開場與設備</a>
+    <a href="#s1">Part I 裂隙燈：原理與設備</a>
+    <a href="#s2">裂隙燈照明技術</a>
+    <a href="#s3">Part II 眼底鏡</a>
+    <a href="#s4">檢查流程總結</a>
+    <a href="#s5">課堂錄音</a>
+  </nav>
+</nav>
+
+<div id="main">
+
+  <div class="page-header">
+    <h1>眼科基本設備與原理：裂隙燈與眼底鏡的應用</h1>
+    <p>2026 聯盟眼科實作課（12/9 高雄仁武）｜上午第一堂 09:40–10:10｜講師：蔡文智醫師（智遇動物醫院、聯盟教育中心醫療顧問）</p>
+    <div class="tags"><span class="tag">裂隙燈</span><span class="tag">slit-lamp</span><span class="tag">光學切片</span><span class="tag">Tyndall</span><span class="tag">反光照明</span><span class="tag">直接眼底鏡</span><span class="tag">間接眼底鏡</span><span class="tag">檢查順序</span></div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 投影片</span> 講者簡報（38 張，全部依序收錄；第 13、17、28、29 張原為影片，這裡是靜止畫面）
+    <span class="src src-add">💡 補充</span> 整理者補充
+    <span class="src src-rec">🎤 錄音</span> 課堂錄音（課後補上）
+    <br><span class="muted">投影片中部分示意圖取自 Slatter's Fundamentals of Veterinary Ophthalmology 等教科書，版權屬原出版者，本頁僅供內部學習。設備介紹頁（科林集團、優視生技、SEED 實瞳）依原簡報收錄。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li>裂隙燈三個必背關鍵詞：<strong>Co-pivotal（共軸旋轉）、Confocal（焦點重合）、Isocentric（等中心）</strong></li>
+      <li>檢查哲學：不是「找到病灶」，而是用<strong>固定順序＋多角度多照明</strong>建立整顆眼睛的 mental composite</li>
+      <li>先 <strong>diffuse</strong>（寬光束、低倍率）看整體 → 再用 <strong>0.1–0.2 mm 窄光束、夾角 &gt;45°</strong> 做光學切片分層</li>
+      <li>特殊照明：<strong>Tyndall</strong>（前房閃輝＝前葡萄膜炎）、<strong>Specular reflection</strong>（淚膜、上皮、內皮）、<strong>Retroillumination</strong>（從虹膜或眼底反光看混濁）</li>
+      <li>直接眼底鏡：約 15×、視野 5–10°、無立體感；<strong>先遠（30–60 cm 看 fundic reflex）後近（2–3 cm 看結構）</strong></li>
+      <li>間接眼底鏡：2–5×、視野 30–50°、有立體感；影像<strong>上下倒立＋左右反向（旋轉 180°）</strong></li>
+      <li>臨床順序：<strong>先間接看全貌與周邊 → 再直接貼近看視神經盤與中央視網膜</strong></li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🎯</div>
+      <h2>開場與設備</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>封面與講者</h3>
+<figure class="fig"><img src="photos/01-01-slide.jpg" alt="投影片 1" loading="lazy"><figcaption><span class="src src-slide">📄 1</span> 封面：聯盟眼科講座——裂隙燈與眼底鏡的應用</figcaption></figure>
+<figure class="fig"><img src="photos/01-02-slide.jpg" alt="投影片 2" loading="lazy"><figcaption><span class="src src-slide">📄 2</span> 講者履歷：蔡文智獸醫師</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 台大獸醫系、獸醫臨床研究所碩士（指導教授林中天教授；論文為大鼠視網膜缺血再灌流模型中 lidocaine 與 methylprednisolone 的神經保護）。</li>
+<li><span class="src src-slide">📄</span> 遠見眼科動物醫院首屆院長、恩亞動物醫院眼科外科主治、2010 年創立智遇動物醫院；台灣獸醫眼科醫學會第二至五屆理事；2024 起為聯盟教育中心核心醫療顧問。</li>
+<li><span class="src src-slide">📄</span> 未來主題：寵物慢性病統合照護、敘事醫療、跨領域緩和安寧。</li>
+</ul>
+</div>
+<div class="subsection"><h3>實作課使用的設備</h3>
+<figure class="fig"><img src="photos/01-03-slide.jpg" alt="投影片 3" loading="lazy"><figcaption><span class="src src-slide">📄 3</span> 優視生技：兩用眼底檢眼鏡（手機通用版）與便攜式裂隙燈</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 兩用檢眼鏡可接手機即時顯示眼底影像，記錄、存檔、教學示範兩用；便攜式裂隙燈可調光源、裂隙寬度、固定角度。</li>
+<li><span class="src src-slide">📄</span> 分工：檢眼鏡負責「看進去」，便攜裂隙燈負責「看表層」；不受插座限制。</li>
+</ul>
+<figure class="fig"><img src="photos/01-04-slide.jpg" alt="投影片 4" loading="lazy"><figcaption><span class="src src-slide">📄 4</span> 科林集團（Clinico）儀器事業部聯絡窗口</figcaption></figure>
+<figure class="fig"><img src="photos/01-05-slide.jpg" alt="投影片 5" loading="lazy"><figcaption><span class="src src-slide">📄 5</span> 科林集團：Keeler PSL Classic 手持式裂隙燈、Accupen Vet 眼壓筆</figcaption></figure>
+<figure class="fig"><img src="photos/01-06-slide.jpg" alt="投影片 6" loading="lazy"><figcaption><span class="src src-slide">📄 6</span> 科林集團：LabSD OQVet 手持式眼底攝影</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> PSL Classic：多種濾鏡與裂隙、10×/16× 放大；Accupen Vet：單次接觸即可讀值、多角度重力補償，使用前需點表面麻醉。</li>
+<li><span class="src src-slide">📄</span> OQVet：支援散瞳／非散瞳拍攝、即時影像與動態錄影、60° 廣角眼底攝影。</li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🔦</div>
+      <h2>Part I 裂隙燈：原理與設備</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>裂隙燈是什麼</h3>
+<figure class="fig"><img src="photos/01-07-slide.jpg" alt="投影片 7" loading="lazy"><figcaption><span class="src src-slide">📄 7</span> Slit-lamp 是什麼？</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 裂隙燈生物顯微鏡是獸醫眼科<strong>最重要、最多功能</strong>的診斷工具：放大、立體、三維的即時影像。</li>
+<li><span class="src src-slide">📄</span> 一次看完眼前段：adnexa、cornea、anterior chamber、iris、lens、anterior vitreous；加上 condensing lens 還能看眼底。</li>
+</ul>
+</div>
+<div class="subsection"><h3>光學核心設計</h3>
+<figure class="fig"><img src="photos/01-08-slide.jpg" alt="投影片 8" loading="lazy"><figcaption><span class="src src-slide">📄 8</span> Co-pivotal、Confocal、Isocentric</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> <strong>Co-pivotal 共軸旋轉</strong>：光源與顯微鏡在同一軸線上旋轉，照明與觀察方向一致。</li>
+<li><span class="src src-slide">📄</span> <strong>Confocal 焦點重合</strong>：光源焦點與顯微鏡焦點落在同一點，才能形成清楚的光學切片。</li>
+<li><span class="src src-slide">📄</span> <strong>Isocentric 等中心</strong>：所有光學元件聚焦同一平面，組織層次的位置關係不會失真。</li>
+<li><span class="src src-slide">📄</span> 這三個詞是必背的關鍵概念。</li>
+</ul>
+</div>
+<div class="subsection"><h3>可調參數</h3>
+<figure class="fig"><img src="photos/01-09-slide.jpg" alt="投影片 9" loading="lazy"><figcaption><span class="src src-slide">📄 9</span> 光源與可調變參數</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 四個旋鈕：① 光束寬度 ② 光束高度 ③ 光束方向（0° 同軸、約 30° 斜照、45–60° 高度斜照）④ 濾光片。</li>
+<li><span class="src src-slide">📄</span> 光源 halogen／xenon／LED；濾鏡 cobalt blue（配合螢光染色）、red-free（增加血管與出血對比）、neutral density（降低光強、減少瞇眼）；倍率 5×–40×。</li>
+</ul>
+</div>
+<div class="subsection"><h3>坐檯式 vs 手持式</h3>
+<figure class="fig"><img src="photos/01-10-slide.jpg" alt="投影片 10" loading="lazy"><figcaption><span class="src src-slide">📄 10</span> Table-mounted vs Handheld</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 坐檯式：高倍率、可偏心光束、複雜照明、可攝影錄影；但動物不易固定，成本與空間需求高。</li>
+<li><span class="src src-slide">📄</span> 手持式：靈活、便宜、可貼近動物、減少緊迫；但高階照明技巧與攝影功能受限。獸醫臨床多半依動物配合度、目的與成本選擇。</li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">💡</div>
+      <h2>裂隙燈照明技術</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>檢查的基本哲學</h3>
+<figure class="fig"><img src="photos/01-11-slide.jpg" alt="投影片 11" loading="lazy"><figcaption><span class="src src-slide">📄 11</span> Slit-lamp 檢查的基本哲學</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> <strong>Serial examination</strong>：固定順序逐一檢視各結構，不漏掉任何區域。</li>
+<li><span class="src src-slide">📄</span> 同一結構換角度、換照明再看一次；用 detail＋context 建立 <strong>mental composite</strong>。</li>
+<li><span class="src src-slide">📄</span> 目標不是 lesion，而是理解<strong>病灶與整顆眼球的結構關係</strong>。</li>
+</ul>
+</div>
+<div class="subsection"><h3>漫射照明 Diffuse illumination</h3>
+<figure class="fig"><img src="photos/01-12-slide.jpg" alt="投影片 12" loading="lazy"><figcaption><span class="src src-slide">📄 12</span> 漫射照明：先看整體再標記重點</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 寬光束、低倍率、光軸接近：看 adnexa 與結膜、角膜大範圍病灶（潰瘍、混濁、水腫）、前房深度與清晰度。</li>
+<li><span class="src src-slide">📄</span> 先做初步篩檢、標記要細看的位置，再換 slit beam 逐層檢查。</li>
+</ul>
+<figure class="fig"><img src="photos/01-13-slide.jpg" alt="投影片 13" loading="lazy"><figcaption><span class="src src-slide">📄 13</span> 角膜晶體沉澱（corneal crystalline）——原為影片</figcaption></figure>
+</div>
+<div class="subsection"><h3>光學切片 Optical section</h3>
+<figure class="fig"><img src="photos/01-14-slide.jpg" alt="投影片 14" loading="lazy"><figcaption><span class="src src-slide">📄 14</span> 光學切片：把眼球切出像組織切片的斷面</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 窄光束 <strong>0.1–0.2 mm</strong> 斜照，形成一道細亮線：照在角膜上可分層（上皮、基質、內皮），照在水晶體上可定位混濁。</li>
+<li><span class="src src-slide">📄</span> 關鍵：illuminator 與 microscope 夾角要 <strong>大於 45°</strong>，切片才清楚。用於角膜潰瘍深度、前房炎症、水晶體混濁的定位與分級。</li>
+</ul>
+<figure class="fig"><img src="photos/01-15-slide.jpg" alt="投影片 15" loading="lazy"><figcaption><span class="src src-slide">📄 15</span> 直接照明示意（教科書圖）</figcaption></figure>
+<figure class="fig"><img src="photos/01-16-slide.jpg" alt="投影片 16" loading="lazy"><figcaption><span class="src src-slide">📄 16</span> 寬光束 vs 窄光束</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 寬光束（&gt;0.5 mm）看整體：parallelepiped block，評估整體厚度、透明度與深層 trailing edge。</li>
+<li><span class="src src-slide">📄</span> 窄光束（0.1–0.2 mm）看層次：分辨淚膜與上皮、基質、內皮三層，判斷病灶深度。</li>
+</ul>
+<figure class="fig"><img src="photos/01-17-slide.jpg" alt="投影片 17" loading="lazy"><figcaption><span class="src src-slide">📄 17</span> 裂隙燈的光束大小——原為影片</figcaption></figure>
+</div>
+<div class="subsection"><h3>特殊照明 ① Tyndall effect</h3>
+<figure class="fig"><img src="photos/01-18-slide.jpg" alt="投影片 18" loading="lazy"><figcaption><span class="src src-slide">📄 18</span> Tyndall effect（廷得爾效應）</figcaption></figure>
+<figure class="fig"><img src="photos/01-19-slide.jpg" alt="投影片 19" loading="lazy"><figcaption><span class="src src-slide">📄 19</span> Tyndall effect 實例（教科書圖）</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 細光束斜射進前房：正常房水透明，光直接穿過；發炎時蛋白質增加，光束在房水中變成可見的乳白光柱 = <strong>aqueous flare</strong>，是前葡萄膜炎的關鍵徵象。</li>
+<li><span class="src src-slide">📄</span> 懸浮細胞與色素會像星塵在光柱裡閃動；pigment 也可能來自虹膜或腫瘤。</li>
+<li><span class="src src-slide">📄</span> 判讀提醒：<strong>光束要窄、要暗房、要避開角膜反射</strong>，才看得到真正的閃輝。</li>
+</ul>
+</div>
+<div class="subsection"><h3>特殊照明 ② Specular reflection</h3>
+<figure class="fig"><img src="photos/01-20-slide.jpg" alt="投影片 20" loading="lazy"><figcaption><span class="src src-slide">📄 20</span> 鏡面反射：亮點裡藏著表面品質</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 角膜與光源處於反射角時出現鏡面亮點：淚膜破裂處亮點中斷變形（佐證乾眼）；上皮缺損或水腫時反射面像「砂紙」；高倍下可見內皮 honeycomb pattern。</li>
+<li><span class="src src-slide">📄</span> 技巧：先對好角度再拉近，讓亮點穩定停在角膜中央。</li>
+</ul>
+</div>
+<div class="subsection"><h3>特殊照明 ③ Retroillumination</h3>
+<figure class="fig"><img src="photos/01-21-slide.jpg" alt="投影片 21" loading="lazy"><figcaption><span class="src src-slide">📄 21</span> 反光照明：從虹膜或眼底反光看「透出來」的樣子</figcaption></figure>
+<figure class="fig"><img src="photos/01-22-slide.jpg" alt="投影片 22" loading="lazy"><figcaption><span class="src src-slide">📄 22</span> 角膜細微病灶的間接照明與反光照明（教科書 Fig. 10.1.23–24）</figcaption></figure>
+<figure class="fig"><img src="photos/01-23-slide.jpg" alt="投影片 23" loading="lazy"><figcaption><span class="src src-slide">📄 23</span> 後極囊下白內障：直接照明 vs 反光照明（教科書 Fig. 10.1.22）</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> From iris：用虹膜反光當背景，看角膜細微混濁（如角膜後沉澱物 KP）。</li>
+<li><span class="src src-slide">📄</span> From fundus：以 tapetal reflex 當背光，水晶體與玻璃體混濁會呈現<strong>暗影</strong>；同一個白內障在直接照明是亮白色、在反光照明是黑色。</li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">👁️</div>
+      <h2>Part II 眼底鏡</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>直接眼底鏡</h3>
+<figure class="fig"><img src="photos/01-24-slide.jpg" alt="投影片 24" loading="lazy"><figcaption><span class="src src-slide">📄 24</span> 直接眼底鏡檢查（Direct ophthalmoscopy）</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 用動物自己的角膜與水晶體當放大鏡：照明與視線同軸，影像<strong>正立、實像、高度放大</strong>；視野只有 5–10°，必須移動拼圖；單眼觀察無立體感。</li>
+<li><span class="src src-slide">📄</span> 操作前提：tropicamide 散瞳、暗室、檢查者右眼看動物右眼，工作距離 2–3 cm。</li>
+</ul>
+</div>
+<div class="subsection"><h3>遠距離 vs 近距離</h3>
+<figure class="fig"><img src="photos/01-25-slide.jpg" alt="投影片 25" loading="lazy"><figcaption><span class="src src-slide">📄 25</span> 遠距離 vs 近距離</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 一句話：<strong>遠距離看反射、找遮擋；近距離看細節、看結構。</strong></li>
+<li><span class="src src-slide">📄</span> 遠距離 30–60 cm：影像來源是 fundic reflex，用於篩檢；失焦容忍度高，動物動了也看得到。近距離 2–3 cm：放大後的 fundus，用於精細檢查；需要穩定。</li>
+</ul>
+<figure class="fig"><img src="photos/01-26-slide.jpg" alt="投影片 26" loading="lazy"><figcaption><span class="src src-slide">📄 26</span> 遠距離：看什麼？</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 看的是一整片亮反射，重點是「光有沒有回來」；黃綠或橘黃光均勻充滿瞳孔，亮度與均勻度是第一線索。</li>
+<li><span class="src src-slide">📄</span> 中間有黑影 → 有東西擋光（角膜、前房、水晶體、玻璃體），依位置判斷。</li>
+<li><span class="src src-slide">📄</span> 最實用的四件事：快速篩檢嚴重 cataract、大型 vitreous opacity、眼內出血；比較左右眼 reflex 亮度；動物不合作時的第一印象。</li>
+</ul>
+<figure class="fig"><img src="photos/01-27-slide.jpg" alt="投影片 27" loading="lazy"><figcaption><span class="src src-slide">📄 27</span> 近距離：看什麼？</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> Optic disc：邊界、顏色、是否隆起；Retinal vessels：粗細、走向、有無出血；tapetal／non-tapetal fundus；逐區掃描小病灶。</li>
+<li><span class="src src-slide">📄</span> <strong>犬沒有黃斑部（no macula）</strong>，不要用人眼圖譜的中心暗點定位。</li>
+</ul>
+</div>
+<div class="subsection"><h3>設備示範</h3>
+<figure class="fig"><img src="photos/01-28-slide.jpg" alt="投影片 28" loading="lazy"><figcaption><span class="src src-slide">📄 28</span> LabSD OQVet 手持式眼底攝影——原為影片</figcaption></figure>
+<figure class="fig"><img src="photos/01-29-slide.jpg" alt="投影片 29" loading="lazy"><figcaption><span class="src src-slide">📄 29</span> 優視生技兩用眼底檢眼鏡（手機通用版）——原為影片</figcaption></figure>
+</div>
+<div class="subsection"><h3>臨床操作黃金流程</h3>
+<figure class="fig"><img src="photos/01-30-slide.jpg" alt="投影片 30" loading="lazy"><figcaption><span class="src src-slide">📄 30</span> 先遠後近</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> ✓ 專科醫師的做法：① 先退到 30–60 cm 找 fundic reflex ② 確認光學通道暢通、比較左右眼亮度 ③ 沿著反射貼近到 2–3 cm，系統性看眼底結構。</li>
+<li><span class="src src-slide">📄</span> ✕ 常見錯誤：一開始就貼上去——動物一動視野就消失，沒先建立反射就失去方向感，只能隨機亂找。</li>
+</ul>
+</div>
+<div class="subsection"><h3>間接眼底鏡</h3>
+<figure class="fig"><img src="photos/01-31-slide.jpg" alt="投影片 31" loading="lazy"><figcaption><span class="src src-slide">📄 31</span> 間接檢眼鏡：操作技巧</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> Binocular：頭戴光源＋稜鏡縮短眼距增加立體感＋condensing lens，雙手自由。</li>
+<li><span class="src src-slide">📄</span> Monocular：手持光源＋condensing lens；無立體感，需要助手固定頭部。</li>
+</ul>
+<figure class="fig"><img src="photos/01-32-slide.jpg" alt="投影片 32" loading="lazy"><figcaption><span class="src src-slide">📄 32</span> 間接檢眼鏡：影像特性</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 影像<strong>上下倒立、左右反向</strong>＝旋轉 180°：病灶上下位置要反向推算；左右反向，移動鏡片時方向也相反。</li>
+<li><span class="src src-slide">📄</span> 低倍率（約 2–5×）、視野較廣；改變觀察角度、依序掃描可看到更周邊的視網膜。</li>
+</ul>
+<figure class="fig"><img src="photos/01-33-slide.jpg" alt="投影片 33" loading="lazy"><figcaption><span class="src src-slide">📄 33</span> 間接檢眼鏡：臨床視野</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 廣視野 30–50°，一眼看完整個眼底概況，不必拼圖、不漏周邊小病灶；雙眼間接鏡有立體視覺，可判斷隆起、凹陷、剝離高度差；工作距離約 6–8 cm，較安全。</li>
+</ul>
+</div>
+<div class="subsection"><h3>直接 vs 間接：臨床整合</h3>
+<figure class="fig"><img src="photos/01-34-slide.jpg" alt="投影片 34" loading="lazy"><figcaption><span class="src src-slide">📄 34</span> 直接 vs 間接</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th>特性</th><th>直接眼底鏡</th><th>間接眼底鏡</th></tr></thead><tbody><tr><td>放大倍率</td><td>高（約 15×）</td><td>低（2–5×）</td></tr><tr><td>視野</td><td>小（5–10°）</td><td>大（30–50°）</td></tr><tr><td>立體視覺</td><td>無</td><td>有</td></tr><tr><td>周邊視網膜</td><td>困難</td><td>容易</td></tr></tbody></table></div>
+<ul>
+<li><span class="src src-slide">📄</span> 建議順序：<strong>先間接</strong>做全眼底概覽與周邊掃描找可疑區域，<strong>再直接</strong>貼近看視神經盤與中央視網膜細節。</li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">📋</div>
+      <h2>檢查流程總結</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection">
+<figure class="fig"><img src="photos/01-35-slide.jpg" alt="投影片 35" loading="lazy"><figcaption><span class="src src-slide">📄 35</span> 系統性檢查流程總結</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 由淺入深、由粗到細、雙眼對比、完整記錄：① Adnexa ② Cornea：diffuse → slit ③ Anterior chamber：flare check ④ Iris：表面與 retroillumination ⑤ Lens：散瞳前後各看一次 ⑥ Anterior vitreous：透明度（液化）⑦ Fundus：condensing lens 或眼底鏡。</li>
+<li><span class="src src-slide">📄</span> 發現異常立即記錄位置、大小與深度；前段用裂隙燈、後段用眼底鏡，同一套順序重複做，手感與判讀才會穩定。</li>
+<li><span class="src src-add">💡</span> 下午實作課可直接用<a href="https://tzuchitai.github.io/alliance-courses/eye-exam/" target="_blank" rel="noopener">聯盟眼科檢查表（線上版）</a>照這個順序逐項點選 OD／OS。</li>
+</ul>
+<figure class="fig"><img src="photos/01-36-slide.jpg" alt="投影片 36" loading="lazy"><figcaption><span class="src src-slide">📄 36</span> 謝謝參與</figcaption></figure>
+<figure class="fig"><img src="photos/01-37-slide.jpg" alt="投影片 37" loading="lazy"><figcaption><span class="src src-slide">📄 37</span> 贊助商：SEED 實瞳</figcaption></figure>
+<figure class="fig"><img src="photos/01-38-slide.jpg" alt="投影片 38" loading="lazy"><figcaption><span class="src src-slide">📄 38</span> 結尾頁</figcaption></figure>
+</div></div>
+  </div>
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🎤</div>
+      <h2>課堂錄音</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection">
+<div class="pending">🎤 課堂錄音與現場補充整理中，課後補上。</div>
+</div></div>
+  </div>
+
+  <div class="next-up">
+    <p>下一堂：鄭涵潔醫師〈從病例出發，透過完整眼科檢查釐清診斷〉</p>
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+
+// Scrollspy
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=1"></script>
+</body>
+</html>

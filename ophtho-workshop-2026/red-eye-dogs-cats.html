@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家醫科看眼睛不心虛！掌握犬貓紅眼的鑑別路徑與處方分歧｜2026 聯盟眼科實作課</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('ophthoWorkshopGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #1D4ED8;
+    --primary-light: #DBEAFE;
+    --secondary: #0891b2;
+    --accent: #1d4ed8;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #0B1A3A;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #BFDBFE; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #1E3A8A;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #BFDBFE; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #BFDBFE;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #1E3A8A;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #A86A88;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #831843 0%, #DB2777 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #0B1A3A; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #1E3A8A; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #dbeafe; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #BFDBFE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #f8fbff; }
+<style>
+  .fig img { border-color: #BFDBFE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+<style>
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; }
+  .flow-step { background:#dbeafe; color:#1e3a8a; border-radius:8px; padding:6px 10px; font-size:13.5px; font-weight:600; }
+  .flow-arrow { color:#1d4ed8; font-weight:700; }
+</style>
+<style>
+  .slide-pair { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .slide-pair { grid-template-columns: 1fr; } }
+  .flag { border-left: 4px solid #dc2626; background:#fef2f2; border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+</style>
+<style>
+  .src-note { background: #dcfce7; color: #166534; }
+  .pending { border:2px dashed #93c5fd; background:#eff6ff; border-radius:8px; padding:12px 16px; color:#1e3a8a; font-size:14px; margin:8px 0; }
+</style>
+</head>
+
+<body>
+<a class="home-link-fab" href="index.html">← 眼科實作課</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← 眼科實作課</a>
+  <div class="logo">
+    <h2>03｜犬貓紅眼鑑別與處方</h2>
+    <p>2026-12-09｜張祐維醫師｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">開場與學習目標</a>
+    <a href="#s1">紅眼的解剖定位</a>
+    <a href="#s2">第一階段：角膜、眼表與眼眶</a>
+    <a href="#s3">第二階段：眼壓分流</a>
+    <a href="#s4">貓的紅眼：四大路徑</a>
+    <a href="#s5">急診分流與穩定處置</a>
+    <a href="#s6">附錄：完整版額外投影片</a>
+    <a href="#s7">課堂錄音</a>
+  </nav>
+</nav>
+
+<div id="main">
+
+  <div class="page-header">
+    <h1>家醫科看眼睛不心虛！掌握犬貓紅眼的鑑別路徑與處方分歧</h1>
+    <p>2026 聯盟眼科實作課（12/9 高雄仁武）｜上午第三堂 10:50–11:20｜講師：張祐維醫師（聯盟動物醫院）｜Red Eye Syndrome in Dogs &amp; Cats</p>
+    <div class="tags"><span class="tag">紅眼</span><span class="tag">結膜充血 vs 表層鞏膜充血</span><span class="tag">眼壓分流</span><span class="tag">青光眼</span><span class="tag">葡萄膜炎</span><span class="tag">FHV-1</span><span class="tag">貓全身性疾病</span><span class="tag">高血壓</span><span class="tag">類固醇禁忌</span><span class="tag">急診穩定處置</span></div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 投影片</span> 講者簡報：當天報告的精簡版（39 張）全部依序收錄；完整版（51 張）多出的投影片放在最後的附錄，標「📄 完整版 n」
+    <span class="src src-note">🗒️ 講者備註</span> 簡報檔內的講者備註
+    <span class="src src-add">💡 補充</span> 整理者補充
+    <span class="src src-rec">🎤 錄音</span> 課堂錄音（課後補上）
+    <br><span class="muted">投影片中的病例照片多取自眼科教科書（完整版標註 Chapter 6 · The Red Eye, pp. 202–223），版權屬原出版者，本頁僅供內部學習。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li><strong>紅眼是臨床徵象，不是診斷</strong>：先分眼表（結膜、角膜，通常非急症）還是眼內／深層（鞏膜、葡萄膜、前房，<strong>高度致盲風險</strong>）</li>
+      <li>淺層結膜充血：鮮紅細網、棉棒推得動、<strong>2.5% phenylephrine</strong> 數分鐘內褪色；深層表層鞏膜充血：暗紅粗直放射狀、推不動、不褪色 → 青光眼、前葡萄膜炎</li>
+      <li>第一刀量<strong>眼壓</strong>：&gt;20–25 mmHg 想青光眼（&gt;50 數小時內可永久失明）；&lt;10–12 mmHg 想前葡萄膜炎</li>
+      <li><strong>貓絕不是小型的狗</strong>：犬看眼壓與結構（青光眼、KCS、睫毛眼瞼）；貓<strong>八成以上</strong>是感染（FHV-1、Chlamydia、Mycoplasma）或全身疾病</li>
+      <li>貓的三條規則：<strong>染色前拒絕類固醇</strong>；<strong>葡萄膜炎必查全身病因</strong>（FIP、FeLV、FIV、Toxoplasma、Bartonella）；<strong>老貓紅眼必測血壓</strong></li>
+      <li>轉診前穩定處置：深潰瘍戴硬頭套、廣效抗生素眼藥、<strong>禁類固醇與軟膏</strong>；急性青光眼 CAI、必要時 mannitol 或前房穿刺；眼球脫垂保持濕潤、<strong>不可強行推回</strong></li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🎯</div>
+      <h2>開場與學習目標</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection">
+<figure class="fig"><img src="photos/03-01-slide.jpg" alt="投影片 1" loading="lazy"><figcaption><span class="src src-slide">📄 1</span> 封面：Red Eye Syndrome in Dogs &amp; Cats——家醫科看眼睛不心虛！</figcaption></figure>
+<figure class="fig"><img src="photos/03-02-slide.jpg" alt="投影片 2" loading="lazy"><figcaption><span class="src src-slide">📄 2</span> Learning Objectives：Diagnose、Identify、Differentiate、Triage、Stabilize</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 執行標準化、順序正確的眼科檢查；認識犬貓紅眼的主要鑑別診斷；掌握犬與貓截然不同的致病邏輯與禁忌；判斷威脅視力或眼球的急診；確診或轉診前做安全的穩定處置。</li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🔍</div>
+      <h2>紅眼的解剖定位</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>紅眼是徵象，不是疾病</h3>
+<figure class="fig"><img src="photos/03-03-slide.jpg" alt="投影片 3" loading="lazy"><figcaption><span class="src src-slide">📄 3</span> 紅眼是「臨床症狀」，而非單一疾病</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 眼外（extraocular）：結膜與角膜——結膜炎、乾眼症、淺層角膜潰瘍；一般非危及視力。</li>
+<li><span class="src src-slide">📄</span> 眼內／深層（intraocular）：鞏膜、葡萄膜、前房——青光眼、葡萄膜炎、前房出血；<strong>高度致盲風險</strong>。</li>
+</ul>
+</div>
+<div class="subsection"><h3>關鍵血管充血鑑別</h3>
+<figure class="fig"><img src="photos/03-04-slide.jpg" alt="投影片 4" loading="lazy"><figcaption><span class="src src-slide">📄 4</span> 結膜充血（淺層）vs 表層鞏膜充血（深層）</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>結膜充血（淺層）</th><th>表層鞏膜充血（深層）</th></tr></thead><tbody><tr><td>外觀</td><td>鮮紅色、分支細密網狀</td><td>暗紅或紫紅、較粗且呈放射狀（垂直角膜緣）</td></tr><tr><td>物理特性</td><td>棉棒可輕推移位</td><td>固定不動</td></tr><tr><td>藥物測試（2.5% phenylephrine）</td><td>滴後數分鐘內明顯褪色</td><td>完全不褪色</td></tr><tr><td>臨床警訊</td><td>多為眼外／眼表疾病（結膜炎、乾眼症）</td><td><strong>嚴重眼內深層疾病</strong>（青光眼、前葡萄膜炎）</td></tr></tbody></table></div>
+<ul>
+<li><span class="src src-add">💡</span> 完整版這張寫的是「1% epinephrine」，報告版改成 2.5% phenylephrine；兩者都是 α 作用的血管收縮劑，原理相同。</li>
+</ul>
+<figure class="fig"><img src="photos/03-05-slide.jpg" alt="投影片 5" loading="lazy"><figcaption><span class="src src-slide">📄 5</span> 結膜炎：貓披衣菌症，結膜充血、第三眼瞼球側面可見淋巴濾泡</figcaption></figure>
+<figure class="fig"><img src="photos/03-06-slide.jpg" alt="投影片 6" loading="lazy"><figcaption><span class="src src-slide">📄 6</span> 表層鞏膜炎 Episcleritis</figcaption></figure>
+</div>
+<div class="subsection"><h3>貓絕不是小型的狗</h3>
+<figure class="fig"><img src="photos/03-07-slide.jpg" alt="投影片 7" loading="lazy"><figcaption><span class="src src-slide">📄 7</span> 黃金鐵律：貓絕不是小型的狗</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> <strong>犬</strong>：分流邏輯是物理性、結構性思考；核心路徑是「<strong>眼壓分流法</strong>」；常見病因為眼壓異常（青光眼、葡萄膜炎）、淚液質量缺陷（KCS）、結構性刺激（睫毛、眼瞼異常）。</li>
+<li><span class="src src-slide">📄</span> <strong>貓</strong>：分流邏輯是內科、系統性思考；核心路徑是「<strong>感染 vs. 全身系統</strong>」篩檢；<strong>高達八成以上</strong>為感染性病原或全身性疾病，極少原發性乾眼症或原發性青光眼。</li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🧪</div>
+      <h2>第一階段：角膜、眼表與眼眶</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection">
+<figure class="fig"><img src="photos/03-08-slide.jpg" alt="投影片 8" loading="lazy"><figcaption><span class="src src-slide">📄 8</span> 犬隻紅眼第一階段：角膜、眼表與眼眶結構</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> <strong>淚液枯竭（STT &lt; 10 mm/min）</strong>→ 乾眼症（KCS）：大量黏液或黏液膿性分泌物、結膜充血、角膜乾燥失去光澤、瞇眼不適，慢性可見角膜血管新生與色素沉著；給人工淚液，評估使用 cyclosporine。</li>
+<li><span class="src src-slide">📄</span> <strong>角膜破損（螢光染色陽性）</strong>→ 角膜潰瘍：追查原發因（詢問病史、外傷、反覆發作），排除角膜、結膜囊與第三眼瞼後方異物，檢查眼瞼內翻、異常睫毛、結膜與眼表機械性刺激，並評估淚液分泌。</li>
+<li><span class="src src-slide">📄</span> <strong>異常突出（眼眶與球後疾病）</strong>：眼球變大（buphthalmos）→ 懷疑慢性青光眼，量眼壓；眼球前突（exophthalmos）→ 懷疑球後膿瘍、眼眶腫瘤、球後出血或發炎；檢查眼球後推阻力、第三眼瞼突出、張口疼痛、口腔，並做眼眶影像。</li>
+</ul>
+<figure class="fig"><img src="photos/03-09-slide.jpg" alt="投影片 9" loading="lazy"><figcaption><span class="src src-slide">📄 9</span> 眼球突出 Exophthalmos：紅眼、角膜血管新生與水腫</figcaption></figure>
+<figure class="fig"><img src="photos/03-10-slide.jpg" alt="投影片 10" loading="lazy"><figcaption><span class="src src-slide">📄 10</span> 眼瞼內翻：下眼瞼毛髮直接接觸角膜；鬆獅犬上下眼瞼內翻繼發色素性角膜炎</figcaption></figure>
+<figure class="fig"><img src="photos/03-11-slide.jpg" alt="投影片 11" loading="lazy"><figcaption><span class="src src-slide">📄 11</span> 雙睫症 Distichiasis：從瞼板腺開口長出的睫毛；北京犬細軟多生睫毛 vs 較粗硬的中央睫毛</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 細軟的多生睫毛可能只造成流淚過多，極少數引發角膜潰瘍；<strong>粗硬</strong>的睫毛才是問題。</li>
+</ul>
+<figure class="fig"><img src="photos/03-12-slide.jpg" alt="投影片 12" loading="lazy"><figcaption><span class="src src-slide">📄 12</span> 乾眼症 KCS：黏液膿性分泌物、角膜血管新生、色素沉著與疤痕</figcaption></figure>
+<figure class="fig"><img src="photos/03-13-slide.jpg" alt="投影片 13" loading="lazy"><figcaption><span class="src src-slide">📄 13</span> 角膜潰瘍：不癒合（indolent）潰瘍合併血管新生</figcaption></figure>
+</div></div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">📏</div>
+      <h2>第二階段：眼壓分流</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection">
+<figure class="fig"><img src="photos/03-14-slide.jpg" alt="投影片 14" loading="lazy"><figcaption><span class="src src-slide">📄 14</span> 紅眼第二階段：眼壓（IOP）分流</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th>眼壓</th><th>診斷</th><th>特徵</th></tr></thead><tbody><tr><td><strong>高眼壓 &gt; 20–25 mmHg</strong></td><td>青光眼</td><td>眼紅、角膜藍灰色水腫、瞳孔散大、對光反應差、瞇眼流淚、疼痛、視力下降、慢性眼球擴大。<strong>IOP &gt; 50 mmHg 數小時內可造成永久失明！</strong></td></tr><tr><td><strong>低眼壓 &lt; 10–12 mmHg</strong></td><td>前葡萄膜炎</td><td>眼紅（睫狀充血）、縮瞳、房水閃輝、角膜水腫、角膜後沉著物、前房積膿／積血、畏光瞇眼、流淚；機制：睫狀體發炎導致房水生成減少</td></tr><tr><td>正常眼壓</td><td>—</td><td>排除眼內急症，轉向第一階段（評估角膜與眼表結構）</td></tr></tbody></table></div>
+<figure class="fig"><img src="photos/03-15-slide.jpg" alt="投影片 15" loading="lazy"><figcaption><span class="src src-slide">📄 15</span> 青光眼：開放角青光眼、角膜水腫、瞳孔散大</figcaption></figure>
+<figure class="fig"><img src="photos/03-16-slide.jpg" alt="投影片 16" loading="lazy"><figcaption><span class="src src-slide">📄 16</span> 眼壓分流（再次強調高眼壓的急症警告）</figcaption></figure>
+<figure class="fig"><img src="photos/03-17-slide.jpg" alt="投影片 17" loading="lazy"><figcaption><span class="src src-slide">📄 17</span> 葡萄膜的解剖構造與功能</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 虹膜：調節瞳孔與入眼光量，構成血液—房水屏障的一部分；睫狀體：睫狀突產生房水，睫狀肌參與調節，經懸韌帶連接水晶體；脈絡膜：供應外層視網膜（含感光細胞）氧氣與養分。</li>
+<li><span class="src src-slide">📄</span> 臨床定位：<strong>前葡萄膜＝虹膜＋睫狀體；後葡萄膜＝脈絡膜</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/03-18-slide.jpg" alt="投影片 18" loading="lazy"><figcaption><span class="src src-slide">📄 18</span> 葡萄膜炎：急性葡萄膜炎（縮瞳、房水混濁、結膜下出血）與前房積血</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 前房積血可能來自葡萄膜炎（尤其合併血管炎），也常見於全身性出血疾病、眼內腫瘤、外傷與視網膜剝離。</li>
+</ul>
+<figure class="fig"><img src="photos/03-19-slide.jpg" alt="投影片 19" loading="lazy"><figcaption><span class="src src-slide">📄 19</span> 核心對決：青光眼 vs. 葡萄膜炎</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th>青光眼</th><th></th><th>葡萄膜炎</th></tr></thead><tbody><tr><td>&gt; 20–25 mmHg（升高）</td><td>眼壓</td><td>&lt; 10–12 mmHg（降低）</td></tr><tr><td>散大</td><td>瞳孔</td><td>縮小</td></tr><tr><td>角膜水腫</td><td>前房</td><td>房水閃輝／積膿</td></tr><tr><td>急性喪失</td><td>視力</td><td>畏光／模糊</td></tr></tbody></table></div>
+<ul>
+<li><span class="src src-slide">📄</span> <strong>注意：兩者都是深層表層鞏膜充血！</strong></li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🐱</div>
+      <h2>貓的紅眼：四大路徑</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>貓紅眼的三條規則</h3>
+<figure class="fig"><img src="photos/03-20-slide.jpg" alt="投影片 20" loading="lazy"><figcaption><span class="src src-slide">📄 20</span> 「貓的紅眼往往是全身性疾病的冰山一角，切勿僅當作單純眼疾醫治。」</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> Rule 1：<strong>染色前拒絕類固醇</strong>（no steroids without stain）；Rule 2：<strong>葡萄膜炎必追查感染與系統性病因</strong>；Rule 3：<strong>老貓紅眼必測血壓</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/03-21-slide.jpg" alt="投影片 21" loading="lazy"><figcaption><span class="src src-slide">📄 21</span> 臨床絕對禁忌：未經螢光素染色排除角膜潰瘍前，嚴禁使用類固醇眼藥！</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 三大災難性後果：① 角膜溶解穿孔——抑制癒合、加速基質層崩解；② 病毒大爆發——在貓會導致潛伏的 FHV-1 嚴重爆發；③ 惡化感染——抑制局部免疫力，細菌或黴菌感染失控。</li>
+<li><span class="src src-slide">📄</span> 在眼科，Do No Harm 的第一步就是收好類固醇。</li>
+</ul>
+<figure class="fig"><img src="photos/03-22-slide.jpg" alt="投影片 22" loading="lazy"><figcaption><span class="src src-slide">📄 22</span> 紅眼症區別診斷四大路徑</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 節點 I 感染性結膜炎與角膜炎；節點 II 貓葡萄膜炎與全身篩檢；節點 III 全身性高血壓；節點 IV 貓特異性眼表病變。</li>
+</ul>
+</div>
+<div class="subsection"><h3>Pillar I：貓特異性感染</h3>
+<figure class="fig"><img src="photos/03-23-slide.jpg" alt="投影片 23" loading="lazy"><figcaption><span class="src src-slide">📄 23</span> Pillar I：FHV-1、Chlamydia felis、Mycoplasma</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> <strong>FHV-1</strong>：最常見的原發病因；嚴重結膜水腫、<strong>樹枝狀角膜潰瘍（dendritic ulcers）</strong>；常伴上呼吸道症狀（打噴嚏、鼻涕）。</li>
+<li><span class="src src-slide">📄</span> <strong>Chlamydia felis</strong>：極度嚴重的結膜充血與水腫；通常<strong>先單側、數天後轉為雙側</strong>。</li>
+<li><span class="src src-slide">📄</span> <strong>Mycoplasma</strong>：結膜充血水腫，伴隨漿液性或黏液性分泌物，可單側或雙側；可能與 FHV-1 或披衣菌共同感染；健康貓也可能帶菌，PCR 陽性要結合臨床判讀。</li>
+</ul>
+<figure class="fig"><img src="photos/03-24-slide.jpg" alt="投影片 24" loading="lazy"><figcaption><span class="src src-slide">📄 24</span> 貓特異性疾病的黃金診斷工具：細胞學 → PCR → 螢光染色</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 結膜刮片細胞學：找細胞內包涵體或炎症細胞；PCR：針對 FHV-1 與披衣菌做最精準的抗原篩檢；螢光染色：排除角膜潰瘍、評估上皮缺損。</li>
+<li><span class="src src-add">💡</span> 完整版順序是「染色 → 細胞學 → PCR」並提到玫瑰紅染色（rose bengal）可找出微小的病毒破壞痕跡；報告版調整成先採樣再染色，與<a href="complete-eye-exam-cases.html">鄭涵潔醫師</a>的檢查順序一致（細胞學、PCR 採樣要在染色前）。</li>
+</ul>
+<figure class="fig"><img src="photos/03-25-slide.jpg" alt="投影片 25" loading="lazy"><figcaption><span class="src src-slide">📄 25</span> Herpesvirus：幼貓 FHV-1 造成結膜黏連與鼻淚管瘢痕化（溢淚）；FHV-1 結膜炎</figcaption></figure>
+<figure class="fig"><img src="photos/03-26-slide.jpg" alt="投影片 26" loading="lazy"><figcaption><span class="src src-slide">📄 26</span> Herpesvirus：痊癒後的結膜黏連（symblepharon，第三眼瞼球側面與角膜間）；樹突狀潰瘍</figcaption></figure>
+</div>
+<div class="subsection"><h3>Pillar II：前葡萄膜炎即全身疾病</h3>
+<figure class="fig"><img src="photos/03-27-slide.jpg" alt="投影片 27" loading="lazy"><figcaption><span class="src src-slide">📄 27</span> Pillar II：低眼壓、房水閃輝、縮瞳 → 求救信號</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 這不是單純的眼疾！只要出現葡萄膜炎，必須<strong>立即轉向全身系統性病因排查</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/03-28-slide.jpg" alt="投影片 28" loading="lazy"><figcaption><span class="src src-slide">📄 28</span> 四大全身性篩檢矩陣</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> <strong>FIP</strong>：肉芽腫性葡萄膜炎、<strong>羊脂狀角膜後沉澱物（mutton-fat KPs）</strong>、房水積膿／積血。</li>
+<li><span class="src src-slide">📄</span> <strong>FeLV／FIV</strong>：引發前房積血、虹膜腫脹，或淋巴肉瘤浸潤。</li>
+<li><span class="src src-slide">📄</span> <strong>Toxoplasma gondii</strong>：網膜炎併發前葡萄膜炎，伴隨脈絡膜視網膜病變。</li>
+<li><span class="src src-slide">📄</span> <strong>Bartonella henselae</strong>：近年文獻證實與難治型慢性葡萄膜炎高度相關。</li>
+</ul>
+<figure class="fig"><img src="photos/03-29-slide.jpg" alt="投影片 29" loading="lazy"><figcaption><span class="src src-slide">📄 29</span> Emergency：Feline Uveitis &amp; Systemic Infections</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 臨床特徵：貓紅眼、低眼壓、角膜內皮上的 KPs（裂隙燈光束下可見）。貓的嚴重葡萄膜炎極高機率與四大殺手有關：FIP、FIV、FeLV、Toxoplasma → 立即做血清學與 PCR，針對潛在病原治療。</li>
+<li><span class="src src-note">🗒️</span> 圖說：(a) 纖維素性前葡萄膜炎與虹膜前纖維血管膜；(b) 鼻下側角膜後沉積物；(c) 纖維素性前葡萄膜炎；(d) 角膜新生血管、「羊油樣」與出血性角膜後沉積物，伴隨前房積血。</li>
+</ul>
+</div>
+<div class="subsection"><h3>Pillar III：全身性高血壓</h3>
+<figure class="fig"><img src="photos/03-30-slide.jpg" alt="投影片 30" loading="lazy"><figcaption><span class="src src-slide">📄 30</span> Pillar III：沉默的殺手——全身性高血壓</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 慢性腎病或甲亢 → 收縮壓 &gt; 170–200 mmHg → 突發性前房出血或視網膜剝離失明。</li>
+<li><span class="src src-slide">📄</span> 高危族群：大於 8 歲的老貓。必做：<strong>收縮壓、BUN／Crea、UPC、T4</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/03-31-slide.jpg" alt="投影片 31" loading="lazy"><figcaption><span class="src src-slide">📄 31</span> 高血壓：繼發性漿液性視網膜剝離（散瞳、脈絡膜反光異常）；視網膜水腫伴視網膜內與視網膜下出血</figcaption></figure>
+<ul>
+<li><span class="src src-add">💡</span> 高血壓視網膜剝離的完整病例（血壓 220、amlodipine 一週後貼回）見<a href="complete-eye-exam-cases.html#s7">鄭涵潔醫師病例三</a>。</li>
+</ul>
+</div>
+<div class="subsection"><h3>Pillar IV：貓特有眼表病變</h3>
+<figure class="fig"><img src="photos/03-32-slide.jpg" alt="投影片 32" loading="lazy"><figcaption><span class="src src-slide">📄 32</span> 嗜酸性角膜結膜炎 vs 貓角膜腐骨（sequestrum）</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 嗜酸性角結膜炎：結膜或角膜邊緣出現粉白色、乾酪狀斑塊；細胞學刮片可見嗜酸性球（病例見<a href="complete-eye-exam-cases.html#s5">鄭涵潔醫師病例一</a>）。</li>
+<li><span class="src src-slide">📄</span> 角膜腐骨：角膜中央出現棕色至黑色壞死基質；常與慢性 FHV-1 感染或長期眼表刺激相關。</li>
+</ul>
+</div>
+<div class="subsection"><h3>犬 vs. 貓</h3>
+<figure class="fig"><img src="photos/03-33-slide.jpg" alt="投影片 33" loading="lazy"><figcaption><span class="src src-slide">📄 33</span> 對比矩陣：犬 vs. 貓</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th>診斷維度</th><th>犬</th><th>貓</th></tr></thead><tbody><tr><td>主要原發病因</td><td>結構異常、KCS、免疫介導</td><td><strong>感染性病原</strong>（病毒／細菌）、<strong>全身性疾病</strong></td></tr><tr><td>KCS 發生率</td><td>極常見（原發）</td><td>極少見原發，通常為<strong>次發</strong></td></tr><tr><td>葡萄膜炎背景</td><td>白內障引發、免疫性</td><td>高度懷疑全身感染（FIP、FeLV、Toxo）</td></tr><tr><td>前房出血主因</td><td>外傷、凝血異常</td><td><strong>全身性高血壓</strong>（慢性腎病／甲亢）</td></tr><tr><td>特異性角膜病變</td><td>血管翳（pannus）</td><td>角膜黑塊（sequestrum）、嗜酸性角膜炎</td></tr></tbody></table></div>
+</div></div>
+  </div>
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🚨</div>
+      <h2>急診分流與穩定處置</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection">
+<figure class="fig"><img src="photos/03-34-slide.jpg" alt="投影片 34" loading="lazy"><figcaption><span class="src src-slide">📄 34</span> 犬貓紅眼急診分流與診斷指南：從表徵到確診的臨床決策路徑</figcaption></figure>
+<figure class="fig"><img src="photos/03-35-slide.jpg" alt="投影片 35" loading="lazy"><figcaption><span class="src src-slide">📄 35</span> Red Flags of Ophthalmic Emergencies：Time is Vision.</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 只要出現任一項就是眼科急症：急性發作與劇痛（眼瞼痙攣）、急性視力喪失、角膜混濁或藍角膜（嚴重水腫、變藍）、角膜溶解或後彈力層膨出（角膜基質溶解或穿孔危機）、瞳孔大小不一或異常、眼球脫垂或嚴重外傷。</li>
+<li><span class="src src-slide">📄</span> 這些症狀代表眼球結構與視神經正在受損，必須在黃金時間內穩定病患並尋求確診。</li>
+</ul>
+<figure class="fig"><img src="photos/03-36-slide.jpg" alt="投影片 36" loading="lazy"><figcaption><span class="src src-slide">📄 36</span> 紅眼四大急診總覽</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 青光眼（眼壓飆高、不可逆的視神經損傷）；葡萄膜炎（眼內發炎，常暗示嚴重的全身疾病）；嚴重角膜潰瘍／穿孔（角膜溶解、眼球結構崩潰風險）；眼球脫垂與前房出血（物理性外傷與全身性血管／凝血異常）。</li>
+</ul>
+<figure class="fig"><img src="photos/03-37-slide.jpg" alt="投影片 37" loading="lazy"><figcaption><span class="src src-slide">📄 37</span> Initial Stabilization Protocol：轉診前的黃金處置</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th>情境</th><th>處置</th></tr></thead><tbody><tr><td><strong>深層潰瘍／後彈力層膨出</strong>（穿孔危機）</td><td>DO：戴上<strong>硬式頭套</strong>，給廣效抗生素眼藥，保持安靜、避免壓迫頸靜脈。<br>DON'T：<strong>絕對禁止局部類固醇與軟膏（ointment）</strong>。</td></tr><tr><td><strong>急性青光眼</strong></td><td>DO：積極藥物降壓——CAI（dorzolamide、brinzolamide）減少房水生成；依病因合併促進房水排出的藥物；必要時給 mannitol。<br>前房穿刺：眼表消毒及局部麻醉後，以 27–30 G 細針經角膜鞏膜緣進入前房，<strong>讓房水自然引流（不抽吸）</strong>，再複測眼壓並給藥。<br>ACTION：緊急轉診，持續監測眼壓與視力。</td></tr><tr><td><strong>外傷／眼球脫垂</strong></td><td>DO：大量生理食鹽水或水性潤滑藥膏保持眼球濕潤；穩定生命跡象（ABC）。<br>ACTION：準備鎮靜或全身麻醉進行眼球復位術。</td></tr></tbody></table></div>
+<ul>
+<li><span class="src src-add">💡</span> 完整版的急性青光眼處置寫「若確認無角膜潰瘍與晶狀體前脫位，可緊急給予全身性高滲透壓劑」，報告版改成以 CAI 為主並加上前房穿刺。</li>
+</ul>
+<figure class="fig"><img src="photos/03-38-slide.jpg" alt="投影片 38" loading="lazy"><figcaption><span class="src src-slide">📄 38</span> Take-home message：臨床核心重點</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 01 病灶定位：紅眼是臨床徵象，而非診斷；區分眼表與眼內疾病。</li>
+<li><span class="src src-slide">📄</span> 02 犬貓分流：<strong>犬重視眼壓與結構異常；貓重視感染及全身性疾病。</strong></li>
+<li><span class="src src-slide">📄</span> 03 安全用藥：排除角膜潰瘍後再評估類固醇；青光眼用藥須考量病因。</li>
+<li><span class="src src-slide">📄</span> 04 急症辨識：急性青光眼、深層角膜潰瘍及眼球脫垂，應立即處置並評估轉診。</li>
+</ul>
+<figure class="fig"><img src="photos/03-39-slide.jpg" alt="投影片 39" loading="lazy"><figcaption><span class="src src-slide">📄 39</span> 結尾頁</figcaption></figure>
+</div></div>
+  </div>
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">📎</div>
+      <h2>附錄：完整版額外投影片</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>開場病例 01：幼貓單側紅眼</h3>
+<figure class="fig"><img src="photos/03x-03-slide.jpg" alt="投影片 完整版 3" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 3</span> 9 個月齡已絕育母米克斯短毛貓，右眼紅 4 天、分泌物、偶爾打噴嚏；曾驅蟲未接種疫苗，與已接種疫苗的年輕成貓同住，皆可外出</figcaption></figure>
+<figure class="fig"><img src="photos/03x-04-slide.jpg" alt="投影片 完整版 4" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 4</span> Q1：你看到了哪些異常與正常構造？</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 先不要猜病原：紅眼來自哪些部位？分泌物的性質？角膜反光 Purkinje images 是否正常？</li>
+<li><span class="src src-note">🗒️</span> 講者提醒：先邀請台下回答再翻頁；區分<strong>觀察、推論與確診</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/03x-05-slide.jpg" alt="投影片 完整版 5" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 5</span> A1：病灶定位——結膜</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 眼瞼及第三眼瞼結膜充血、水腫（chemosis）；漿液黏液性分泌物；Purkinje 反光正常。</li>
+</ul>
+</div>
+<div class="subsection"><h3>開場病例 02：犬急性紅眼與混濁</h3>
+<figure class="fig"><img src="photos/03x-06-slide.jpg" alt="投影片 完整版 6" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 6</span> 6 歲已絕育公可卡犬，48 小時內左眼紅、混濁；比平常嗜睡，不願讓飼主碰患眼；常規疫苗與驅蟲，無其他病史</figcaption></figure>
+<figure class="fig"><img src="photos/03x-07-slide.jpg" alt="投影片 完整版 7" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 7</span> Q1：請描述照片中的異常與正常變異</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 血管充血是表淺還是深層？混濁位於哪一層？第三眼瞼的色素是否異常？</li>
+</ul>
+<figure class="fig"><img src="photos/03x-08-slide.jpg" alt="投影片 完整版 8" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 8</span> A1：廣泛角膜混濁與深層充血</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 內眼角漿液性分泌物；廣泛角膜混濁；結膜與鞏膜外層明顯充血；角膜黏液使 Purkinje 反光不規則。</li>
+<li><span class="src src-slide">📄</span> 第三眼瞼游離緣有色素，並沿角膜緣後方環繞眼球（encircling TEL）＝美國可卡等品種常見的<strong>正常個體差異</strong>，臨床上不重要。</li>
+</ul>
+<figure class="fig"><img src="photos/03x-49-slide.jpg" alt="投影片 完整版 49" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 49</span> 回到兩個病例</figcaption></figure>
+<figure class="fig"><img src="photos/03x-50-slide.jpg" alt="投影片 完整版 50" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 50</span> Take home：兩個紅眼，兩種臨床決策</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 表淺結膜病灶 → 染色、病原檢查、全身性治療；急性疼痛與角膜水腫 → <strong>立即測眼壓、評估視力與對側眼</strong>。紅眼是主訴，不是診斷。</li>
+<li><span class="src src-add">💡</span> 原文病例的最終診斷不在簡報上；依病史（幼貓、未接種疫苗、打噴嚏、結膜病灶）病例 01 最可能是貓上呼吸道病原（FHV-1／Chlamydia）結膜炎，病例 02 的走向是先量眼壓排除青光眼。</li>
+</ul>
+</div>
+<div class="subsection"><h3>其他額外投影片</h3>
+<figure class="fig"><img src="photos/03x-09-slide.jpg" alt="投影片 完整版 9" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 9</span> 可替代的眼科標準檢查順序：遠觀病史 → STT → 細胞學採樣 → 眼壓 → 螢光染色 → 裂隙燈與眼底</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 嚴格遵守順序，避免藥物與染色劑干擾讀數：STT 必須在點任何眼藥水或麻藥前；細胞學（PCR 或培養）必須在螢光染色前；眼壓在局部麻醉後量，快速鑑別高低眼壓；裂隙燈與眼底評估房水閃輝、前房出血與後節，必須在量完眼壓後執行（避免弄髒探頭）。</li>
+<li><span class="src src-add">💡</span> 和<a href="complete-eye-exam-cases.html">鄭涵潔醫師的流程</a>差在：這裡把螢光染色放在裂隙燈之前、沒有列神經眼科檢查；共同原則是 STT 最先、採樣在染色前、散瞳前先量眼壓。</li>
+</ul>
+<figure class="fig"><img src="photos/03x-38-slide.jpg" alt="投影片 完整版 38" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 38</span> 葡萄膜炎病例照片</figcaption></figure>
+<figure class="fig"><img src="photos/03x-39-slide.jpg" alt="投影片 完整版 39" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 39</span> Idexx 延伸服務：Uveitis RealPCR Panel—Feline (3544)</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 檢體：0.5 mL 房水（最少 0.1 mL，LTT 管）或 2 mL EDTA 全血；冷藏；<strong>在抗生素或抗黴菌藥之前採檢</strong>。1–4 天出報告（FIV 陽性再分型需另加時間）。</li>
+<li><span class="src src-slide">📄</span> 包含 Bartonella spp.、Cryptococcus spp.、feline coronavirus（FCoV）、FHV-1、FeLV、FIV 與 Toxoplasma gondii。</li>
+</ul>
+<figure class="fig"><img src="photos/03x-46-slide.jpg" alt="投影片 完整版 46" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 46</span> 角膜病灶照片</figcaption></figure>
+<figure class="fig"><img src="photos/03x-51-slide.jpg" alt="投影片 完整版 51" loading="lazy"><figcaption><span class="src src-slide">📄 完整版 51</span> 結尾頁</figcaption></figure>
+</div></div>
+  </div>
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🎤</div>
+      <h2>課堂錄音</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection">
+<div class="pending">🎤 課堂錄音與現場補充整理中，課後補上。</div>
+</div></div>
+  </div>
+
+  <div class="next-up">
+    <p>下一堂：黃筠文醫師〈見微知著：角膜潰瘍後的臨床攻略〉</p>
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+
+// Scrollspy
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>見微知著：角膜潰瘍後的臨床攻略｜2026 聯盟眼科實作課</title>
+<meta name="robots" content="noindex, nofollow">
+<style>html{visibility:hidden}</style>
+<script>
+(function(){ if (sessionStorage.getItem('ophthoWorkshopGateOK') === '1') { document.documentElement.style.visibility = 'visible'; } })();
+</script>
+<style>
+  :root {
+    --primary: #1D4ED8;
+    --primary-light: #DBEAFE;
+    --secondary: #0891b2;
+    --accent: #1d4ed8;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #0B1A3A;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #BFDBFE; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    transition: color .15s;
+  }
+  #sidebar .home-link:hover { color: var(--primary-light); }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #1E3A8A;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #BFDBFE; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #BFDBFE;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #1E3A8A;
+    color: #f1f5f9;
+    border-left-color: var(--primary-light);
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #A86A88;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #831843 0%, #DB2777 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 36px;
+  }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p { opacity: .85; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* ── KEY POINTS BAR ── */
+  .keypoints {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+  }
+  .keypoints h3 { color: #92400e; font-size: 14px; margin-bottom: 10px; }
+  .keypoints ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .keypoints li { font-size: 13px; color: #78350f; padding-left: 18px; position: relative; }
+  .keypoints li::before { content: '★'; position: absolute; left: 0; color: #d97706; font-size: 11px; top: 2px; }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  /* ── SUBSECTION ── */
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .subsection h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 6px;
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+  .td-center { text-align: center; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* ── GRID CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 10px 0; }
+  .card-mini {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-mini h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+  .card-mini ul { list-style: none; }
+  .card-mini li { font-size: 13px; padding: 2px 0 2px 14px; position: relative; }
+  .card-mini li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+  .badge-yellow { background: #fef9c3; color: #a16207; }
+  .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+
+  /* ── UL/OL ── */
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 4px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  /* ── REFERENCES ── */
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); }
+
+  /* ── NEXT UP ── */
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #0B1A3A; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #1E3A8A; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 20px 16px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .keypoints ul { grid-template-columns: 1fr; }
+    .home-link-fab { display: inline-flex; }
+  }
+
+  /* ── PUPD NOTE EXTRAS ── */
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  .quote { font-weight: 600; font-style: italic; }
+  .quote-zh { display: block; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--text); opacity: .8; margin-top: 4px; }
+  .legend { font-size: 13px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; line-height: 2.1; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; font-style: normal; line-height: 1.6; }
+  .src-rec { background: #ccfbf1; color: #0b4f49; }
+  .src-slide { background: #e0f2fe; color: #075985; }
+  .src-hand { background: #fef3c7; color: #92400e; }
+  .src-add { background: #f3e8ff; color: #6b21a8; }
+  .src-fix { background: #fee2e2; color: #991b1b; }
+  .rec-link { display: inline-block; margin-top: 16px; background: #fff; color: #0b4f49; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .rec-link:hover { background: #ccfbf1; }
+  .qa { border: 1px solid var(--border); border-radius: 8px; margin: 10px 0; overflow: hidden; }
+  .qa .q { background: #f1f5f9; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .qa .a { padding: 10px 14px; font-size: 14px; }
+  .src-photo { background: #dbeafe; color: #9d174d; }
+  .cgm { font-family: ui-monospace, "SF Mono", monospace; font-weight: 700; }
+  .fig { margin: 14px 0; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .fig figcaption { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .src-doc { background: #e0f2fe; color: #075985; }
+  .pending { border: 2px dashed #BFDBFE; border-radius: 10px; padding: 16px 18px; color: var(--text-muted); font-size: 13.5px; background: #f8fbff; }
+<style>
+  .fig img { border-color: #BFDBFE; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+  @media (max-width: 900px) { .vs { grid-template-columns: 1fr; } }
+</style>
+<style>
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; }
+  .flow-step { background:#dbeafe; color:#1e3a8a; border-radius:8px; padding:6px 10px; font-size:13.5px; font-weight:600; }
+  .flow-arrow { color:#1d4ed8; font-weight:700; }
+</style>
+<style>
+  .slide-pair { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .slide-pair { grid-template-columns: 1fr; } }
+  .flag { border-left: 4px solid #dc2626; background:#fef2f2; border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+</style>
+<style>
+  .src-note { background: #dcfce7; color: #166534; }
+  .pending { border:2px dashed #93c5fd; background:#eff6ff; border-radius:8px; padding:12px 16px; color:#1e3a8a; font-size:14px; margin:8px 0; }
+</style>
+</head>
+
+<body>
+<a class="home-link-fab" href="index.html">← 眼科實作課</a>
+<nav id="sidebar">
+  <a class="home-link" href="index.html">← 眼科實作課</a>
+  <div class="logo">
+    <h2>04｜角膜潰瘍臨床攻略</h2>
+    <p>2026-12-09｜黃筠文醫師｜講義版</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">開場：遊戲地圖</a>
+    <a href="#s1">Ch.1 任務清單：角膜潰瘍分類</a>
+    <a href="#s2">Ch.2 裝備圖鑑：治療工具</a>
+    <a href="#s3">Ch.3 怪物圖鑑：紅綠燈分流</a>
+    <a href="#s4">最終攻略卡與模擬戰</a>
+  </nav>
+</nav>
+
+<div id="main">
+
+  <div class="page-header">
+    <h1>見微知著：角膜潰瘍後的臨床攻略</h1>
+    <p>2026 聯盟眼科實作課（12/9 高雄仁武）｜上午第四堂 11:20–11:50｜講師：黃筠文醫師（聯盟動物醫院）｜課程表題目：見微知著——角膜病灶背後的臨床思考</p>
+    <div class="tags"><span class="tag">角膜潰瘍</span><span class="tag">SCCED</span><span class="tag">melting ulcer</span><span class="tag">descemetocele</span><span class="tag">穿孔</span><span class="tag">Seidel test</span><span class="tag">自體血清</span><span class="tag">抗生素選擇</span><span class="tag">紅綠燈分流</span></div>
+  </div>
+
+  <div class="legend">
+    <strong>資料來源標記：</strong>
+    <span class="src src-slide">📄 投影片</span> 講者簡報（37 張，全部依序收錄；以 RPG 遊戲為架構：任務清單 → 裝備圖鑑 → 怪物圖鑑 → 模擬戰）
+    <span class="src src-add">💡 補充</span> 整理者補充
+    <span class="src src-rec">🎤 錄音</span> 課堂錄音（課後補上）
+    <br><span class="muted">最後的 Kahoot 模擬戰（兩個真實病例）在現場進行，題目不在簡報檔內。</span>
+  </div>
+
+  <div class="keypoints">
+    <h3>⭐ 本場重點</h3>
+    <ul>
+      <li>潰瘍深度比面積重要：<strong>表層</strong>只有上皮缺損；<strong>基質潰瘍 ≥50% 流失</strong>要緊急專科評估；<strong>descemetocele 中央不染色</strong>不代表好了</li>
+      <li>疑似穿孔：<strong>不要加壓、不要量眼壓、不要刮取</strong>；Seidel test 可陰性（已封住）</li>
+      <li>Melting 三字訣：<strong>軟、塌、快</strong>；不要用棉棒按壓確認或清創</li>
+      <li>預防性抗生素 q6–8h；感染性潰瘍採樣後<strong>不必等培養</strong>立刻經驗性給藥，重症 q1–2h（含夜間）</li>
+      <li>抗溶解：自體血清（α₂-macroglobulin）重症 q1–2h；NAC 5–10%、EDTA、口服 doxycycline 10 mg/kg/day 輔助</li>
+      <li>禁忌：活動性潰瘍<strong>禁用局部類固醇</strong>；局麻藥不可居家用；局部 NSAID 不作常規</li>
+      <li>紅綠燈分流：綠＝單純表層（48–72h 複診）；黃＝SCCED／病因未解／淺層穩定（基質缺損約 24h 重評）；紅＝感染／溶解／深層／穿孔（<strong>當日聯繫眼科</strong>）</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🎮</div>
+      <h2>開場：遊戲地圖</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection">
+<figure class="fig"><img src="photos/04-01-slide.jpg" alt="投影片 1" loading="lazy"><figcaption><span class="src src-slide">📄 1</span> 封面：見微知著——角膜潰瘍後的臨床攻略</figcaption></figure>
+<figure class="fig"><img src="photos/04-02-slide.jpg" alt="投影片 2" loading="lazy"><figcaption><span class="src src-slide">📄 2</span> 遊戲地圖：任務清單、裝備圖鑑、怪物圖鑑、模擬戰</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 01 任務清單：角膜潰瘍有很多種；02 裝備圖鑑：給藥與治療也要看「數值」；03 怪物圖鑑：至少先學會辨認，再交給專科；04 模擬戰：考錯中學。今天的目標：「識時務者林俊傑」。</li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🗺️</div>
+      <h2>Ch.1 任務清單：角膜潰瘍分類</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>角膜構造與修復</h3>
+<figure class="fig"><img src="photos/04-03-slide.jpg" alt="投影片 3" loading="lazy"><figcaption><span class="src src-slide">📄 3</span> Chapter 01：正在進入角膜 Online…（學理是說服飼主的好素材）</figcaption></figure>
+<figure class="fig"><img src="photos/04-04-slide.jpg" alt="投影片 4" loading="lazy"><figcaption><span class="src src-slide">📄 4</span> 角膜構造</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 上皮與基底膜：屏障、上皮附著與修復；<strong>基質約佔角膜厚度 90%</strong>，提供透明度與強度；後彈力層與內皮：維持結構與含水量。</li>
+<li><span class="src src-slide">📄</span> 基質是評估眼球結構安全性的重點。</li>
+</ul>
+<figure class="fig"><img src="photos/04-05-slide.jpg" alt="投影片 5" loading="lazy"><figcaption><span class="src src-slide">📄 5</span> 角膜的自主修復能力</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 上皮修復：細胞移行 → 增殖 → 重新附著，通常數天；基質修復：角膜細胞活化、膠原重塑，數週至數月。</li>
+<li><span class="src src-slide">📄</span> <strong>染色陰性不等於基質厚度已恢復</strong>；治療是在創造修復條件，而不是直接補回角膜。</li>
+</ul>
+</div>
+<div class="subsection"><h3>表層 vs 基質潰瘍</h3>
+<figure class="fig"><img src="photos/04-06-slide.jpg" alt="投影片 6" loading="lazy"><figcaption><span class="src src-slide">📄 6</span> 表層角膜潰瘍</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 只有上皮缺損，基質暴露但沒有流失；暴露的基質染成綠色，<strong>不能用顏色深淺判斷深度</strong>。面積很大不一定很深；沒有其他危險因素時通常可自行修復。</li>
+</ul>
+<figure class="fig"><img src="photos/04-07-slide.jpg" alt="投影片 7" loading="lazy"><figcaption><span class="src src-slide">📄 7</span> 基質角膜潰瘍</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 上皮缺損＋不同程度的基質流失；用放大與裂隙光束評估凹陷與剩餘厚度。</li>
+<li><span class="src src-slide">📄</span> 警訊：約 <strong>≥50% 基質流失 → 緊急專科評估</strong>。</li>
+</ul>
+</div>
+<div class="subsection"><h3>後彈力層膨出與穿孔</h3>
+<figure class="fig"><img src="photos/04-08-slide.jpg" alt="投影片 8" loading="lazy"><figcaption><span class="src src-slide">📄 8</span> 後彈力層膨出（Descemetocele）</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 基質完全流失，後彈力層暴露或膨出；染色時<strong>周圍基質陽性、中央不染色</strong>（後彈力層不吸染劑）；極度脆弱，隨時可能穿孔。</li>
+</ul>
+<figure class="fig"><img src="photos/04-09-slide.jpg" alt="投影片 9" loading="lazy"><figcaption><span class="src src-slide">📄 9</span> 角膜穿孔</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> <strong>Seidel test</strong>：房水流出稀釋螢光染劑；其他線索：前房變淺、虹膜脫出、瞳孔變形；已封住的穿孔可能 Seidel 陰性。</li>
+<li><span class="src src-slide">📄</span> 疑似穿孔：<strong>避免眼球加壓及眼壓測量</strong>。</li>
+</ul>
+</div>
+<div class="subsection"><h3>SCCED</h3>
+<figure class="fig"><img src="photos/04-10-slide.jpg" alt="投影片 10" loading="lazy"><figcaption><span class="src src-slide">📄 10</span> SCCED：上皮附著異常</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 傷口有嘗試癒合，但長出來的上皮沒黏在基底層：表層缺損、鬆動上皮邊緣、<strong>halo staining</strong>（染劑滲到鬆動上皮下）。</li>
+<li><span class="src src-slide">📄</span> 前提：先排除感染、基質流失與其他持續刺激。</li>
+</ul>
+</div>
+<div class="subsection"><h3>感染與溶解</h3>
+<figure class="fig"><img src="photos/04-11-slide.jpg" alt="投影片 11" loading="lazy"><figcaption><span class="src src-slide">📄 11</span> 感染性角膜潰瘍的三個警訊</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 基質缺損（凹陷、輪廓異常）、細胞浸潤（局部乳白或黃白混濁）、葡萄膜炎（明顯縮瞳、flare、hypopyon）。三項都是警訊，單一徵象不等於確診。</li>
+</ul>
+<figure class="fig"><img src="photos/04-12-slide.jpg" alt="投影片 12" loading="lazy"><figcaption><span class="src src-slide">📄 12</span> Keratomalacia：Melting ulcer 的機轉</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 上皮屏障破壞 → 微生物途徑（細菌蛋白分解酵素）＋宿主途徑（嗜中性球與角膜細胞活化 MMPs）→ 蛋白酶活性超過抑制與修復能力 → 基質液化流失、潰瘍加深 → 可能進展到 descemetocele、穿孔。</li>
+<li><span class="src src-slide">📄</span> <strong>控制感染不一定能同時停止角膜溶解。</strong></li>
+</ul>
+<figure class="fig"><img src="photos/04-13-slide.jpg" alt="投影片 13" loading="lazy"><figcaption><span class="src src-slide">📄 13</span> 如何一眼懷疑 Melting？軟、塌、快</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 軟：膠凍狀、液化外觀；塌：角膜輪廓變形、基質流失；快：短時間內擴大或加深。</li>
+<li><span class="src src-slide">📄</span> <strong>不要用棉棒按壓確認，也不要做角膜清創。</strong></li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🛡️</div>
+      <h2>Ch.2 裝備圖鑑：治療工具</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>基礎防具</h3>
+<figure class="fig"><img src="photos/04-14-slide.jpg" alt="投影片 14" loading="lazy"><figcaption><span class="src src-slide">📄 14</span> Chapter 02：裝備＆技能欄</figcaption></figure>
+<figure class="fig"><img src="photos/04-15-slide.jpg" alt="投影片 15" loading="lazy"><figcaption><span class="src src-slide">📄 15</span> 基礎防具：頭套、人工淚液、矯正病因</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 頭套避免抓揉自傷，<strong>硬式頭套要超過鼻端</strong>；人工淚液改善潤滑，頻繁給藥優先無防腐劑；處理乾眼、暴露、異物或睫毛刺激。</li>
+<li><span class="src src-slide">📄</span> 防具能降低新的損傷，但不能取代病因治療（沒戴也可能變成病因）。</li>
+</ul>
+</div>
+<div class="subsection"><h3>抗生素</h3>
+<figure class="fig"><img src="photos/04-16-slide.jpg" alt="投影片 16" loading="lazy"><figcaption><span class="src src-slide">📄 16</span> 抗生素：預防與治療</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 預防性：單純表層潰瘍用常規廣效局部抗生素，如 <strong>q6–8h</strong>；治療性：感染性潰瘍依細胞學、藥敏與病灶選擇；嚴重感染初期 <strong>q1–2h，含夜間</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/04-17-slide.jpg" alt="投影片 17" loading="lazy"><figcaption><span class="src src-slide">📄 17</span> 抗生素裝備表</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th>藥物</th><th>涵蓋</th></tr></thead><tbody><tr><td>Gentamicin／Tobramycin</td><td>革蘭陰性菌、綠膿桿菌；鏈球菌覆蓋較弱，留意上皮毒性</td></tr><tr><td>Ofloxacin／Ciprofloxacin</td><td>廣效，含部分綠膿桿菌；依藥敏調整</td></tr><tr><td>Chloramphenicol／Cefazolin</td><td>補足部分革蘭陽性菌；不是抗綠膿桿菌選項</td></tr><tr><td>重症經驗性用藥</td><td>需要時互補；採樣後不必等結果才開始</td></tr></tbody></table></div>
+<ul>
+<li><span class="src src-slide">📄</span> <strong>Cefazolin 眼藥水泡製</strong>：1 g 粉＋6 mL 水，抽 1 mL 稀釋成 5 mL，冷藏。</li>
+<li><span class="src src-add">💡</span> 依這個泡法，最後濃度約 30 mg/mL 上下（1 g 溶成約 6 mL 再稀釋 5 倍，未計粉體體積）；文獻常用的強化 cefazolin 眼藥約 33–50 mg/mL。</li>
+</ul>
+</div>
+<div class="subsection"><h3>抗溶解</h3>
+<figure class="fig"><img src="photos/04-18-slide.jpg" alt="投影片 18" loading="lazy"><figcaption><span class="src src-slide">📄 18</span> 血清：抗溶解藥水</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 自體血清含 α₂-macroglobulin 等蛋白酶抑制因子與豐富生長因子；用於活動性 melting 或高溶解風險潰瘍，重症初期 q1–2h。</li>
+<li><span class="src src-slide">📄</span> 依體型抽血製備，也要看生化數值；無菌分裝冷藏使用，<strong>未用的分裝冷凍、冷藏者三天內用完</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/04-19-slide.jpg" alt="投影片 19" loading="lazy"><figcaption><span class="src src-slide">📄 19</span> 其他抗溶解裝備</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> NAC 5–10%（注意刺激性）、EDTA（螯合金屬離子；MSD 列 1–2%，其他文獻濃度較低）、口服 doxycycline（輔助抑制 MMP；犬參考 10 mg/kg/day，不能取代局部抗菌）。不必每種都上，選安全可取得、能密集使用的方案。</li>
+</ul>
+</div>
+<div class="subsection"><h3>全身藥物與止痛</h3>
+<figure class="fig"><img src="photos/04-20-slide.jpg" alt="投影片 20" loading="lazy"><figcaption><span class="src src-slide">📄 20</span> 全身性藥物與止痛</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> Atropine：反射性葡萄膜炎、睫狀肌痙攣；注意乾眼與眼壓。</li>
+<li><span class="src src-slide">📄</span> 全身 NSAIDs／opioids 依疼痛、腎臟、循環、腸胃狀態選；深層高穿孔風險、已穿孔或眼內感染風險時考慮全身抗生素。</li>
+<li><span class="src src-slide">📄</span> <strong>局部 NSAID 不是止痛藥而是消炎藥，角膜潰瘍時不建議使用。</strong></li>
+</ul>
+</div>
+<div class="subsection"><h3>裝備禁忌</h3>
+<figure class="fig"><img src="photos/04-21-slide.jpg" alt="投影片 21" loading="lazy"><figcaption><span class="src src-slide">📄 21</span> DO NOT EQUIP：DO NO HARM!!!</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 局部類固醇：<strong>活動性潰瘍禁用</strong>（延遲修復、加重感染與溶解）；局部麻醉藥：只在診間檢查處置用，<strong>不可居家反覆止痛</strong>；局部 NSAIDs 不作常規，尤其癒合障礙或 melting；全身類固醇不視為常規安全選項。</li>
+</ul>
+</div>
+<div class="subsection"><h3>特殊技能</h3>
+<figure class="fig"><img src="photos/04-22-slide.jpg" alt="投影片 22" loading="lazy"><figcaption><span class="src src-slide">📄 22</span> 解鎖特殊技能：藥物以外的處置</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 上皮附著異常（犬 SCCED）：適當清創、diamond burr；持續機械傷害：移除異物、矯正眼瞼或睫毛；結構不穩：結膜瓣、角膜移植等專科重建。</li>
+<li><span class="src src-slide">📄</span> <strong>第三眼瞼瓣不等於真正的結構性支撐。</strong></li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🚦</div>
+      <h2>Ch.3 怪物圖鑑：紅綠燈分流</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection"><h3>綠燈</h3>
+<figure class="fig"><img src="photos/04-23-slide.jpg" alt="投影片 23" loading="lazy"><figcaption><span class="src src-slide">📄 23</span> Chapter 03：怪物圖鑑解鎖</figcaption></figure>
+<figure class="fig"><img src="photos/04-24-slide.jpg" alt="投影片 24" loading="lazy"><figcaption><span class="src src-slide">📄 24</span> 綠燈：單純表層潰瘍</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 只有上皮缺損，無感染、基質流失、持續傷害 → 頭套、預防性抗生素、必要時潤滑與止痛；約 <strong>48–72 小時複診</strong>，惡化提前。</li>
+</ul>
+<figure class="fig"><img src="photos/04-25-slide.jpg" alt="投影片 25" loading="lazy"><figcaption><span class="src src-slide">📄 25</span> 綠燈的通關條件</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 預期傷口縮小、舒適度改善，通常數天內癒合；停藥前確認上皮完整、無感染與持續刺激。</li>
+<li><span class="src src-slide">📄</span> 升級警訊：沒縮小、<strong>持續約一週</strong>、出現浸潤或基質流失 → 重新找原因（尤其<strong>頭套到底有沒有戴好</strong>，打破砂鍋問到底）。</li>
+</ul>
+</div>
+<div class="subsection"><h3>黃燈</h3>
+<figure class="fig"><img src="photos/04-26-slide.jpg" alt="投影片 26" loading="lazy"><figcaption><span class="src src-slide">📄 26</span> 黃燈 I：SCCED</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 犬、慢性表層潰瘍、鬆動上皮／halo → 暫時保護（頭套、預防性抗生素、止痛）→ 排除感染與其他病因後安排清創或鑽石刀。</li>
+<li><span class="src src-slide">📄</span> <strong>犬 SCCED 的處置不可直接套用到貓。</strong></li>
+<li><span class="src src-add">💡</span> 貓的慢性表層潰瘍多與 FHV-1 有關，格狀／點狀角膜切開與 diamond burr 在貓有誘發角膜黑色壞死（sequestrum）的風險。</li>
+</ul>
+<figure class="fig"><img src="photos/04-27-slide.jpg" alt="投影片 27" loading="lazy"><figcaption><span class="src src-slide">📄 27</span> 黃燈 II：持續性損傷</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 保護不足：KCS、閉眼不全、角膜感覺不足；持續刺激：眼瞼內翻、異位睫毛、異物；貓的特殊病因：<strong>FHV-1</strong>，依病史與病灶評估抗病毒治療。</li>
+</ul>
+<figure class="fig"><img src="photos/04-28-slide.jpg" alt="投影片 28" loading="lazy"><figcaption><span class="src src-slide">📄 28</span> 黃燈 III：穩定淺層基質缺損</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 可以等待的前提：淺層、無感染浸潤、無 melting、無快速進展 → 保護、局部抗菌、病因處理，記錄深度；<strong>約 24 小時內</strong>確認穩定，不確定深度就升級。黃燈不是放置遊戲。</li>
+</ul>
+</div>
+<div class="subsection"><h3>紅燈</h3>
+<figure class="fig"><img src="photos/04-29-slide.jpg" alt="投影片 29" loading="lazy"><figcaption><span class="src src-slide">📄 29</span> 紅燈 I：感染性角膜潰瘍</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 先評估結構 → 安全時採角膜細胞學與培養／藥敏 → <strong>不要等培養</strong>，採樣後立即經驗性局部抗菌 → 重症 q1–2h，當日聯繫眼科、評估住院。</li>
+<li><span class="src src-slide">📄</span> 疑似 descemetocele 或穿孔時，<strong>不做危險的角膜刮取</strong>。</li>
+</ul>
+<figure class="fig"><img src="photos/04-30-slide.jpg" alt="投影片 30" loading="lazy"><figcaption><span class="src src-slide">📄 30</span> 紅燈 II：Melting ulcer</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 軟、塌、快，活動性基質液化或流失；破壞速度可能遠超過修復速度 → <strong>不等缺損達 50%</strong>，立刻密集處置並聯繫眼科。</li>
+</ul>
+<figure class="fig"><img src="photos/04-31-slide.jpg" alt="投影片 31" loading="lazy"><figcaption><span class="src src-slide">📄 31</span> Melting ulcer 攻略</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 控制感染：局部抗生素初期 q1–2h；抑制溶解：serum 或其他抗蛋白酶，重症 q1–2h；全身輔助：選擇性 doxycycline、止痛、抗菌；保護與升級：硬式頭套、住院或緊急轉診，結構危險即手術。</li>
+<li><span class="src src-slide">📄</span> 給藥範例：<strong>整點抗生素、半點血清</strong>，各 q1h，依病況調整。</li>
+</ul>
+<figure class="fig"><img src="photos/04-32-slide.jpg" alt="投影片 32" loading="lazy"><figcaption><span class="src src-slide">📄 32</span> 紅燈 III：結構不穩定</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 深層基質缺損 ≥50% → 緊急專科手術評估；descemetocele 隨時可能破；perforation 眼球已失完整性 → 立即轉診／手術。</li>
+<li><span class="src src-slide">📄</span> 不能用密集點藥取代必要的結構重建。</li>
+</ul>
+</div>
+<div class="subsection"><h3>診間行動流程</h3>
+<figure class="fig"><img src="photos/04-33-slide.jpg" alt="投影片 33" loading="lazy"><figcaption><span class="src src-slide">📄 33</span> 紅燈關卡：診間行動流程</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 先評估眼球結構完整性（疑似深層缺損、穿孔：避免加壓、眼壓、不安全採樣）。</li>
+<li><span class="src src-slide">📄</span> 結構暫時穩定：安全採樣 → 即時密集抗菌 ± 抗溶解，止痛與保護，<strong>當日聯繫眼科</strong>；結構不穩定：頭套、限制活動、初步治療，立即轉診／手術評估。</li>
+<li><span class="src src-slide">📄</span> 確認照護能力：飼主無法執行高頻給藥或監測 → 住院或轉診。紅燈不以固定天數延遲轉診。</li>
+</ul>
+<figure class="fig"><img src="photos/04-34-slide.jpg" alt="投影片 34" loading="lazy"><figcaption><span class="src src-slide">📄 34</span> 戰況判讀：何時減量？</figcaption></figure>
+<ul>
+<li><span class="src src-slide">📄</span> 順序：<strong>先止損</strong>（不再液化、加深，基質輪廓穩定）→ 再看感染（浸潤、分泌物、眼內發炎改善）→ 最後看修復（上皮缺損縮小、舒適度提升）。</li>
+<li><span class="src src-slide">📄</span> 高風險病例數小時至 24h 內重評，<strong>不等 72h 才升級</strong>；任何持續加深、液化或不穩定 → 立即重新評估。</li>
+</ul>
+</div></div>
+  </div>
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dbeafe">🏁</div>
+      <h2>最終攻略卡與模擬戰</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body"><div class="subsection">
+<figure class="fig"><img src="photos/04-35-slide.jpg" alt="投影片 35" loading="lazy"><figcaption><span class="src src-slide">📄 35</span> 最終攻略卡</figcaption></figure>
+<div class="tbl-wrap"><table><thead><tr><th>燈號</th><th>情境</th><th>處置</th><th>追蹤</th></tr></thead><tbody><tr><td>🟢 綠燈</td><td>單純表層潰瘍</td><td>保護＋預防抗生素</td><td>48–72h 複診</td></tr><tr><td>🟡 黃燈</td><td>SCCED／病因未解／淺層穩定</td><td>保護＋病因介入</td><td>基質缺損約 24h 重新評估</td></tr><tr><td>🔴 紅燈</td><td>感染／溶解／深層／穿孔</td><td>密集治療＋緊急轉診</td><td>數小時至 24h 或立即轉診</td></tr></tbody></table></div>
+<ul>
+<li><span class="src src-slide">📄</span> 燈號可以改變，只要出現新的危險徵象就重新分流。</li>
+</ul>
+<figure class="fig"><img src="photos/04-36-slide.jpg" alt="投影片 36" loading="lazy"><figcaption><span class="src src-slide">📄 36</span> Final challenge：Kahoot 模擬戰（兩個真實病例）</figcaption></figure>
+<figure class="fig"><img src="photos/04-37-slide.jpg" alt="投影片 37" loading="lazy"><figcaption><span class="src src-slide">📄 37</span> 拿出你們的發光小盒子吧！</figcaption></figure>
+<div class="pending">🎤 Kahoot 兩個病例的題目與答案、課堂錄音整理中，課後補上。</div>
+</div></div>
+  </div>
+
+  <div class="next-up">
+    <p>下午：裂隙燈、眼底鏡、完整檢查流程三站分組實作</p>
+    <a href="index.html">回到系列列表 →</a>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+
+// Scrollspy
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+<script src="gate.js?v=1"></script>
+</body>
+</html>

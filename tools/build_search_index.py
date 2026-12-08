@@ -58,6 +58,7 @@ SERIES = {
     'rita-ho-oncology-2026':   'Rita Ho 腫瘤科講座',
     'fasava-2026':              '2026 FASAVA 研討會筆記',
     'ophthalmology-study':      '眼科讀書會',
+    'ophtho-workshop-2026':     '2026 聯盟眼科實作課',
     'lu-ming-ortho':            '卓越講堂・呂明醫師骨關節系列',
     'excellence-neuro':         '卓越講堂・神經系列',
     'excellence-surg-onc':      '卓越講堂・外科腫瘤系列',
@@ -72,6 +73,8 @@ SERIES = {
 }
 
 FOLDER_SPECS = {
+    'ophtho-workshop-2026/red-eye-dogs-cats.html':        ['ophtho', 'infect', 'ecc'],
+    'ophtho-workshop-2026/corneal-ulcer-management.html': ['ophtho', 'ecc'],
     'vcna-gi-2026/adverse-food-reactions.html':    ['gi', 'nutrition', 'derm'],
     'vcna-gi-2026/dietary-approach-ce.html':       ['gi', 'nutrition'],
     'vcna-gi-2026/dietary-fiber.html':             ['gi', 'nutrition'],
@@ -97,6 +100,7 @@ FOLDER_SPECS = {
     'rita-ho-oncology-2026': ['onc'],
     'fasava-2026':           ['neuro'],
     'ophthalmology-study':   ['ophtho'],
+    'ophtho-workshop-2026':  ['ophtho'],
     'lu-ming-ortho':         ['surg'],
     'excellence-neuro':      ['neuro'],
     'excellence-surg-onc':   ['onc', 'surg'],
@@ -160,7 +164,7 @@ SPECS = {
 }
 
 # 有密碼保護的系列：只收標題，不收內文
-GATED = ('echocardiography/', 'fasava-2026/', 'lu-ming-ortho/', 'wu-yingchen-bacteria/', 'excellence-neuro/', 'excellence-surg-onc/', 'excellence-kidney/', 'alex-hsieh-ct/', 'kooistra-endocrine-2026/', 'ophthalmology-study/feline-iris-hyperpigmentation')
+GATED = ('echocardiography/', 'fasava-2026/', 'lu-ming-ortho/', 'wu-yingchen-bacteria/', 'excellence-neuro/', 'excellence-surg-onc/', 'excellence-kidney/', 'alex-hsieh-ct/', 'kooistra-endocrine-2026/', 'ophtho-workshop-2026/', 'ophthalmology-study/feline-iris-hyperpigmentation')
 
 SKIP_TAGS = {'head', 'title', 'script', 'style', 'noscript', 'svg', 'template'}
 HEADINGS = {'h1', 'h2', 'h3'}
