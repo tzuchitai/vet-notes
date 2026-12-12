@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>疑似 DKA 的貓：打胰島素後的低磷與低鉀｜梅醫師病例討論</title>
+<style>
+  :root{
+    --bg:#F5F7F4;
+    --surface:#FFFFFF;
+    --surface-2:#EEF2EC;
+    --ink:#1A2420;
+    --ink-soft:#465049;
+    --ink-faint:#7C8880;
+    --accent:#2B6E63;
+    --accent-strong:#1F5048;
+    --accent-soft-bg:#E3EFEA;
+    --accent-soft-border:#BFDAD0;
+    --supplement:#96632A;
+    --supplement-soft-bg:#F6EAD7;
+    --supplement-soft-border:#E3C99A;
+    --rule:#DCE3DC;
+    --table-head-bg:#EEF2EC;
+    --font-display:Georgia,"Noto Serif TC","Songti TC",serif;
+    --font-body:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Segoe UI",sans-serif;
+    --font-mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121815;
+      --surface:#161E19;
+      --surface-2:#1D2620;
+      --ink:#E7EDE8;
+      --ink-soft:#B7C2BA;
+      --ink-faint:#7E8D84;
+      --accent:#6FBFA9;
+      --accent-strong:#8ED4BF;
+      --accent-soft-bg:#1C2B26;
+      --accent-soft-border:#2C443B;
+      --supplement:#D8A25C;
+      --supplement-soft-bg:#2C2213;
+      --supplement-soft-border:#4E3A20;
+      --rule:#28322B;
+      --table-head-bg:#1D2620;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#121815; --surface:#161E19; --surface-2:#1D2620; --ink:#E7EDE8;
+    --ink-soft:#B7C2BA; --ink-faint:#7E8D84; --accent:#6FBFA9; --accent-strong:#8ED4BF;
+    --accent-soft-bg:#1C2B26; --accent-soft-border:#2C443B; --supplement:#D8A25C;
+    --supplement-soft-bg:#2C2213; --supplement-soft-border:#4E3A20; --rule:#28322B; --table-head-bg:#1D2620;
+  }
+  :root[data-theme="light"]{
+    --bg:#F5F7F4; --surface:#FFFFFF; --surface-2:#EEF2EC; --ink:#1A2420;
+    --ink-soft:#465049; --ink-faint:#7C8880; --accent:#2B6E63; --accent-strong:#1F5048;
+    --accent-soft-bg:#E3EFEA; --accent-soft-border:#BFDAD0; --supplement:#96632A;
+    --supplement-soft-bg:#F6EAD7; --supplement-soft-border:#E3C99A; --rule:#DCE3DC; --table-head-bg:#EEF2EC;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-strong);}
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px 96px;
+  }
+
+  /* ---------- Back link ---------- */
+  .back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:20px;
+    padding:7px 14px 7px 10px;
+    border:1px solid var(--rule);
+    border-radius:20px;
+    background:var(--surface);
+    color:var(--ink-soft);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+  }
+  .back-link:hover{
+    color:var(--accent-strong);
+    border-color:var(--accent-soft-border);
+    background:var(--accent-soft-bg);
+  }
+  .back-link .arrow{font-size:15px;line-height:1;}
+
+  /* ---------- Breadcrumb ---------- */
+  .crumbs{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+    padding:10px 0 0;
+    font-size:13px;
+    color:var(--ink-faint);
+    font-family:var(--font-mono);
+  }
+  .crumbs a{color:var(--ink-faint);text-decoration:none;}
+  .crumbs a:hover{color:var(--accent-strong);}
+  .crumbs .sep{opacity:.5;}
+  .crumbs .current{color:var(--ink-soft);}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    padding:28px 0 32px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent-strong);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(28px,4vw,42px);
+    line-height:1.3;
+    margin:0 0 14px;
+    text-wrap:balance;
+    letter-spacing:.01em;
+  }
+  .dek{
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:62ch;
+    margin:0 0 24px;
+  }
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 20px;
+    font-size:13px;
+    color:var(--ink-faint);
+  }
+  .legend-item{display:flex;align-items:center;gap:8px;}
+  .swatch{width:12px;height:12px;border-radius:3px;flex:none;}
+  .swatch.core{background:var(--surface);border:1.5px solid var(--rule);}
+  .swatch.lit{background:var(--supplement-soft-bg);border:1.5px solid var(--supplement);}
+
+  /* ---------- Layout: rail + content ---------- */
+  .layout{
+    display:grid;
+    grid-template-columns:200px minmax(0,1fr);
+    gap:48px;
+    margin-top:40px;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;}
+  }
+
+  .rail{
+    position:sticky;
+    top:24px;
+    font-size:14px;
+  }
+  .rail-title{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:0 0 12px;
+  }
+  .rail nav ol{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border-left:1px solid var(--rule);
+  }
+  .rail nav li{margin:0;}
+  .rail nav a{
+    display:block;
+    padding:7px 0 7px 16px;
+    margin-left:-1px;
+    border-left:1px solid transparent;
+    color:var(--ink-soft);
+    text-decoration:none;
+    font-size:13.5px;
+  }
+  .rail nav a:hover{color:var(--accent-strong);border-left-color:var(--accent);}
+
+  main{min-width:0;}
+
+  /* ---------- Sections ---------- */
+  section.chapter{
+    padding-top:8px;
+    margin-bottom:56px;
+    scroll-margin-top:24px;
+  }
+  .chapter-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    padding-bottom:14px;
+    margin-bottom:28px;
+    border-bottom:2px solid var(--ink);
+  }
+  .chapter-num{
+    font-family:var(--font-display);
+    font-size:15px;
+    color:var(--accent-strong);
+    font-weight:700;
+  }
+  .chapter-head h2{
+    font-family:var(--font-display);
+    font-size:24px;
+    margin:0;
+    font-weight:700;
+  }
+
+  h3{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:700;
+    margin:32px 0 12px;
+    color:var(--ink);
+  }
+  h3 .sub-num{color:var(--accent-strong);margin-right:8px;font-family:var(--font-mono);font-size:15px;}
+  h4{
+    font-size:14.5px;
+    font-weight:700;
+    margin:22px 0 8px;
+    color:var(--ink-soft);
+  }
+
+  p{margin:0 0 14px;max-width:74ch;}
+  ul,ol{margin:0 0 16px;padding-left:22px;max-width:70ch;}
+  li{margin-bottom:6px;}
+  li::marker{color:var(--ink-faint);}
+  strong{color:var(--ink);font-weight:700;}
+
+  /* ---------- Literature supplement callouts ---------- */
+  .lit{
+    background:var(--supplement-soft-bg);
+    border:1px solid var(--supplement-soft-border);
+    border-left:3px solid var(--supplement);
+    border-radius:3px;
+    padding:14px 18px;
+    margin:16px 0 20px;
+    max-width:74ch;
+  }
+  .lit p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .lit p + p{margin-top:8px;}
+  .lit-tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--supplement);
+    font-weight:700;
+    display:block;
+    margin-bottom:6px;
+  }
+
+  /* ---------- Tables ---------- */
+  .table-wrap{
+    overflow-x:auto;
+    margin:10px 0 22px;
+    border:1px solid var(--rule);
+    border-radius:4px;
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:340px;
+    font-size:14.5px;
+    background:var(--surface);
+  }
+  caption{
+    text-align:left;
+    font-size:12px;
+    color:var(--ink-faint);
+    padding:8px 14px 0;
+    font-family:var(--font-mono);
+  }
+  thead th{
+    background:var(--table-head-bg);
+    text-align:left;
+    font-weight:700;
+    padding:10px 14px;
+    border-bottom:1px solid var(--rule);
+    color:var(--ink-soft);
+    font-size:13px;
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:9px 14px;
+    border-bottom:1px solid var(--rule);
+    font-variant-numeric:tabular-nums;
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td:first-child{color:var(--ink);}
+
+  /* ---------- Drug / dose block ---------- */
+  .dose{
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    background:var(--surface-2);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:12px 16px;
+    margin:10px 0 18px;
+    max-width:60ch;
+  }
+  .dose div{display:flex;justify-content:space-between;gap:16px;padding:2px 0;}
+  .dose div + div{border-top:1px dashed var(--rule);}
+  .dose span:first-child{color:var(--ink-soft);}
+  .dose span:last-child{font-variant-numeric:tabular-nums;text-align:right;}
+
+  /* ---------- Stat strip (case snapshot) ---------- */
+  .stat-strip{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:12px;
+    margin:16px 0 22px;
+  }
+  .stat-box{
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:14px 16px;
+    text-align:center;
+  }
+  .stat-box .num{
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:700;
+    color:var(--accent-strong);
+    display:block;
+  }
+  .stat-box .lbl{font-size:12px;color:var(--ink-faint);margin-top:4px;}
+
+  /* ---------- Timeline ---------- */
+  .tl{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    margin:10px 0 22px;
+    border-left:2px solid var(--accent-soft-border);
+    padding-left:20px;
+  }
+  .tl-item{position:relative;padding:0 0 22px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-25.5px;
+    top:4px;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--accent);
+    border:2px solid var(--surface);
+  }
+  .tl-date{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--accent-strong);
+    font-weight:700;
+    margin-bottom:3px;
+  }
+  .tl-body{font-size:14.5px;color:var(--ink-soft);}
+  .tl-body strong{color:var(--ink);}
+
+  /* ---------- References ---------- */
+  .refs{
+    list-style:none;
+    padding:0;
+    margin:0;
+    counter-reset:refnum;
+  }
+  .refs li{
+    counter-increment:refnum;
+    display:flex;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid var(--rule);
+    max-width:none;
+  }
+  .refs li::before{
+    content:counter(refnum);
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--accent-strong);
+    flex:none;
+    width:20px;
+  }
+  .refs li:last-child{border-bottom:none;}
+  .refs .ref-body{font-size:14.5px;}
+  .refs .ref-body p{margin:0 0 4px;color:var(--ink-soft);}
+  .refs a{word-break:break-all;font-size:13.5px;}
+
+  footer.note{
+    margin-top:64px;
+    padding-top:20px;
+    border-top:1px solid var(--rule);
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  footer.note a{color:var(--ink-faint);}
+  .legend .swatch.lit{padding:0;margin:0;max-width:none;}
+  @media (max-width:860px){.rail{position:static;}}
+  .fig{margin:14px 0 24px;max-width:74ch;}
+  .fig img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px;background:#000;}
+  .fig figcaption{font-size:12.5px;color:var(--ink-faint);margin-top:6px;}
+  .quote{border-left:3px solid var(--accent);background:var(--accent-soft-bg);padding:12px 16px;margin:14px 0 18px;max-width:74ch;border-radius:3px;}
+  .quote p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .quote p + p{margin-top:6px;}
+  .quote .who{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--accent-strong);font-weight:700;margin-bottom:4px;}
+  .fig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;}
+  .fig-grid img{aspect-ratio:1/1;object-fit:cover;}
+  .pending{border:1.5px dashed var(--accent-soft-border);background:var(--surface);padding:12px 16px;border-radius:4px;max-width:74ch;margin:14px 0 18px;}
+  .pending p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .pending p + p{margin-top:6px;}
+  .qbox{border-left:3px solid var(--accent);background:var(--accent-soft-bg);padding:12px 16px;margin:14px 0 6px;max-width:74ch;border-radius:3px;}
+  .qbox p{margin:0;font-size:14.5px;}
+  .qbox .who{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--accent-strong);font-weight:700;margin-bottom:4px;}
+</style>
+
+<body>
+<div class="page">
+
+  <a class="back-link" href="index.html"><span class="arrow">←</span>回上一頁：梅醫師病例討論</a>
+
+  <p class="crumbs">
+    <a href="../index.html"><img src="../assets/logo-mark-96.png" alt="" style="width:1.3em;height:1.3em;vertical-align:-.32em;margin-right:.2em">獸醫讀書筆記</a>
+    <span class="sep">／</span>
+    <a href="index.html">梅醫師病例討論</a>
+    <span class="sep">／</span>
+    <span class="current">Case 11</span>
+  </p>
+
+  <header class="masthead">
+    <p class="eyebrow">梅醫師病例討論 · Case 11 · 小動物內科／內分泌・急重症</p>
+    <h1>疑似 DKA 的貓：打胰島素後的低磷與低鉀</h1>
+    <p class="dek">10 歲結紮公貓「咪咪」（DSH，BCS 8/9）兩週來間歇嘔吐、近三天每天吐，來院時虛脫、早期失代償性低血容休克、血糖 &gt;600 mg/dL、血酮強陽性、Na 138（低）。輸液復甦後開始 glargine，第 3 天 K 掉到 1.8、P 掉到 2.3 mg/dL，加強補鉀並用高磷濕食經 NG tube 補磷，第 6 天電解質回到正常，但血糖仍在 300–400 mg/dL 間擺盪，第 8 天因經濟因素轉到附近醫院。報告者整理了自己沒做好的地方（輸液管路、鈉校正太快、胰島素開始時機、第 2 天沒複驗電解質、給水不足），並準備四個問題：胰島素何時調整、熱量要不要跟著調、餵食時間、補鉀。</p>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch core"></span>📄 病例簡報（報告者：明菊馨醫師）／🎤 討論錄音（待補）</span>
+      <span class="legend-item"><span class="swatch lit"></span>💡 個人整理補充（非課堂內容）</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="rail">
+      <p class="rail-title">目錄</p>
+      <nav>
+        <ol>
+          <li><a href="#s1">一、病例摘要</a></li>
+          <li><a href="#s2">二、主訴與 8 個月前病史</a></li>
+          <li><a href="#s3">三、初診：Primary／secondary survey</a></li>
+          <li><a href="#s4">四、問題清單與鑑別診斷</a></li>
+          <li><a href="#s5">五、Day 1 檢驗</a></li>
+          <li><a href="#s6">六、影像（Day 1–2）</a></li>
+          <li><a href="#s7">七、Day 1–3：胰島素與 CGM</a></li>
+          <li><a href="#s8">八、Day 3–6：低鉀、低磷與補充</a></li>
+          <li><a href="#s9">九、Day 6–8 與住院總表</a></li>
+          <li><a href="#s10">十、轉院與追蹤</a></li>
+          <li><a href="#s11">十一、報告者的檢討</a></li>
+          <li><a href="#s12">十二、討論問題</a></li>
+          <li><a href="#s12b">十二之二、🎤 梅醫師的討論</a></li>
+          <li><a href="#s13">十三、💡 個人整理：DKA 的鉀與磷</a></li>
+          <li><a href="#s14">十四、參考資料</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main>
+
+      <!-- 一 -->
+      <section class="chapter" id="s1">
+        <div class="chapter-head"><span class="chapter-num">01</span><h2>病例摘要</h2></div>
+        <figure class="fig">
+          <img src="photos/11-01.jpg" alt="封面：Post-Insulin Hypophosphatemia and Hypokalemia in a Cat with Suspected DKA" loading="lazy">
+          <figcaption>📄 (1) Post-Insulin Hypophosphatemia and Hypokalemia in a Cat with Suspected DKA。報告者：明菊馨，2026-12-12。</figcaption>
+        </figure>
+        <p>📄 (2) 咪咪（Mimi），<strong>10 歲結紮公貓，DSH</strong>。</p>
+        <ul>
+          <li><strong>環境</strong>：完全室內，家裡兩隻貓，沒有外出或外傷。</li>
+          <li><strong>預防醫學</strong>：沒有驅蟲，也沒有打疫苗。</li>
+          <li><strong>飲食</strong>：罐頭＋乾糧（沒換過），加上各種零食。</li>
+          <li><strong>食慾</strong>：當天早上吃了半罐（❔ 簡報自己打問號）；本來挑食，但最近幾天<strong>多食</strong>。</li>
+          <li><strong>排尿</strong>：自動貓砂盆記錄到<strong>尿量增加</strong>。</li>
+        </ul>
+        <div class="stat-strip">
+          <div class="stat-box"><span class="num">&gt;600</span><span class="lbl">來院血糖（mg/dL）</span></div>
+          <div class="stat-box"><span class="num">1.8</span><span class="lbl">Day 3 血鉀（mmol/L）</span></div>
+          <div class="stat-box"><span class="num">2.2</span><span class="lbl">Day 4 血磷最低（mg/dL）</span></div>
+          <div class="stat-box"><span class="num">8/9</span><span class="lbl">BCS（但 MCS 2/3）</span></div>
+        </div>
+        <figure class="fig">
+          <img src="photos/11-02.jpg" alt="Signalment、預防醫學、現病史、環境" loading="lazy">
+          <figcaption>📄 (2) Signalment／Preventative &amp; Prior Care／Current History／Environmental History。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 二 -->
+      <section class="chapter" id="s2">
+        <div class="chapter-head"><span class="chapter-num">02</span><h2>主訴與 8 個月前病史</h2></div>
+        <p>📄 (3) <strong>主訴：急性惡化的慢性嘔吐（acute on chronic vomiting）</strong>。過去兩週每 1–3 天吐一次，最近三天變成每天吐；昨天和今天吐的是<strong>咖啡色液體</strong>。</p>
+        <figure class="fig">
+          <img src="photos/11-03.jpg" alt="主訴與嘔吐物照片" loading="lazy">
+          <figcaption>📄 (3) Presenting complaint，右下為咖啡色液狀嘔吐物。</figcaption>
+        </figure>
+        <p>📄 (4)–(6) <strong>8 個月前（2026/3）</strong>：搬新家後吃零食開始吐，出現黃疸、懷疑膽管肝炎（cholangiohepatitis），住院 8 天，給輸液、止吐和 NG tube 灌食。</p>
+        <ul>
+          <li>CBC 大致正常（RETIC 1.9 K/µL 偏低）。</li>
+          <li>3/12 生化：<strong>GLU 344 mg/dL</strong>、ALT 629、ALKP 1211、TBIL 1.3、ALB 4.0、K 5.9；<strong>fructosamine 191 µmol/L</strong>（參考區間 191–349 的下限）。</li>
+          <li>肝指數 3/16 再升高（ALT 764、ALKP 881），3/20 下降（ALT 435、ALKP 410、TBIL 0.2）。</li>
+          <li>出院藥：Amox-clav 13.5 mg/kg、cyproheptadine 0.2 mg/kg、silymarin 20 mg/kg、UDCA 5 mg/kg、mosapride 0.5 mg/kg，膠囊 BID × 7 天 PO。</li>
+        </ul>
+        <figure class="fig">
+          <img src="photos/11-04.jpg" alt="8 個月前病史" loading="lazy">
+          <figcaption>📄 (4) Prior medical history：搬家後吃零食開始吐；黃疸、懷疑膽管肝炎，住院 8 天。</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="photos/11-05.jpg" alt="2026/3 CBC 與生化" loading="lazy">
+          <figcaption>📄 (5) 2026/3/12–3/20 的 CBC、生化、電解質與 fructosamine。</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="photos/11-06.jpg" alt="2026/3 治療與出院藥" loading="lazy">
+          <figcaption>📄 (6) 當時的治療：輸液／止吐、NG tube 灌食，以及出院藥。</figcaption>
+        </figure>
+        <div class="lit">
+          <span class="lit-tag">💡 補充：8 個月前的血糖怎麼看</span>
+          <p>以下是我自己的整理，不是課堂內容：當時 GLU 344 但 fructosamine 191（區間下限），比較像<strong>生病時的壓力性高血糖</strong>，不支持那時已經是糖尿病。不過這隻貓 BCS 8/9、又有過肝膽胰的問題，本來就是糖尿病的高風險族群；這次 8 個月後再來，就是明確的高血糖、尿糖和酮體了。</p>
+        </div>
+      </section>
+
+      <!-- 三 -->
+      <section class="chapter" id="s3">
+        <div class="chapter-head"><span class="chapter-num">03</span><h2>初診：Primary／secondary survey</h2></div>
+        <p>📄 (7) <strong>Primary survey</strong></p>
+        <ul>
+          <li><strong>A</strong>：呼吸道無阻塞。</li>
+          <li><strong>B</strong>：肺音無異常，RR 30–40。</li>
+          <li><strong>C</strong>：黏膜<strong>稍白、乾</strong>，CRT 3 s，<strong>BT 36.7 °C</strong>，收縮壓 90–100、MAP 70–80，HR 156，<strong>脈搏弱</strong>。</li>
+          <li><strong>D</strong>：<strong>虛脫、精神沉鬱</strong>。</li>
+          <li>血糖快測：<strong>HIGH（&gt;600 mg/dL）</strong>。</li>
+          <li>處置：<strong>NS 10 mL/kg IV bolus，20 分鐘一劑，共 5 劑</strong>（共 294 mL）。</li>
+        </ul>
+        <figure class="fig">
+          <img src="photos/11-07.jpg" alt="Primary survey" loading="lazy">
+          <figcaption>📄 (7) Primary survey。</figcaption>
+        </figure>
+        <p>📄 (8) <strong>Secondary survey</strong>：脫水 <strong>10–12%</strong>；BW <strong>5.89 kg</strong>（8 個月前 6.72 kg）；<strong>BCS 8/9、MCS 2/3</strong>（大腿與背最長肌明顯）；心肺聽診、周邊淋巴結、腹部觸診都沒有明顯異常，膀胱軟。</p>
+        <figure class="fig">
+          <img src="photos/11-08.jpg" alt="Secondary survey" loading="lazy">
+          <figcaption>📄 (8) Physical exam（secondary survey）。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 四 -->
+      <section class="chapter" id="s4">
+        <div class="chapter-head"><span class="chapter-num">04</span><h2>問題清單與鑑別診斷</h2></div>
+        <p>📄 (9) <strong>初步問題清單</strong></p>
+        <ol>
+          <li>嘔吐</li>
+          <li>虛脫、精神沉鬱、厭食</li>
+          <li>多尿（❔）</li>
+          <li>高血糖 &gt;600 mg/dL</li>
+          <li>體重從 6.72 掉到 5.89 kg，MCS 2/3</li>
+          <li>BCS 8/9</li>
+          <li><strong>早期失代償性低血容休克</strong>：收縮壓 90–100、MAP 70–80、HR 降到 140–160、脈搏弱、CRT 3 s、黏膜稍白且乾、脫水 10–12%、低體溫 36.7 °C</li>
+        </ol>
+        <figure class="fig">
+          <img src="photos/11-09.jpg" alt="Initial problem list" loading="lazy">
+          <figcaption>📄 (9) Initial problem list。</figcaption>
+        </figure>
+        <p>📄 (10) <strong>嘔吐的鑑別診斷</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>非腸胃道原因</th><th>腸胃道原因</th></tr></thead>
+            <tbody>
+              <tr><td><strong>代謝／內分泌</strong>：糖尿病合併可能的 DKA、HHS（可能的病因：甲狀腺亢進、胰臟炎、腎上腺皮質亢進、肢端肥大症）；AKI 或 CKD 造成的尿毒；Addison’s</td><td>食物不耐／食物過敏</td></tr>
+              <tr><td><strong>肝膽胰</strong>：膽管炎、膽管肝炎、肝脂肪沉積或腫瘤；三體炎（triaditis）</td><td>異物阻塞</td></tr>
+              <tr><td><strong>其他</strong>：中毒、心肌病</td><td>感染性腸炎（例如貓瘟、梨形鞭毛蟲、Tritrichomonas）</td></tr>
+              <tr><td></td><td>慢性發炎性腸病</td></tr>
+              <tr><td></td><td>消化道腫瘤</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="fig">
+          <img src="photos/11-10.jpg" alt="DDx" loading="lazy">
+          <figcaption>📄 (10) DDx：non-GI causes／GI causes。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 五 -->
+      <section class="chapter" id="s5">
+        <div class="chapter-head"><span class="chapter-num">05</span><h2>Day 1 檢驗（11/9）</h2></div>
+        <p>📄 (11)</p>
+        <ul>
+          <li><strong>CBC</strong>：WBC 26.77 K/µL（NEU 23.05、MONO 0.84）→ 發炎／壓力白血球像；HCT 36.4%、PLT 478。</li>
+          <li><strong>生化</strong>：<strong>CREA 3.6</strong>、BUN 79（❔ 簡報註明用過期試片）、ALB 3.4、<strong>TBIL 2.4</strong>。</li>
+          <li><strong>電解質</strong>：<strong>Na 138（低）</strong>、K 3.5、<strong>Cl 98（低）</strong>；PHOS 6.5（見 📄 (16)）。</li>
+          <li><strong>fNT-proBNP 227.9 pmol/L</strong>（&gt;100）。</li>
+          <li><strong>血清酮體（尿試紙 KET 格）</strong>：acetoacetate <strong>160 mg/dL（16 mmol/L）</strong>，最高一格。</li>
+          <li>血清 TP 11、GLOB 7.6（❔ 可能受脫水與脂血影響，簡報未說明）。</li>
+          <li><strong>計算滲透壓 337 mOsm/kg</strong>。</li>
+          <li>尿液：咖啡色，沉渣抹片無特殊，<strong>USG 1.041</strong>。</li>
+        </ul>
+        <figure class="fig">
+          <img src="photos/11-11.jpg" alt="Day 1 CBC、生化、電解質、NT-proBNP、血清酮體試紙" loading="lazy">
+          <figcaption>📄 (11) Day 1：CBC、生化與電解質、fNT-proBNP、血清酮體（Ketostix）。</figcaption>
+        </figure>
+        <div class="lit">
+          <span class="lit-tag">💡 補充：校正鈉與有效滲透壓</span>
+          <p>以下是我自己用簡報的數字算的，不是課堂內容（公式用簡報 (18) 備忘欄的 1.6 版本）：</p>
+          <p>・<strong>校正鈉</strong> = 138 + 1.6 ×（600 − 100）/100 = <strong>至少 146 mmol/L</strong>（血糖只知道 &gt;600，所以實際更高）。量到的低鈉主要是高血糖把水拉進血管的稀釋效果，真正的鈉不低，甚至可能偏高。</p>
+          <p>・<strong>有效滲透壓</strong>（2×Na + Glu/18）≈ 2×138 + 600/18 ≈ <strong>309 以上</strong>；HHS 通常用有效滲透壓 &gt;320 或總滲透壓 &gt;350 當門檻，這隻比較像是「DKA 合併明顯高滲」而不是典型 HHS。</p>
+          <p>・這也是報告者在第十一節檢討「鈉校正太快」的背景：血糖一降，量到的鈉會往上走，要看的是校正後的鈉下降速度。</p>
+        </div>
+      </section>
+
+      <!-- 六 -->
+      <section class="chapter" id="s6">
+        <div class="chapter-head"><span class="chapter-num">06</span><h2>影像（Day 1–2）</h2></div>
+        <p>📄 (12)(13) 腹部與胸腔 X 光（三個方位）。胸腔 <strong>VHS 7.5、LA/Ao 1.5</strong>。</p>
+        <figure class="fig">
+          <img src="photos/11-12.jpg" alt="腹部 X 光：右側、左側與 VD" loading="lazy">
+          <figcaption>📄 (12) 腹部 X 光（R lateral、L lateral、VD）。</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="photos/11-13.jpg" alt="胸腔 X 光" loading="lazy">
+          <figcaption>📄 (13) 胸腔 X 光（R／L lateral、DV）：VHS 7.5、LA/Ao 1.5。</figcaption>
+        </figure>
+        <p>📄 (14) <strong>Day 2 超音波</strong></p>
+        <ul>
+          <li>腎臟：<strong>LK 4.3 cm、RK 5.2 cm</strong>。</li>
+          <li><strong>胰臟低回音、胰臟周圍腸繫膜高回音</strong>（符合胰臟炎的影像表現）。</li>
+          <li>十二指腸<strong>腸壁分層不清楚</strong>。</li>
+          <li>膽囊壁平滑，總膽管 &lt; 4 mm。</li>
+          <li>心臟：<strong>HCM stage B1</strong>。IVSd 7.08 mm（&lt;5.5）、LVPWd 7.08 mm（&lt;5）、LA/Ao 1（&lt;1.5）、LVDd 10 mm（12–18）、<strong>FS 75%</strong>（25–45）、ME 0.6 m/s、HR 146。</li>
+        </ul>
+        <figure class="fig">
+          <img src="photos/11-14.jpg" alt="Day 2 腹部與心臟超音波" loading="lazy">
+          <figcaption>📄 (14) Day 2 超音波：腎臟、十二指腸、胰臟與心臟量測。</figcaption>
+        </figure>
+        <div class="lit">
+          <span class="lit-tag">💡 補充：脫水時的「假性肥厚」</span>
+          <p>以下是我自己的整理，不是課堂內容：LVDd 只有 10 mm、FS 75% 是左心室<strong>空空的、收縮過度</strong>的樣子，這在低血容／脫水時很常見，會讓心室壁看起來變厚（<strong>pseudohypertrophy</strong>）。這時量到 7 mm 不一定代表真的 HCM，建議在完全補水後（加上 NT-proBNP 已經 &gt;100）再複查心臟超音波，才決定要不要分期；這也會影響輸液速度要多保守。</p>
+        </div>
+      </section>
+
+      <!-- 七 -->
+      <section class="chapter" id="s7">
+        <div class="chapter-head"><span class="chapter-num">07</span><h2>Day 1–3：胰島素與 CGM</h2></div>
+        <p>📄 (15) 胰島素用 <strong>Lantus（glargine）</strong>，Day 2 下午裝上 CGM。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>日期</th><th>胰島素</th><th>血糖（mg/dL）</th><th>NG tube 餵食</th></tr></thead>
+            <tbody>
+              <tr><td>D1（11/9）</td><td>17:50 <strong>1 U IV</strong>；19:50 1 U IM</td><td>16:00 HIGH → 21:40 快測 555</td><td>—</td></tr>
+              <tr><td>D2（11/10）</td><td>10:10 1 U SC；21:16 <strong>1.5 U SC</strong></td><td>10:10 193（IDEXX）→ 13:00 裝 CGM 330 → 晚上 382–398</td><td>0.3 RER：灌寵膳 20.5／31／30 mL</td></tr>
+              <tr><td>D3（11/11）</td><td>10:26 1.5 U SC；20:50 <strong>2 U SC</strong></td><td>415 → 下午 451–497 → 20:00 HIGH</td><td>0.45 RER：灌寵膳 40／40 mL，晚上艾茉芮 9 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>📄 (15) 同時期的用藥：<strong>dopamine 9 µg/kg/min CRI</strong>、Augmentin 20 mg/kg IV BID、B12 250 µg/貓 SC 一次、buprenorphine 0.02 mg/kg IV BID、Cerenia 1 mg/kg IV SID、silymarin 15 mg/kg/day PO、mosapride 0.5 mg/kg PO BID、mirtazapine 1.875 mg/貓 PO EOD。</p>
+        <p>D1–D3 住院紀錄：輸液 8.5 → 9–12 mL/hr；脫水 10% → 6–8%；血壓 101/72/79 → <strong>158/108/124</strong>（D3）；體重 5.89 → 6.0–6.1 kg；食慾差，D2 起 NG tube。</p>
+        <figure class="fig">
+          <img src="photos/11-15.jpg" alt="D1–D3 血糖、胰島素、餵食與用藥" loading="lazy">
+          <figcaption>📄 (15) D1–D3：CGM／快測血糖、Lantus 劑量、NG tube 餵食；右側為住院紀錄與用藥。</figcaption>
+        </figure>
+        <div class="lit">
+          <span class="lit-tag">💡 補充：DKA 用 glargine 的方式</span>
+          <p>以下是我自己的整理，不是課堂內容：DKA 傳統上用 <strong>regular insulin</strong>（CRI 或每小時 IM）；貓也有 <strong>glargine IM（加或不加 SC）</strong>的 DKA 方案（Marshall 2013、Gallagher 2015），酮體緩解時間和 regular insulin 相近。Glargine 的設計是在皮下形成微沉澱、慢慢釋放，<strong>IV 給的效果等同短效胰島素</strong>，作用時間很短，所以 D1 那劑 1 U IV 實際上只撐了很短的時間。</p>
+        </div>
+      </section>
+
+      <!-- 八 -->
+      <section class="chapter" id="s8">
+        <div class="chapter-head"><span class="chapter-num">08</span><h2>Day 3–6：低鉀、低磷與補充</h2></div>
+        <p>📄 (16) <strong>Day 3 抽血</strong>（簡報寫「偷驗 CBC，確認有沒有溶血性貧血」）：</p>
+        <ul>
+          <li><strong>K 1.8</strong>（D1 3.5）、<strong>PHOS 2.3</strong>（D1 6.5）、Na 135、Cl 95、TBIL 1.9、CHOL 191。</li>
+          <li>CBC：HCT 36.4 → <strong>45.5%</strong>，RETIC 39.7 → 8.1 K/µL；WBC 26.77 → 7.49。<strong>沒有溶血性貧血的跡象</strong>。</li>
+          <li>試紙：尿酮仍陽性（📄 (16) 照片）。</li>
+        </ul>
+        <figure class="fig">
+          <img src="photos/11-16.jpg" alt="Day 3 電解質、CBC、輸液與尿試紙" loading="lazy">
+          <figcaption>📄 (16) Day 3：電解質與 CBC（D1 vs D3）、輸液與補鉀、尿試紙。</figcaption>
+        </figure>
+        <p>📄 (17) <strong>Day 4</strong>：新增 <strong>berberine 0.2 mg/kg IV BID</strong>、<strong>metoclopramide 0.04 mg/kg/hr CRI</strong>（照片為當天的軟便／稀便）。D4 Lantus 2 U SC BID，CGM 338–387；D5 2 U SC BID，CGM 314–419。餵食 0.6 → 0.7 RER，晚上加灌「磷湯罐」。</p>
+        <figure class="fig">
+          <img src="photos/11-17.jpg" alt="Day 4–5 血糖、胰島素、餵食與用藥" loading="lazy">
+          <figcaption>📄 (17) D4–D5：CGM、Lantus、NG tube 餵食；新增 berberine 和 metoclopramide CRI。簡報備忘欄：Nadir 2–8 hr／Duration 8–14 hr（❔ 應指 glargine 的作用時間）。</figcaption>
+        </figure>
+        <p>📄 (18) <strong>電解質與輸液總表</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>D1（11/9）</th><th>D2（11/10）</th><th>D3（11/11）</th><th>D4（11/12）</th><th>D6（11/14）</th></tr></thead>
+            <tbody>
+              <tr><td>PHOS（3.1–7.5）</td><td>6.5</td><td>—</td><td><strong>2.3↓</strong></td><td><strong>2.2↓</strong></td><td>6.5</td></tr>
+              <tr><td>Na（150–165）</td><td>138↓</td><td>—</td><td>135↓</td><td>—</td><td>146↓</td></tr>
+              <tr><td>K（3.5–5.8）</td><td>3.5</td><td>—</td><td><strong>1.8↓</strong></td><td>—</td><td>4.4</td></tr>
+              <tr><td>Cl（112–129）</td><td>98↓</td><td>—</td><td>95↓</td><td>—</td><td>103↓</td></tr>
+              <tr><td>TBIL</td><td>2.4↑</td><td>—</td><td>1.9↑</td><td>—</td><td>—</td></tr>
+              <tr><td>輸液</td><td>NS</td><td>RS + KCl</td><td>NS + KCl</td><td>NS + KCl</td><td>RS（會自己吃）</td></tr>
+              <tr><td>速度</td><td>10 mL/kg bolus × 5（294 mL）；8.5 mL/hr × 12 h（夜）</td><td>8.5 mL/hr（日）、9 mL/hr（夜）<br>K 0.043 mEq/kg/h</td><td>12 mL/hr（日）、9 mL/hr（夜）<br>K 0.157–0.118 mEq/kg/h</td><td>9 mL/hr（日）、8 mL/hr（夜）<br>K 0.106–0.118 mEq/kg/h</td><td>100 mL SC SID</td></tr>
+              <tr><td>NG tube</td><td>—</td><td>—</td><td>鉀寶 3 mEq K TID（9 mEq K/天）</td><td><strong>高磷濕食（1.18 mmol/kg/天）</strong>＋鉀寶 3 mEq TID</td><td>0.9% NS 60 mL＋水 1:1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="fig">
+          <img src="photos/11-18.jpg" alt="電解質與輸液總表 D1–D6" loading="lazy">
+          <figcaption>📄 (18) 電解質、輸液與 NG tube 補充（D1–D6）。簡報備忘欄：Na⁺(corr) = Na⁺(meas) + 1.6 ×（測得血糖 − 正常血糖）/100。</figcaption>
+        </figure>
+        <p>📄 (19) D4–D5 用來補磷的濕食：ParkCat 無敵補（雞＆鮪肉泥），<strong>每包 45 g、88 kcal（1.9 kcal/g）、含磷 220 mg</strong>；標示磷 250 mg/100 kcal、碳水 2.2%、鈣磷比 1.24:1、蛋白質 63.9%。</p>
+        <figure class="fig">
+          <img src="photos/11-19.jpg" alt="補磷用的濕食包" loading="lazy">
+          <figcaption>📄 (19) Day 4 &amp; Day 5 補磷用的濕食：220 mg 磷／包，88 kcal／45 g。</figcaption>
+        </figure>
+        <div class="lit">
+          <span class="lit-tag">💡 補充：用簡報數字算一下補多少</span>
+          <p>以下是我用簡報數字自己算的，不是課堂內容：</p>
+          <p>・<strong>補鉀</strong>：D3 K 1.8 時，IV 0.118–0.157 mEq/kg/h，加上 NG 的鉀寶 9 mEq/天（÷ 24 h ÷ 5.9 kg ≈ 0.064 mEq/kg/h），合計約 <strong>0.18–0.22 mEq/kg/h</strong>。簡報第 (24) 張自己附的表，K &lt; 2.0 建議 <strong>0.5 mEq/kg/h</strong>，所以實際給的不到建議的一半（口服吸收和 NG 是否全量也有差）。</p>
+          <p>・<strong>補磷</strong>：220 mg 磷 ÷ 31 ≈ 7.1 mmol／包；1.18 mmol/kg/天 × 6 kg ≈ 7.1 mmol，所以就是<strong>一天一包</strong>，換算約 0.05 mmol/kg/h。IV 磷酸鉀常見的起始速度是 0.01–0.03 mmol/kg/h，口服量看起來不小，但吸收率不確定。D6 血磷 6.5，回到正常。</p>
+        </div>
+      </section>
+
+      <!-- 九 -->
+      <section class="chapter" id="s9">
+        <div class="chapter-head"><span class="chapter-num">09</span><h2>Day 6–8 與住院總表</h2></div>
+        <p>📄 (20)</p>
+        <ul>
+          <li><strong>D6（11/14）</strong>：Lantus 2 U SC BID，CGM 273–417；開始<strong>自己吃一點</strong>（自罐、LP34、DM 罐），其餘灌艾茉芮，0.9 RER。尿液：<strong>酮體陰性</strong>、尿糖 +++（1000 mg/dL）、USG 1.031、pH 6.5，沒有沉渣。</li>
+          <li><strong>D7（11/15）</strong>：早上 2 U、晚上改 <strong>2.5 U</strong>；CGM 359–404；1 RER。</li>
+          <li><strong>D8（11/16）</strong>：改成<strong>早 2.5 U、晚 2 U</strong>。09:30 CGM 70（快測 125）給 2.5 U，灌艾茉芮 28.8 g（0.5 RER）並自吃少量；<strong>10:00 CGM 54</strong>，之後 165 → 230 → 271 → 379，14:33 快測 <strong>535</strong>。</li>
+        </ul>
+        <figure class="fig">
+          <img src="photos/11-20.jpg" alt="D6–D8 血糖與 D6 尿檢" loading="lazy">
+          <figcaption>📄 (20) D6–D8 CGM、胰島素與餵食；D6 尿液：酮體陰性、尿糖 +++、無沉渣。</figcaption>
+        </figure>
+        <p>📄 (21) <strong>住院總表</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th><th>D8</th></tr></thead>
+            <tbody>
+              <tr><td>In/Out</td><td>—</td><td>—</td><td>374/323</td><td>472/424</td><td>447/295</td><td>387/335</td><td>476/562</td><td>—</td></tr>
+              <tr><td>輸液（mL/hr）</td><td>8.5</td><td>8.5–9</td><td>9–12</td><td>8–9</td><td>9</td><td>100 mL SC</td><td>120 mL SC</td><td>70 mL SC</td></tr>
+              <tr><td>脫水</td><td>10%</td><td>8–10%</td><td>6–8%</td><td>6–8%</td><td>6–8%</td><td>6–8%</td><td>7%</td><td>7%</td></tr>
+              <tr><td>血壓／HR</td><td>101/72/79<br>146</td><td>112/75/80<br>146</td><td>158/108/124<br>122</td><td>159/126/124<br>186</td><td>157/181/112<br>186</td><td>141/108/116<br>180</td><td>143/98/109<br>180</td><td>—</td></tr>
+              <tr><td>體重（kg）</td><td>5.89</td><td>6.0–6.1</td><td>6.0–6.1</td><td>6.0</td><td>6.05–6.15</td><td>5.9–6.05</td><td>5.9–6.05</td><td>6.0</td></tr>
+              <tr><td>食慾</td><td>差</td><td>差，NG 0.3 RER</td><td>差，NG 0.45 RER</td><td>差，NG 0.6 RER</td><td>差，NG 0.7 RER</td><td>會吃，NG 0.9 RER</td><td>會吃，NG 1 RER</td><td>會吃，NG 1 RER</td></tr>
+              <tr><td>排便</td><td>✗</td><td>✗</td><td>✗</td><td>3/7–7/7</td><td>✗</td><td>✗</td><td>✗</td><td>3/7–7/7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>用藥期間（色塊）：Augmentin＋Cerenia、mosapride＋silymarin D1–D8；buprenorphine D1–D5；berberine、metoclopramide D4–D5。</p>
+        <figure class="fig">
+          <img src="photos/11-21.jpg" alt="住院總表 D1–D8" loading="lazy">
+          <figcaption>📄 (21) 住院總表：In/Out、輸液、脫水、血壓、體重、食慾、排便與用藥期間。（D5 血壓 157/181/112 照簡報原樣，❔ 收縮壓應大於舒張壓，可能是打字誤植。）</figcaption>
+        </figure>
+        <div class="lit">
+          <span class="lit-tag">💡 補充：D8 那段 54 → 535</span>
+          <p>以下是我自己的觀察，不是課堂內容：D8 早上 CGM 70、快測 125，兩者落差不小；打完 2.5 U 半小時 CGM 54，之後 4–5 小時內一路升到 535。CGM 在低血糖區間誤差較大、也比血糖慢 5–15 分鐘，低值最好用血糖機確認。如果真的有低血糖，後面的急升可能是反調節（Somogyi 型反應）；如果不是，就是胰島素作用時間太短或餵食時間點的問題。這正好連到報告者問的「胰島素何時調、熱量要不要跟著調、什麼時候餵」。</p>
+        </div>
+      </section>
+
+      <!-- 十 -->
+      <section class="chapter" id="s10">
+        <div class="chapter-head"><span class="chapter-num">10</span><h2>轉院與追蹤</h2></div>
+        <p>📄 (22)</p>
+        <ul>
+          <li><strong>D8（11/16）</strong>：因飼主經濟考量，轉到附近的動物醫院住院。帶藥：Cerenia 1 mg/kg PO BID、silymarin 15 mg/kg/day PO BID、mosapride 0.5 mg/kg PO BID、berberine 2.75 mg/kg PO BID、mirtazapine 1.875 mg/貓 PO EOD。</li>
+          <li><strong>D32（12/10）</strong>：電話追蹤，胰島素劑量沒變（<strong>早 2.5 U、晚 2 U</strong>），血糖仍在擺盪，食慾仍挑，<strong>繼續 NG tube 灌食</strong>。</li>
+        </ul>
+        <figure class="fig">
+          <img src="photos/11-22.jpg" alt="Follow-up" loading="lazy">
+          <figcaption>📄 (22) Follow-up。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 十一 -->
+      <section class="chapter" id="s11">
+        <div class="chapter-head"><span class="chapter-num">11</span><h2>報告者的檢討：沒做好的事</h2></div>
+        <p>📄 (23)</p>
+        <ol>
+          <li><strong>應該要兩條 IV 管路</strong>：一條補鉀／葡萄糖，一條打休克 bolus。</li>
+          <li><strong>休克 bolus 讓鈉校正太快</strong>：0.63 mEq/L/hr（鈉校正最多應 &lt; 0.5 mEq/L/hr）。</li>
+          <li><strong>胰島素開始的時機</strong>。</li>
+          <li><strong>即使飼主不願意，第 2 天也應該複驗電解質</strong>。</li>
+          <li><strong>NG tube 應該給更多水</strong>：60 mL QID；IV 輸液已經是 1.5–2 倍維持量，脫水仍有 7%。</li>
+        </ol>
+        <figure class="fig">
+          <img src="photos/11-23.jpg" alt="沒做好的事" loading="lazy">
+          <figcaption>📄 (23) 沒做好的事。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 十二 -->
+      <section class="chapter" id="s12">
+        <div class="chapter-head"><span class="chapter-num">12</span><h2>討論問題</h2></div>
+        <p>📄 (24) 報告者準備的問題：</p>
+        <div class="qbox"><span class="who">Q1</span><p>胰島素劑量什麼時候調整？</p></div>
+        <div class="qbox"><span class="who">Q2</span><p>熱量攝取要不要跟著調整？</p></div>
+        <div class="qbox"><span class="who">Q3</span><p>餵食的時間點？</p></div>
+        <div class="qbox"><span class="who">Q4</span><p>補鉀怎麼補？</p></div>
+        <p>簡報附的補鉀表：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>血鉀</th><th>建議補鉀速度</th></tr></thead>
+            <tbody>
+              <tr><td>&lt; 2.0 mEq/L</td><td>0.5 mEq/kg/hr</td></tr>
+              <tr><td>2.0–2.5 mEq/L</td><td>0.3–0.4 mEq/kg/hr</td></tr>
+              <tr><td>2.6–3.0 mEq/L</td><td>0.2–0.25 mEq/kg/hr</td></tr>
+              <tr><td>3.1–3.5 mEq/L</td><td>0.1–0.15 mEq/kg/hr</td></tr>
+              <tr><td>&gt; 3.5 mEq/L</td><td>0.05 mEq/kg/hr</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="fig">
+          <img src="photos/11-24.jpg" alt="Discussion 與補鉀表" loading="lazy">
+          <figcaption>📄 (24) Discussion：四個問題與補鉀速度表。</figcaption>
+        </figure>
+        <figure class="fig" style="max-width:360px">
+          <img src="photos/11-25.jpg" alt="結尾頁" loading="lazy">
+          <figcaption>📄 (25) 結尾頁。</figcaption>
+        </figure>
+      </section>
+
+      <!-- 十二之二 -->
+      <section class="chapter" id="s12b">
+        <div class="chapter-head"><span class="chapter-num">12+</span><h2>🎤 梅醫師的討論</h2></div>
+        <div class="pending">
+          <p>🎤 討論錄音整理中：拿到 12/12 的 Plaud 錄音或完整記錄後，會把梅醫師對四個問題的回答和補充病史整理在這裡。</p>
+        </div>
+      </section>
+
+      <!-- 十三 -->
+      <section class="chapter" id="s13">
+        <div class="chapter-head"><span class="chapter-num">13</span><h2>💡 個人整理：DKA 的鉀與磷</h2></div>
+        <div class="lit">
+          <span class="lit-tag">💡 教科書與文獻整理，非課堂內容（梅醫師的實際做法待補在第十二之二節）</span>
+          <p><strong>為什麼打了胰島素鉀和磷會掉</strong>：DKA 的貓全身的鉀和磷其實都已經流失（滲透性利尿、嘔吐、吃不下），但酸血症和缺胰島素讓它們從細胞內移到細胞外，所以初診的血中濃度常常正常甚至偏高（這隻 D1 K 3.5、P 6.5）。輸液稀釋、酸血症改善、加上胰島素把鉀和磷推回細胞內，<strong>開始胰島素後 12–24 小時內</strong>血中濃度會快速下降。</p>
+          <p><strong>實務重點</strong>：</p>
+          <p>・開始胰島素前最好讓 <strong>K ≥ 3.5</strong>，而且<strong>開始後 4–6 小時、之後每 6–12 小時</strong>追蹤 K 和 P；這隻 D1 開始胰島素、D3 才複驗，就是報告者自己檢討的第 4 點。</p>
+          <p>・<strong>補鉀速度上限一般是 0.5 mEq/kg/hr</strong>（簡報第 24 張的表）。</p>
+          <p>・<strong>低磷</strong>：&lt; 1.5 mg/dL 時有<strong>溶血</strong>、肌肉無力、神經症狀的風險，貓特別容易。IV 磷酸鉀常見 0.01–0.03 mmol/kg/hr，記得算進總補鉀量；磷酸鉀不能和含鈣的輸液（如 LRS）同一條管線。這隻 D3 驗 CBC 確認沒有溶血，判斷是對的。</p>
+          <p>・<strong>低鎂</strong>會讓低鉀很難補上來，補了很多鉀還是上不去時要想到。</p>
+          <p>・<strong>鈉</strong>：要看校正鈉，高滲的貓校正速度不要超過 0.5 mEq/L/hr（約 10–12 mEq/L/天），避免腦水腫。</p>
+          <p><strong>Glargine 用於貓 DKA</strong>：Marshall 2013 與 Gallagher 2015 用 glargine IM（初始劑量依血糖分層，再依血糖每 2–4 小時 IM 追加），之後轉 SC，酮體和高血糖的緩解時間與 regular insulin CRI 相近，住院天數也差不多。轉成 SC 長期治療後，ISFM 與 AAHA 指引建議的起始劑量是 <strong>1–2 U/貓 BID</strong>（或 0.25–0.5 U/kg），調整間隔至少 3–7 天，除非出現低血糖才立刻降。</p>
+        </div>
+      </section>
+
+      <!-- 十四 -->
+      <section class="chapter" id="s14">
+        <div class="chapter-head"><span class="chapter-num">14</span><h2>參考資料</h2></div>
+        <ol class="refs">
+          <li>
+            <div class="ref-body">
+              <p>Post-Insulin Hypophosphatemia and Hypokalemia in a Cat with Suspected DKA 病例簡報（咪咪，報告者：明菊馨醫師），25 張投影片。2026-12-12。</p>
+            </div>
+          </li>
+          <li>
+            <div class="ref-body">
+              <p>Behrend E, Holford A, Lathan P, Rucinsky R, Schulman R. 2018 AAHA Diabetes Management Guidelines for Dogs and Cats. <em>J Am Anim Hosp Assoc</em> 2018;54(1):1–21.（💡 個人補充）</p>
+            </div>
+          </li>
+          <li>
+            <div class="ref-body">
+              <p>Sparkes AH, Cannon M, Church D, et al. ISFM consensus guidelines on the practical management of diabetes mellitus in cats. <em>J Feline Med Surg</em> 2015;17(3):235–250.（💡 個人補充）</p>
+            </div>
+          </li>
+          <li>
+            <div class="ref-body">
+              <p>Marshall RD, Rand JS, Gunew MN, Menrath VH. Intramuscular glargine with or without concurrent subcutaneous administration for treatment of feline diabetic ketoacidosis. <em>J Vet Emerg Crit Care</em> 2013;23(3):286–290.（💡 個人補充）</p>
+            </div>
+          </li>
+          <li>
+            <div class="ref-body">
+              <p>Gallagher BR, Mahony OM, Rozanski EA, Buob S, Freeman LM. A pilot study comparing a protocol using intermittent administration of glargine and regular insulin to a continuous rate infusion of regular insulin in cats with naturally occurring diabetic ketoacidosis. <em>J Vet Emerg Crit Care</em> 2015;25(2):234–239.（💡 個人補充）</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="note">
+    整理自咪咪病例簡報（報告者明菊馨醫師），討論錄音（🎤）待補；💡 為個人補充，非課堂內容，有疑義處以 ❔ 標示。供個人臨床參考使用，非正式發表文獻；診斷邏輯與用藥劑量請以原始病歷、最新文獻及主治獸醫師判斷為準。回到<a href="index.html">梅醫師病例討論</a>列表。
+  </footer>
+
+</div>
+</body>
+</html>
