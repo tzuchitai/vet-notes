@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>犬貓 NT-proBNP：檢測、判讀與臨床追蹤｜臨床閱讀筆記</title>
+<style>
+  :root {
+    --primary: #C81E45;
+    --primary-light: #FDE8EE;
+    --secondary: #9F1239;
+    --accent: #be185d;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --sidebar-w: 260px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  #sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: #2E1219;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 24px;
+  }
+  #sidebar .home-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 14px 20px 0;
+    color: #F5C2CE; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+  }
+  #sidebar .home-link:hover { color: #fff; }
+  #sidebar .logo {
+    padding: 12px 20px 16px;
+    border-bottom: 1px solid #5C2433;
+    margin-bottom: 8px;
+  }
+  #sidebar .logo h2 { color: #f1f5f9; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  #sidebar .logo p { color: #F5C2CE; font-size: 11px; margin-top: 4px; }
+  #sidebar nav a {
+    display: block;
+    padding: 8px 20px;
+    color: #F5C2CE;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .15s;
+    border-left: 3px solid transparent;
+  }
+  #sidebar nav a:hover, #sidebar nav a.active {
+    background: #5C2433;
+    color: #f1f5f9;
+    border-left-color: #F9A8B8;
+  }
+  #sidebar nav .nav-section {
+    padding: 12px 20px 4px;
+    color: #E8607F;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  #main {
+    margin-left: var(--sidebar-w);
+    padding: 40px 48px;
+    max-width: 1100px;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, #7A0F2C 0%, #E8607F 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: white;
+    margin-bottom: 20px;
+  }
+  .page-header .crumb { font-size: 12.5px; opacity: .85; margin-bottom: 10px; }
+  .page-header .crumb a { color: #fff; }
+  .page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; line-height: 1.35; }
+  .page-header p { opacity: .9; font-size: 14px; }
+  .page-header .tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .page-header .tag {
+    background: rgba(255,255,255,.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 10px 0;
+    display: flex; gap: 10px;
+    line-height: 1.65;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+  .banner { margin-bottom: 28px; }
+
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .section-header:hover { background: #f8fafc; }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+  .section-header .toggle { color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+  .section-header.collapsed .toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section-body.hidden { display: none; }
+
+  .subsection { margin-bottom: 24px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection h3 {
+    font-size: 15px; font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .table-wide { min-width: 720px; }
+  th {
+    background: #f1f5f9;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+
+  ul.notes, ol.notes { padding-left: 20px; }
+  ul.notes li, ol.notes li { margin: 6px 0; font-size: 14px; }
+  ul.notes li::marker, ol.notes li::marker { color: var(--primary); }
+
+  .p { font-size: 14px; margin: 6px 0; }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+
+  .ref-list { counter-reset: ref; }
+  .ref-item {
+    counter-increment: ref;
+    display: flex; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.6;
+  }
+  .ref-item:last-child { border-bottom: none; }
+  .ref-item::before {
+    content: counter(ref) ".";
+    color: var(--primary); font-weight: 700;
+    min-width: 24px; flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .ref-item a { color: var(--primary); overflow-wrap: anywhere; }
+
+  .next-up {
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .next-up p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .next-up a.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+
+  .home-link-fab {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 200;
+    align-items: center; gap: 5px;
+    background: #2E1219; color: #f1f5f9; text-decoration: none;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid #5C2433; border-radius: 20px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 8px 16px 28px; }
+    .home-link-fab {
+      display: inline-flex;
+      position: static;
+      margin: 12px 16px 0;
+      box-shadow: none;
+    }
+    .page-header { padding: 22px 18px; }
+    .page-header h1 { font-size: 20px; }
+    .section-body { padding: 16px; }
+    .alert { font-size: 14.5px; }
+  }
+  @media (max-width: 700px) {
+    .tbl-wrap:has(.table-wide)::after {
+      content: "← 左右滑動看完整表格";
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  }
+
+  .badge { display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:10px; margin-left:4px; vertical-align:1px; white-space:nowrap; }
+  .b-rec { background:#FDE8EE; color:#9F1239; }
+  .b-rec2 { background:#EDE9FE; color:#5B21B6; }
+  .b-panel { background:#E0F2FE; color:#075985; }
+  .b-tip { background:#FEF3C7; color:#92400E; }
+  .b-q { background:#F1F5F9; color:#475569; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:12.5px; color:var(--text-muted); margin:-12px 0 24px; }
+  .legend .badge { margin-left:0; margin-right:2px; }
+  .section-header h2 .badge { font-size:11px; }
+  .subsection .subsection { margin-top:18px; }
+</style>
+</head>
+<body>
+
+<a class="home-link-fab" href="index.html">← 臨床閱讀筆記</a>
+<nav id="sidebar">
+  <a class="home-link" href="../index.html">← 獸醫讀書筆記</a>
+  <a class="home-link" href="index.html">← 臨床閱讀筆記</a>
+  <div class="logo">
+    <h2>生物標記｜NT-proBNP</h2>
+    <p>心臟 · 臨床閱讀筆記 · 2026-12-10 講座</p>
+  </div>
+  <nav>
+    <div class="nav-section">章節導覽</div>
+    <a href="#s0">重點結論</a>
+    <a href="#s1">機轉與檢測</a>
+    <a href="#s2">變異與干擾因子</a>
+    <div class="nav-section">判讀</div>
+    <a href="#s3">Cut-off 速查</a>
+    <a href="#s4">統計觀念與盛行率</a>
+    <a href="#s5">貓：研究證據</a>
+    <a href="#s6">犬：研究證據</a>
+    <div class="nav-section">座談</div>
+    <a href="#s7">腎病・高血壓</a>
+    <a href="#s8">追蹤與個體基準值</a>
+    <a href="#s9">篩檢與偽陽性</a>
+    <a href="#s10">未來應用</a>
+    <div class="nav-section">收尾</div>
+    <a href="#s11">Take-home</a>
+    <a href="#s12">來源</a>
+  </nav>
+</nav>
+
+<div id="main">
+
+  <div class="page-header">
+    <p class="crumb">心臟 · <a href="index.html">臨床閱讀筆記</a> · 生物標記 · NT-proBNP</p>
+    <h1>犬貓 NT-proBNP：檢測、判讀與臨床追蹤</h1>
+    <p>2026-12-10 院內 NT-proBNP 定量檢測講座＋專家座談（錄音整理）。講者：洪醫師、呂醫師；之後是與會醫師的開放討論。</p>
+    <div class="tags">
+      <span class="tag">NT-proBNP</span>
+      <span class="tag">貓心肌病篩檢</span>
+      <span class="tag">犬 MMVD B2</span>
+      <span class="tag">心衰竭 vs 呼吸道</span>
+      <span class="tag">生物變異</span>
+      <span class="tag">CKD・高血壓・甲亢</span>
+    </div>
+  </div>
+
+  <div class="alert alert-info banner">
+    <span class="alert-icon">🎤</span>
+    <div>本頁依兩段 Plaud 錄音整理（沒有投影片）。數字是從講者口述轉錄來的，轉錄常聽錯數字與人名，聽不清楚的地方標 <span class="badge b-q">❔</span>。<span class="badge b-tip">💡</span> 是我補充的文獻或推論，不是講者說的。Cut-off 數值依當天講者口述，實際使用以檢驗廠商最新判讀表與 ACVIM consensus 為準。</div>
+  </div>
+
+  <div class="legend">
+    <span><span class="badge b-rec">🎤 洪</span> 洪醫師演講</span>
+    <span><span class="badge b-rec2">🎤 呂</span> 呂醫師演講</span>
+    <span><span class="badge b-panel">💬 座談</span> 座談討論（與會醫師）</span>
+    <span><span class="badge b-tip">💡</span> 我的補充</span>
+    <span><span class="badge b-q">❔</span> 轉錄不確定</span>
+  </div>
+
+  <!-- s0 -->
+  <div class="section" id="s0">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">⭐</div>
+      <h2>重點結論</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <ol class="notes">
+        <li><strong>NT-proBNP 是荷爾蒙，不只反映心臟。</strong>呼吸道疾病、肺高壓、甲亢、全身性高血壓、腎功能下降、劇烈運動、品種都會讓它上升。單一數字一定要配合臨床情境判讀。<span class="badge b-rec">🎤 洪</span></li>
+        <li><strong>個體自身變異大：</strong>同一隻狗不做任何事，數值就可能有 20–40% 的變動。追蹤時，前後差異約 <strong>&gt;50%</strong>（講者口述 40–60% 不等）才比較可能是真的變化。<span class="badge b-rec">🎤 洪</span><span class="badge b-rec2">🎤 呂</span></li>
+        <li><strong>品種差異很大：</strong>Labrador、Newfoundland 的正常中位數約是 Dachshund 的 3 倍；健康 Labrador 最高可到約 2100 pmol/L。<span class="badge b-rec">🎤 洪</span></li>
+        <li><strong>貓：</strong>&lt;100 低可能；100–270 灰色地帶；&gt;270 高可能。用在<strong>有雜音或有風險的老貓</strong>效果最好；年輕貓篩檢偽陽性比較多，老貓則要小心偽陰性。<span class="badge b-rec2">🎤 呂</span></li>
+        <li><strong>犬 MMVD（無症狀）：</strong>&lt;500 B2 可能性低；&gt;1200（IDEXX）或 &gt;1500（PREDICT，臨床上多用這個）B2／即將心衰的可能性高。但決定讓狗<strong>一輩子吃藥</strong>，講者仍傾向用心臟超音波確認。<span class="badge b-rec">🎤 洪</span><span class="badge b-rec2">🎤 呂</span></li>
+        <li><strong>犬呼吸困難：</strong>&lt;900 心衰竭可能性低；&gt;2500 可能性高（判讀表已從舊版 1800 調高）。<span class="badge b-rec">🎤 洪</span></li>
+        <li><strong>胸水不要拿來驗：</strong>胸水中的 NT-proBNP 不論是不是心因性都偏高，容易偽陽性；用血漿驗。胸水驗出陰性則可以排除。<span class="badge b-rec">🎤 洪</span><span class="badge b-rec2">🎤 呂</span></li>
+        <li><strong>院內即時定量最大的改變是「追蹤」與「引導治療」：</strong>以往研究幾乎都是外送、事後回溯，當下無法用數字做決策。目前有初步證據（心衰犬回診降到約 1000 以下存活較好；BNP &gt;1500 加利尿劑可讓數值下降），但還沒有證據說「把數字降下來」能延長存活。<span class="badge b-rec2">🎤 呂</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- s1 -->
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fde8ee">🧬</div>
+      <h2>機轉與檢測</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <h3>BNP 與 NT-proBNP 怎麼來 <span class="badge b-rec">🎤 洪</span></h3>
+        <ul class="notes">
+          <li>心室壓力過高或容積過負荷 → 心肌細胞受機械性牽拉 → 合成 pre-proBNP（人：134 個胺基酸）→ 切掉 signal peptide（26 aa）成 proBNP（人：108 aa）。</li>
+          <li>proBNP 被蛋白酶切成兩段（人：第 76/77 胺基酸之間），比例 1：1：
+            <ul class="notes">
+              <li><strong>BNP</strong>（C 端，32 aa）：有活性，經酵素分解與腎臟清除，<strong>半衰期很短</strong>，難以準確測量。</li>
+              <li><strong>NT-proBNP</strong>（N 端，76 aa）：沒有活性，經腎臟代謝，<strong>半衰期較長</strong> → 用它來回推 BNP 的釋放量。</li>
+            </ul>
+          </li>
+          <li>BNP 是對抗 RAAS 的「天然剎車」：促進排鈉利尿、減少循環血量，並增加 cGMP 造成血管舒張。</li>
+          <li>心臟每天跳動本來就有牽拉，所以正常血液中就測得到 NT-proBNP；這和心肌損傷時才釋放的 troponin 不同。</li>
+          <li>利用這個剎車系統的藥物：合成 BNP 注射（很少用），以及抑制 BNP 分解（neprilysin 抑制劑，例如 <a href="entresto.html">Entresto</a>）。</li>
+          <li>2003 年起嘗試測 BNP，但因半衰期短不穩定；2007–2008 年後轉為 NT-proBNP 研究。至今犬約 184 篇、貓約 72 篇。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>物種專一性 <span class="badge b-rec">🎤 洪</span></h3>
+        <ul class="notes">
+          <li>人、犬、貓的 proBNP 胺基酸序列不同（切掉 signal peptide 後：人 108、犬 114、貓 106 aa）。所以人類檢驗室不能驗犬貓，舊的貓用 SNAP 也不能驗狗。</li>
+          <li>新的院內檢測名稱雖寫 BNP，實際測的是 <strong>NT-proBNP</strong>，犬貓各有對應的檢測。洪醫師對「同一平台可以同時測犬貓」的原理也表示要問廠商。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>檢測方式演進 <span class="badge b-rec">🎤 洪</span></h3>
+        <div class="tbl-wrap">
+          <table class="table-wide">
+            <tr><th>方式</th><th>特點</th><th>限制</th></tr>
+            <tr><td>外送定量（IDEXX 實驗室）</td><td>數字精確，研究多用這個</td><td>結果回來要 1–2 天，急診來不及；運送儲存過程可能降解</td></tr>
+            <tr><td>貓 SNAP 快篩（半定量）</td><td>院內立即；顏色比 reference spot 淺 = 陰性（約 &lt;100–150）；一樣或更深 = 陽性（約 ≥150；&gt;200 明顯較深）<span class="badge b-q">❔</span></td><td>只有貓；拿胸水驗容易偽陽性</td></tr>
+            <tr><td>院內定量（犬＋貓）</td><td>直接得到數字，可與其他院內檢驗整合、報告附中文判讀；講者說預計明年 1 月上市</td><td>判讀仍受上述所有干擾因子影響</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="subsection">
+        <h3>上市前驗證（廠商說明） <span class="badge b-rec">🎤 廠商</span></h3>
+        <ul class="notes">
+          <li>與實驗室標準方法比對：用兩百多個樣本，看「低／中／高」三個判讀區間，約 80% 的情況落在同一區，講者說臨床決策一致性高 <span class="badge b-q">❔</span>（轉錄只聽到 eighty percent）。</li>
+          <li>干擾測試：犬、貓分別在不同濃度的溶血、脂血、黃疸下測低值與高值，結果都在穩定範圍內，不受干擾。</li>
+          <li>座談中提到機器本身的分析變異（同一管血重測）約在 <strong>10–15%</strong>。<span class="badge b-panel">💬 座談</span></li>
+        </ul>
+        <div class="alert alert-warn"><span class="alert-icon">💡</span><div>80% 是「落在同一判讀區間」的一致率，不等於準確度；在接近 cut-off 的數值，兩種方法分在不同區的機會最高。<span class="badge b-tip">💡</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- s2 -->
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">📈</div>
+      <h2>生物變異與非心臟干擾因子</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <h3>運動與品種 <span class="badge b-rec">🎤 洪</span></h3>
+        <ul class="notes">
+          <li>人和狗劇烈運動後心臟 biomarker 都會急性上升。一個工作犬研究追蹤兩個月的訓練期：同樣的訓練，German Shepherd 變化不大，另一個品種卻明顯上升 <span class="badge b-q">❔</span>（轉錄聽不出品種）。</li>
+          <li>個體自身（day-to-day）就有 <strong>20–40%</strong> 的變異。所以剛好在參考區間上緣、或超標一點點的數值，要想是真的超標還是正常變異。</li>
+          <li>大數據（外送樣本中沒有標註心血管病史者）：不同品種的健康個體中位數和分布寬度差很多。<strong>Dachshund 偏低；Newfoundland、Labrador 偏高，約 3 倍。</strong></li>
+          <li>2020 年 Labrador 長期生物變異研究（JVIM <span class="badge b-q">❔</span>，資料來自飼料試驗犬群，全部做過心臟超音波、追蹤 8 個月心臟無變化）：很多狗超過早期上限 900，正常情況下最高到約 <strong>2100</strong>。同一個數字在 Shih Tzu 和 Labrador 意義完全不同。</li>
+          <li>貓也有個體間與個體內的變異（研究只有約 20 隻）：日內、週間變化都有，有些貓的變異特別寬。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>全身性疾病 <span class="badge b-rec">🎤 洪</span></h3>
+        <div class="tbl-wrap">
+          <table class="table-wide">
+            <tr><th>因子</th><th>影響</th><th>判讀重點</th></tr>
+            <tr><td>呼吸道疾病（犬）、肺高壓</td><td>NT-proBNP 也會上升</td><td>小型犬常同時有 MMVD 和慢性呼吸道疾病；有呼吸症狀時排除心衰的 cut-off 要拉高（500 → 900）</td></tr>
+            <tr><td>甲亢（老貓）</td><td>即使心臟沒有明顯變化，NT-proBNP 也大幅上升</td><td>甲亢＋高 NT-proBNP 不能直接說是心臟病，也不能用它做心肌病分級</td></tr>
+            <tr><td>全身性高血壓</td><td>有標的器官損傷（TOD）時可以飆很高；沒有 TOD 也會上升，但程度較低</td><td>高血壓是腎病貓 NT-proBNP 上升最劇烈的因素（見 <a href="#s7">座談</a>）</td></tr>
+            <tr><td>腎功能下降</td><td>經腎臟排除，和 GFR 高度相關（The Veterinary Journal 研究）；IRIS 2–3 期以上較明顯</td><td>只有輕微氮血症卻非常高的數值，不能怪腎臟，要找其他原因</td></tr>
+            <tr><td>動態左心室流出道阻塞（貓 DLVOTO／SAM）</td><td>即使心房大小、功能正常（B1），只要有阻塞就明顯上升</td><td>有明顯雜音＋LVOT 阻塞的貓，數值高不一定代表進到較高風險分期</td></tr>
+          </table>
+        </div>
+        <p class="p muted">轉錄把 LVOT obstruction 聽成「cyclic hemolysis」「BOT structure」，依上下文推定 <span class="badge b-q">❔</span>。</p>
+      </div>
+      <div class="subsection">
+        <h3>胸水檢體 <span class="badge b-rec">🎤 洪</span><span class="badge b-rec2">🎤 呂</span></h3>
+        <ul class="notes">
+          <li>Bristol 研究（Dr. Hezzell <span class="badge b-q">❔</span>）：心因性胸水的貓，不論血漿或胸水，NT-proBNP 都明顯高於非心因性。</li>
+          <li>但胸水中的濃度不論是否心因性都<strong>高於血漿</strong> → 用 SNAP 驗胸水（≥150 即陽性），非心因性也可能陽性 → <strong>偽陽性</strong>。</li>
+          <li>反過來，胸水驗出<strong>陰性</strong>，大致可以排除心因性。</li>
+          <li>呂醫師：判斷是否心衰，用血液驗比較好。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>洪醫師的總結：要納入臨床情境 <span class="badge b-rec">🎤 洪</span></h3>
+        <ul class="notes">
+          <li>老貓：想到甲亢、高血壓、腎功能。老狗：想到呼吸道疾病、肺高壓。有呼吸困難、咳嗽加心雜音的老狗，不代表一定是心臟。</li>
+          <li>絕對參考區間對第一次分流有幫助；之後用<strong>連續追蹤</strong>看變化，比單次是否超標更有意義。前後差 &gt;50% 才比較有意義（例如 30 → 100、40 → 160）。</li>
+          <li><strong>Pretest probability：</strong>同樣輕微上升，Doberman 比 Border Collie 更可能是心臟病，因為檢查前的風險就比較高。</li>
+          <li>類比：ACTH stim 超過某數值但沒有任何 Cushing 症狀，不能診斷 Cushing「syndrome」。所有檢驗都一樣，不能只看數字。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- s3 -->
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">🎯</div>
+      <h2>Cut-off 速查（pmol/L）</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="alert alert-warn"><span class="alert-icon">⚠️</span><div>以下是講者口述的判讀表數值（洪醫師說判讀表在 2026 年 8 月 <span class="badge b-q">❔</span> 有更新）。呂醫師說這些表格是美、歐、亞洲專科醫師開會逐字討論出來的共識，但仍是「可能性」分級，不是診斷。</div></div>
+      <div class="subsection">
+        <h3>貓 <span class="badge b-rec">🎤 洪</span><span class="badge b-rec2">🎤 呂</span></h3>
+        <div class="tbl-wrap">
+          <table class="table-wide">
+            <tr><th>情境</th><th>&lt;100</th><th>100–270</th><th>&gt;270</th></tr>
+            <tr><td>無症狀、<strong>高風險</strong>貓（老貓、過重公貓、有雜音或奔馬律）</td><td>亞臨床心肌病可能性低</td><td colspan="2">&gt;100 亞臨床心肌病風險較高 → 建議做 T4、血壓、CBC、生化、UA，並考慮心臟超音波；有雜音或奔馬律時風險再提高</td></tr>
+            <tr><td>有呼吸困難的貓</td><td>心衰竭造成呼吸困難的可能性低</td><td>進一步檢查有意義</td><td>心衰竭可能性更高</td></tr>
+          </table>
+        </div>
+        <ul class="notes">
+          <li>呂醫師：貓 100 以下大致低、270 以上大致高，100–270 是灰色地帶。這也是為什麼貓的 SNAP 不能給狗用：狗正常就到 900，在貓的顏色門檻下會每隻都陽性。</li>
+          <li>分級：一個尚未發表的研究（去年 ACVIM <span class="badge b-q">❔</span>）以 <strong>342</strong> 為 cut-off 區分 B1 與 B2 貓，特異度約 86%（仍有約 1/4 的 B1 會超過）。超過 1300–1500 時幾乎都是 B2。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>犬 <span class="badge b-rec">🎤 洪</span><span class="badge b-rec2">🎤 呂</span></h3>
+        <div class="tbl-wrap">
+          <table class="table-wide">
+            <tr><th>情境</th><th>低可能性</th><th>灰色地帶</th><th>高可能性</th></tr>
+            <tr><td>好發 MMVD 品種、有雜音、<strong>無症狀</strong>：是否 B2</td><td>&lt;500</td><td>500–1200（是否進一步檢查依院所與飼主）</td><td>&gt;1200（判讀表）；臨床上多用 <strong>&gt;1500</strong>（PREDICT）→ 強烈建議心臟超音波</td></tr>
+            <tr><td>有<strong>呼吸困難</strong>：是否心衰竭</td><td>&lt;900</td><td>900–2500：血壓、CBC、生化、傳染病、UA、胸腔影像能做的都做</td><td>&gt;2500（舊版為 1800；因 Labrador 等品種正常就可到 2100 而調高）</td></tr>
+            <tr><td>雜音 ≥3/6 的老年小型犬（HAMLET）</td><td colspan="2">—</td><td>&gt;1000 時 B2 可能性非常高（仍需參考其他因素）</td></tr>
+          </table>
+        </div>
+        <ul class="notes">
+          <li>Doberman：判讀表下一個可能推出的是 Doberman 流程。<strong>&gt;500</strong> 是針對<strong>結構性</strong>（有收縮異常）的 preclinical DCM；心律不整型（大量 VPC、猝死）NT-proBNP 可能不高。台灣 Doberman 很少。<span class="badge b-rec2">🎤 呂</span></li>
+          <li>心衰犬回診（治療後 1 週–1 個月）：降到約 <strong>965–1000</strong> 以下，12 個月存活較好（見 <a href="#s6">犬研究</a>）。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>連續追蹤的「有意義變化」</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>來源</th><th>門檻</th></tr>
+            <tr><td>洪醫師（依犬自身變異 20–45%）</td><td>前後差 &gt;50%</td></tr>
+            <tr><td>呂醫師引述的貓資料</td><td>約 &gt;40%（印象中） <span class="badge b-q">❔</span></td></tr>
+            <tr><td>呂醫師 5 年追蹤研究採用</td><td>&gt;60%</td></tr>
+            <tr><td>座談：與會醫師的實務感覺</td><td>心衰犬平常 2000–4000，突然跳到 7000 → 一定有事</td></tr>
+          </table>
+        </div>
+        <p class="p">基數很小時百分比會失真：貓從 10 升到 17 就超過 60%，但仍在 100 以下。所以百分比要和 cut-off 一起看（見 <a href="#s5">貓 5 年追蹤</a>）。<span class="badge b-rec2">🎤 呂</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- s4 -->
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f3e8ff">📐</div>
+      <h2>統計觀念與盛行率 <span class="badge b-rec2">🎤 呂</span></h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="tbl-wrap">
+        <table class="table-wide">
+          <tr><th>指標</th><th>意義</th><th>例子</th></tr>
+          <tr><td>敏感度</td><td>有病的動物驗出陽性的機會</td><td>90%：10 隻有病 9 隻陽性，1 隻偽陰性</td></tr>
+          <tr><td>特異度</td><td>正常動物驗出陰性的機會</td><td>80%：10 隻健康 8 隻陰性，2 隻偽陽性</td></tr>
+          <tr><td>準確度</td><td>所有結果中正確的比例</td><td>行銷常用的數字</td></tr>
+          <tr><td>陽性／陰性預測值</td><td>驗出陽性（陰性）中真的陽性（陰性）的比例</td><td><strong>隨盛行率改變</strong></td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><strong>心絲蟲例子：</strong>同一個高敏感高特異的試劑，在花蓮驗沒預防的狗（盛行率約 50%），PPV 約 98%、NPV 約 99%；在台北驗有預防的狗，NPV 仍很高，但陽性只有約 1/3 是真的。</li>
+        <li>「準不準」分兩層：<strong>做檢查前</strong>，看敏感度／特異度決定要不要用這個工具；<strong>做完檢查後</strong>，問結果準不準，要看預測值，而預測值取決於你驗的族群風險。</li>
+        <li><strong>貓 HCM 盛行率隨年齡上升：</strong>&lt;1 歲約 4.3%，≥9 歲接近 35%，研究平均約 14%。</li>
+        <li>老貓（高盛行率）→ PPV 高、NPV 稍低 → 要擔心<strong>偽陰性</strong>。年輕貓（低盛行率）→ 陽性很多是<strong>偽陽性</strong>。</li>
+        <li>香港經驗：結紮前的年輕貓幾乎都驗，陽性就掃超音波，多半沒事 → 覺得「不準」。其實是同樣的試劑用在低盛行率族群。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- s5 -->
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fce7f3">🐈</div>
+      <h2>貓：研究證據 <span class="badge b-rec2">🎤 呂</span></h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <h3>篩檢：三個 SNAP 研究比較</h3>
+        <div class="tbl-wrap">
+          <table class="table-wide">
+            <tr><th>研究</th><th>族群</th><th>結果</th></tr>
+            <tr><td>第一篇（試劑剛推出）</td><td>教學醫院、轉診貓；區分中重度心臟病</td><td>敏感度、特異度都約 80%</td></tr>
+            <tr><td>Florida 大學</td><td>教學醫院貓；區分有病／沒病</td><td>敏感度較低（約 65%），特異度很高；準確度約 80%</td></tr>
+            <tr><td>呂醫師團隊（台灣，2021 發表）</td><td><strong>第一線</strong>動物醫院收案（非轉診），217 隻</td><td>敏感度約 43%，特異度較高；準確度仍約 80%（約 0.87）</td></tr>
+          </table>
+        </div>
+        <ul class="notes">
+          <li>三篇的準確度都約 80%。呂醫師認為，除了心臟超音波，這已經是篩貓心肌病最準的單一工具；X 光、心電圖、聽診都沒有這麼高。</li>
+          <li>只看<strong>有雜音</strong>的貓：敏感度提升、PPV 明顯提高，NPV 稍降。</li>
+          <li>Take-home：<strong>先聽診和評估風險，再對有雜音或其他異常的貓做快篩</strong>，效果比隨機盲篩好。前兩篇研究是轉診貓（已被懷疑有心臟病），所以敏感度比較好。</li>
+          <li>洪醫師也展示的研究：敏感度約 70%，特異度約 100% <span class="badge b-q">❔</span>，AUC 0.92（AUC &gt;0.8 就算不錯）。</li>
+        </ul>
+        <div class="alert alert-info"><span class="alert-icon">💡</span><div>呂醫師的研究應為 Lu TL, Côté E, et al. JVIM 2021（第一線獸醫院以 SNAP Feline proBNP 篩檢貓心肌病）。講者自稱「吳醫師」是轉錄錯誤，依研究內容推定為呂醫師 <span class="badge b-q">❔</span>。<span class="badge b-tip">💡</span></div></div>
+      </div>
+      <div class="subsection">
+        <h3>預後</h3>
+        <ul class="notes">
+          <li>B 期貓追蹤 3 年，約 3 成出現心衰竭症狀；和 REVEAL 研究（追蹤 10 年，約 3 成心衰，7 成一直無症狀）、呂醫師團隊的 5 年追蹤相似。</li>
+          <li>危險因子：<strong>左心房擴大</strong>和 <strong>NT-proBNP &gt;700</strong>。只符合一項，存活就比兩項都沒有的短；兩項都有，存活時間和進入心衰的時間都明顯更短。</li>
+          <li>血栓（ATE）：以約 <strong>490</strong> 為 cut-off，≥490 的貓一年內發生血栓的機會顯著上升，敏感度與特異度出乎意料地高。</li>
+          <li>BNP 不是單獨判讀的工具，也不取代超音波；和其他資料結合時幫助最大。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>追蹤：呂醫師團隊的 5 年再追蹤</h3>
+        <ul class="notes">
+          <li>第一批 217 隻貓，五年後打電話，165 位回覆，最後 63 隻回來重做檢查（英國的類似研究要開車全國追蹤，台灣交通方便）。</li>
+          <li><strong>貓的心臟診斷本身會變：</strong>normal 有的變 HCM；equivocal 有的變心臟病、有的變回 normal；有 HCM、HOCM、UCM 五年後變正常的；先天異常則維持不變。可能有真的疾病變化，也可能是操作者變異。</li>
+          <li>未校正（升 15% 就算上升）：65% 上升、22% 下降。改用 <strong>&gt;60%</strong> 才算變化：約一半沒有顯著變化、一半顯著上升，顯著下降只有 1 隻（HCM 貓，約 300 → 200，仍然很高）。</li>
+          <li>顯著上升的 30 隻中：回診時也 <strong>&gt;100</strong> 的有 11 隻，其中 73% 有心臟病；顯著上升但仍 <strong>&lt;100</strong> 的，只有 3 隻（約 20%）有心臟病。沒有顯著上升的 30 隻中，只有 3 隻第二次診斷有心臟病。</li>
+          <li>預測第二次回診是否有心臟病：<strong>當次數值</strong>（AUC 約 0.9）和<strong>前後變化量</strong>（AUC &gt;0.8）都很好，兩者沒有顯著差異。也就是說，目前看來有前次數字做比較，並沒有讓診斷更準。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>治療：住院心衰貓</h3>
+        <ul class="notes">
+          <li>31 隻心衰竭貓，入院、出院、回診各驗一次：入院最高；積極治療（利尿劑）後出院時多數下降；第一次回診又稍微回升，但仍低於入院。</li>
+          <li>住院期間 NT-proBNP <strong>降得越多</strong>、且回診時沒有心衰症狀的貓，長期存活較好。</li>
+          <li>但這些數值都是事後回溯，住院當下並不知道。呂醫師的問題（不是結論）：有了即時數字後，住院時把 BNP 降到某程度，是否能改善長期預後？</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- s6 -->
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">🐕</div>
+      <h2>犬：研究證據</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <h3>篩檢與分級 <span class="badge b-rec">🎤 洪</span><span class="badge b-rec2">🎤 呂</span></h3>
+        <ul class="notes">
+          <li>篩 MMVD 最簡單的方法是<strong>聽診</strong>。雜音越大聲，逆流越嚴重，B2 以上的可能性越高。呂醫師：小型犬 MMVD，聽診器是最好的朋友；NT-proBNP 可能更適合用在特定心肌病品種。</li>
+          <li>正常犬和 B1 的數值差異很小，<strong>用 NT-proBNP 篩出 B1 基本上不可能</strong>；B2 有機會；明顯上升的是心衰組。</li>
+          <li><strong>HAMLET 研究</strong>（「B2 or not B2, that is the question」）：納入 X 光、超音波、biomarker、CBC、生化、臨床症狀，做多變項模型。結合 NT-proBNP、雜音強度、食慾、BCS、心跳等，預測 B2 的 AUC 最佳。<strong>只用 NT-proBNP 和只用 X 光的預測力差不多。</strong>雜音 ≥3/6 且 NT-proBNP &gt;1000，B2 的可能性非常高。</li>
+          <li>2015 研究：用較高的 cut-off（約 800–900，甚至 &gt;1000）區分 B2。</li>
+          <li><strong>呂醫師的立場：</strong>開始 B2 治療等於要飼主一天兩次、一輩子吃不便宜的藥。只靠準確度不是 100% 的工具（聽診、X 光比例、NT-proBNP）夠不夠？台灣 echo 普及，B2 應該用超音波確認。就算超音波數值剛好在 cut-off（LA:Ao 1.6、LVIDDN 1.7 <span class="badge b-q">❔</span>），她也可能 3 個月後再看一次數字是否往上，再決定開藥。</li>
+        </ul>
+        <div class="subsection">
+          <h3>情境題 <span class="badge b-rec">🎤 洪</span></h3>
+          <div class="tbl-wrap">
+            <table class="table-wide">
+              <tr><th></th><th>9 歲公 Cavalier <span class="badge b-q">❔</span>，雜音 ≥5/6</th><th>6 歲 Shih Tzu <span class="badge b-q">❔</span>，雜音 3/6</th></tr>
+              <tr><td>檢查前機率</td><td>高</td><td>較低</td></tr>
+              <tr><td>NT-proBNP 都是 1000 時</td><td>進一步檢查意義較大</td><td>若飼主不想做：還沒到 1500，可以一段時間後再驗看變化</td></tr>
+              <tr><td>&gt;1500、無法做超音波、要不要開始吃藥</td><td colspan="2">判讀表 &gt;1200 B2 可能性就提高；但臨床上多數仍以 PREDICT 的 1500 作為「快要心衰」的判斷。若高風險犬 NT-proBNP 只有 488（&lt;500），是 B2 的可能性較低。</td></tr>
+            </table>
+          </div>
+          <p class="p muted">2019 ACVIM consensus 正文沒有直接寫 1500，但提到 NT-proBNP 搭配靜息呼吸次數可以預期即將發生心衰，並引用 PREDICT 研究。<span class="badge b-rec">🎤 洪</span></p>
+          <div class="alert alert-info"><span class="alert-icon">💡</span><div>PREDICT = Reynolds et al., JVIM 2012（MMVD 犬首次心衰的預測因子）。轉錄聽成「Pretest study」「二零二年」。HAMLET 研究應為 Wilshaw et al., JVIM 2021。<span class="badge b-tip">💡</span></div></div>
+        </div>
+      </div>
+      <div class="subsection">
+        <h3>是否心衰竭（呼吸困難） <span class="badge b-rec2">🎤 呂</span></h3>
+        <ul class="notes">
+          <li>早期研究（Fox 等 <span class="badge b-q">❔</span>）分四組：無症狀無心臟病、無症狀有心臟病、有心臟病但呼吸困難不是心衰、心衰造成呼吸困難。前兩組有差，但「有心臟病但非心衰的呼吸困難」和無症狀組差異不大；真正很高的是<strong>心衰造成呼吸困難</strong>的一組。區分這一組和其他三組，是 NT-proBNP 最好的使用時機。</li>
+          <li>目前大家較公認以 <strong>2500</strong> 作為是否心衰竭的 cut-off。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>預後 <span class="badge b-rec2">🎤 呂</span></h3>
+        <ul class="notes">
+          <li>PREDICT 研究找到和 B2 犬發生心衰相關的兩個因子：NT-proBNP（講者說 2500 <span class="badge b-q">❔</span>）和左心室大小；不看數字的話，X 光 VHS 約 12 也是危險因子。</li>
+        </ul>
+        <div class="alert alert-warn"><span class="alert-icon">💡</span><div>洪醫師在同一場說 PREDICT 的數字是 1500，而 Reynolds 2012 原文報告的也是約 1500 pmol/L；這裡的「2500」可能是口誤或轉錄錯誤。<span class="badge b-tip">💡</span></div></div>
+      </div>
+      <div class="subsection">
+        <h3>追蹤：心衰犬回診 <span class="badge b-rec2">🎤 呂</span></h3>
+        <ul class="notes">
+          <li>第一次心衰就診當天驗一次，1 週到 1 個月回診再驗一次，看一年存活（用的是第一代檢測，敏感度較低）。</li>
+          <li><strong>初診</strong>數值：存活與死亡兩組沒有顯著差異（p 約 0.4）。前後變化比例：存活組約降 6 成，死亡組也有降但較少，統計不顯著。</li>
+          <li><strong>回診</strong>數值才有差：cut-off 約 <strong>1000</strong>（965）時，預測 12 個月存活的敏感度 87%、特異度 64%。回診降到約 1000 以下，之後存活機會和時間明顯較長。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>引導治療：BNP-guided 調藥 <span class="badge b-rec2">🎤 呂</span></h3>
+        <ul class="notes">
+          <li>26 隻穩定的 C 期犬（非急診），追蹤 21 天，以 <strong>1500</strong> 為調藥依據分三組：&lt;1500 不調整；&gt;1500 增加利尿劑；&gt;1500 不調整。</li>
+          <li>結果：&lt;1500 不調整組變化不大；&gt;1500 調利尿劑組整體下降且有統計意義；&gt;1500 不調整組變化不大甚至上升。調藥組腎指數沒有顯著上升。</li>
+          <li>限制：追蹤期短、多數都存活，還不知道「追著數字治療」能否延長存活或減少肺水腫。是一個 hint，不是結論。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- s7 -->
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#ede9fe">🫘</div>
+      <h2>座談：腎病・高血壓 <span class="badge b-panel">💬 座談</span></h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <ul class="notes">
+        <li><strong>CKD 貓研究（呂醫師展示）：</strong>關鍵可能是有沒有高血壓。正常貓中位數約 1.27 <span class="badge b-q">❔</span>（轉錄「谷丙」，可能是 creatinine）；沒有高血壓的 CKD 貓，creatinine 偏高但 NT-proBNP 只稍微上升（約 190）；<strong>有高血壓</strong>的 CKD 貓 NT-proBNP 非常高，幾乎都超過 1000。這個研究的貓都沒有心衰竭。</li>
+        <li><strong>劍橋大學 HCM 門診經驗</strong>（國際 KOL 會議中分享）：他們每隻貓都驗，很多 creatinine 上升但穩定、不是末期 CKD 的貓，NT-proBNP 會上升，但通常不會大量上升。他一直強調：不要因為有 CKD 就說 BNP 不準。<strong>如果數值到幾百甚至幾千，即使有 CKD，很可能仍然有心臟病。</strong></li>
+        <li>目前沒有針對末期 CKD 的 NT-proBNP 研究，不知道可以高到多少。</li>
+        <li><strong>犬：</strong>氮血症犬的 NT-proBNP 比健康犬高一些，但和心臟病、心衰犬仍有統計上顯著差異。和貓一樣：腎病會讓它變高，但不會「超級無敵高」。</li>
+        <li><strong>與會醫師病例：</strong>一隻 stage 4 CKD 貓，平常穩定，在一次輸液後突然心衰竭（有胸水與肺水腫的徵兆 <span class="badge b-q">❔</span>）。當時 NT-proBNP 很高（SNAP 從驗不到變陽性，定量約 270 <span class="badge b-q">❔</span>）；之後數值顯著下降，腎指數和腎臟狀況沒有改善，改善的是心臟。後來活了三年。另一位醫師推測：本來就有心臟病（至少 B 期），這次心衰是輸液誘發的，只要沒有其他增加心臟負擔的事情，心衰是好控制的。</li>
+        <li><strong>呂醫師的推論：</strong>如果高是 CKD 造成，數值應該一直高；如果是 wall stress（例如輸液），給利尿劑降低血量後會下降。住院中的短時間變化，也許可以用來區分心臟或腎臟來源。</li>
+        <li><strong>高血壓控制後會降嗎？</strong>與會醫師推測，降壓並穩定一段時間（例如三個月）後應該會降，但不同病因（CKD、高血壓、甲亢）回降程度可能不同，目前沒有研究。</li>
+        <li><strong>同時有心臟病和腎病時還能比較嗎？</strong>呂醫師：腎病是強的干擾因子，但影響多少不知道。研究設計上不應把過程中發展出 CKD 的個體排除（「Those who do not survive are excluded」的問題），應全部收進來，最後比較有無發展腎病兩組。</li>
+        <li><strong>輸液：</strong>補足脫水量沒問題；真正<strong>過度輸液</strong>一定增加心肌牽拉，NT-proBNP 會上升、容易誘發心衰。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- s8 -->
+  <div class="section" id="s8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">📊</div>
+      <h2>座談：追蹤與個體基準值 <span class="badge b-panel">💬 座談</span></h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <h3>一位有例行追蹤經驗的醫師</h3>
+        <ul class="notes">
+          <li>心衰犬例行追蹤：穩定時「自己跟自己比」，本來一千多就一千多、兩千多就兩千多。個體差異大，大多在 <strong>2000–5000</strong>，約不到 1/10 穩定在 1000 左右。</li>
+          <li><strong>突然爆炸</strong>（例如 3000–4000 突然變 7000）→ 一定有事要調查，不一定是心衰加重，也可能是高血壓、肺高壓 <span class="badge b-q">❔</span> 或其他原因；例如給了 steroid 改善後，數值會降回原本的基準。</li>
+          <li>心衰犬多不收住院，所以不確定給利尿劑當下會不會降；但<strong>脫水時會明顯下降</strong>。</li>
+          <li>醫院年度健檢套餐含 NT-proBNP：多數狗 &lt;900（驗不到）、貓 &lt;50；偶爾有沒心臟病的狗驗到一千出頭。認為它提供的價值不如理學檢查；引述一位專家的看法：沒有心臟病的狗驗它意義不大。</li>
+          <li>有連續幾年參加健檢、後來真的走到 MMVD 心衰（也有呼吸道疾病）的狗，數值確實上升很多。</li>
+          <li>腱索斷裂或貓 TMT 後心臟恢復、是否停藥：貓 TMT 很多，例行驗血若突然掉到 <strong>&lt;100</strong>，可以建議回來重掃、考慮停藥；狗約有 5–6 隻停藥後 BNP 整個掉下來。但在狗，他不太會用 BNP 改變決策。</li>
+          <li>貓抽血容易（餵肉泥就能抽），比每次都要掃超音波可行；TMT 恢復中位數約 3 個多月，建議期間追蹤；transient RCM 也一樣。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>開心手術追蹤</h3>
+        <ul class="notes">
+          <li>台灣最早驗 NT-proBNP 是用在開心手術術後追蹤。每隻狗都有自己的 reference，術後恢復好壞和數字不一定相關；有的狗六千多一直維持，術後活了三年、最後死於其他疾病時還是六千多，「後來就有點麻木」。</li>
+          <li>日本團隊資料（呂醫師展示）：術前 NT-proBNP 從 500 多到 8000 多都有（多為嚴重 B2 到 C 期）。術後有些馬上往上、也會往下，有波動；但整體會跟著左心房、左心室大小一起下降。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>建立基準值（baseline）</h3>
+        <ul class="notes">
+          <li>問題：在好發品種（例如 Ragdoll 等好發貓品種）做例行健檢 baseline 有意義嗎？</li>
+          <li>回答：個體間變異很大，做 baseline 本身沒問題，但需要多年、多院合作收案，才知道哪些轉折點預測進入心臟病或心衰。也需要很多錢。</li>
+          <li>呂醫師：第一次檢查時驗一個 baseline，至少知道牠現在在哪；不一定要每年或每半年驗，可在<strong>有症狀時</strong>再驗並和 baseline 比較。這類 monitoring 研究目前很少。</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>緊張、興奮會讓數值假性上升嗎？</h3>
+        <p class="p">有人問很緊張的貓、或 Yorkshire、Maltese、Chihuahua 這類很激動的小型犬會不會假性上升。回答：運動研究中品種反應就不同，可能有品種差異，目前無法一概而論。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- s9 -->
+  <div class="section" id="s9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#dcfce7">🔍</div>
+      <h2>座談：篩檢、偽陽性與 cut-off 選擇 <span class="badge b-panel">💬 座談</span></h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <ul class="notes">
+        <li><strong>犬 &gt;10000：</strong>一位醫師有轉診犬只是喘，驗出 &gt;10000，以為機器故障，問廠商後確認上限就是 10000。這隻狗降下來後最低也只到 5000–6000。</li>
+        <li><strong>年輕貓結紮前篩檢偽陽性（同一位醫師的經驗）：</strong>
+          <ul class="notes">
+            <li>轉診來的 &lt;1 歲貓，很多醫院結紮前例行驗，結果 200–300。血檢、血壓、腎臟正常，心臟超音波結構正常。</li>
+            <li>統計約 20–30 隻中有 15 隻：唯一症狀是晚上特別容易喘，X 光<strong>前葉肺野密度升高</strong>。</li>
+            <li>處置：<strong>限制活動</strong>（不要跟牠玩一週）→ 一週後回診多數正常；部分仍高，持續限制活動 2–3 個月後肺野密度慢慢改善。</li>
+            <li>他的疑問：是不是呼吸道問題、瞬間運動或壓力造成的暫時上升？狗比較沒有這個現象，狗高就是真的很高。</li>
+            <li>呂醫師：年輕貓篩檢偽陽性機率確實比較高；年輕、其他都正常卻突然陽性，要再確認是不是真的有心臟病。</li>
+          </ul>
+        </li>
+        <li><strong>另一位醫師的用法（只驗貓）：</strong>&gt;270 建議超音波；100–270 有臨床症狀才建議超音波，沒症狀就追蹤，等超過 270 再做。不驗狗，因為狗受壓力、運動影響太大。最怕的是：數字異常，但 X 光、超音波都正常，無法解釋。</li>
+        <li><strong>呂醫師：cut-off 取決於檢查目的。</strong>
+          <ul class="notes">
+            <li><strong>健檢篩檢：</strong>要篩出無症狀但已有一定嚴重度、可以介入（例如需要吃預防血栓藥）的貓 → cut-off 可以設高一點。</li>
+            <li><strong>麻醉前：</strong>麻醉醫師要明確分辨有沒有心肌病，因為麻醉操作會不同 → cut-off 可以設低一點，寧可多抓。</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- s10 -->
+  <div class="section" id="s10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#e0f2fe">🔭</div>
+      <h2>座談：未來應用 <span class="badge b-panel">💬 座談</span></h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <ul class="notes">
+        <li>現場舉手：大家最想用在<strong>篩檢</strong>，其次是<strong>分級</strong>、<strong>區分是否心衰</strong>（尤其呼吸困難）、追蹤。</li>
+        <li><strong>呂醫師最期待追蹤與治療：</strong>國際專家討論時，追蹤與治療的證據仍是一片空白。NT-proBNP 應該是會即時變化的東西，把心臟 decompress 之後一定會反應。</li>
+        <li><strong>B2 → C 的預警：</strong>已知心衰前一次回診，靜息呼吸次數會加快、LA 會變大、VHS 會加速增加、體溫可能下降。NT-proBNP 會不會也在心衰前先上升？若會，就能在呼吸變快前及時剎車。</li>
+        <li>進入 C 期後，最好的追蹤仍是<strong>在家靜息呼吸次數</strong>：平常 30 幾、40 幾去拍 X 光常已有輕微肺水腫。</li>
+        <li><strong>呂醫師院內研究（與李醫師）：</strong>100 隻心衰肺水腫犬，95 隻順利出院，但近一半在兩個月內再住院。12 小時內呼吸次數降到一定程度是很好的存活指標。未來想看 NT-proBNP 能否預測住院存活、出院後再住院。</li>
+        <li>急性心衰追蹤要每天驗還是隔兩三天？現場沒有明確答案。</li>
+        <li>以前在美國也要外送 1–2 天，臨床即時決策很難用到 BNP；院內即時檢測後才有機會。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- s11 -->
+  <div class="section" id="s11">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#fef3c7">✅</div>
+      <h2>Take-home</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <ol class="notes">
+        <li>驗之前先想 pretest probability：品種、年齡、雜音、症狀。</li>
+        <li>判讀前排除干擾：甲亢、血壓、腎功能、呼吸道疾病／肺高壓、LVOT 阻塞、近期運動。</li>
+        <li>貓：100／270；高風險老貓小心偽陰性，年輕貓小心偽陽性。不要用胸水驗。</li>
+        <li>犬：無症狀 500／1200（實務 1500）；呼吸困難 900／2500；注意大型犬（Labrador）正常就可能 &gt;2000。</li>
+        <li>追蹤看自己的基準值；變化 &gt;50% 且跨過 cut-off 才比較有意義。</li>
+        <li>NT-proBNP 和 X 光預測 B2 的能力差不多；開始終身用藥的決定，台灣環境下仍以心臟超音波確認為佳。</li>
+        <li>「用數字引導治療」目前只有初步證據，是值得收案研究的方向。</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- s12 -->
+  <div class="section" id="s12">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background:#f1f5f9">📚</div>
+      <h2>來源</h2>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="ref-list">
+        <div class="ref-item">錄音 A（演講：廠商說明、洪醫師、呂醫師）：12-10 專家座談：犬貓 BNP／NT-proBNP 檢測效能與臨床判讀（Plaud）：<a href="https://web.plaud.ai/s/pub_8f02333f-916b-4584-be24-688263376aad::SZTg8B-34u1fwSmYPyEqjqXoyXc5vzuHVIiLETGSxws_F7b8kfSF3zZFZJ0PLAnBgGZaVcvc5Lrtdlsq1jgMJgI" target="_blank" rel="noopener">Plaud 連結</a>。說話者 1 = 主持／廠商，2 = 洪醫師，3 = 呂醫師。</div>
+        <div class="ref-item">錄音 B（座談討論）：12-10 講座：犬貓心臟生物標記判讀與臨床追蹤（Plaud）：<a href="https://web.plaud.ai/s/pub_db8f7ae9-e84b-456d-be9a-be3e66a94d1c::lSfdo3r1UnT1YIBdujoRz96OCcIzgUdRoPXw1gNelMGB7j-K4s0XSerc-CJ9grnuIr3JpYwmnzXuwgjE5Fm5agI" target="_blank" rel="noopener">Plaud 連結</a>。錄音從討論中段開始。Plaud 自動標題和內容相反：此段實際是座談，上一段才是演講。</div>
+        <div class="ref-item">💡 Reynolds CA, et al. Prediction of first onset of congestive heart failure in dogs with degenerative mitral valve disease: the PREDICT cohort study. J Vet Cardiol 2012.</div>
+        <div class="ref-item">💡 Wilshaw J, et al. Accuracy of history, physical examination, cardiac biomarkers, and biochemical variables in identifying dogs with stage B2 degenerative mitral valve disease (HAMLET). J Vet Intern Med 2021.</div>
+        <div class="ref-item">💡 Keene BW, et al. ACVIM consensus guidelines for the diagnosis and treatment of myxomatous mitral valve disease in dogs. J Vet Intern Med 2019.</div>
+        <div class="ref-item">💡 Fox PR, et al. International collaborative study to assess cardiovascular risk and evaluate long-term health in cats with preclinical HCM and apparently healthy cats: the REVEAL study. J Vet Intern Med 2018.</div>
+        <div class="ref-item">💡 Lu TL, Côté E, et al. 第一線動物醫院以 SNAP Feline proBNP 篩檢貓心肌病（J Vet Intern Med 2021）— 依講者描述推定。</div>
+      </div>
+      <p class="p muted" style="margin-top:16px">💡 文獻是我依講者描述對應的，期刊與年份請以原文為準。其餘研究（CKD 貓、Labrador 生物變異、住院心衰貓、BNP-guided 調藥等）講者沒有說出作者，未列。本筆記為內部學習用途，不是診斷或處方建議。</p>
+    </div>
+  </div>
+
+  <div class="next-up">
+    <p>心臟 · 臨床閱讀筆記 · 生物標記</p>
+    <a class="btn" href="index.html">回到臨床閱讀筆記 →</a>
+  </div>
+
+</div>
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('#sidebar nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
