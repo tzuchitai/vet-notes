@@ -165,7 +165,7 @@ SPECS = {
 }
 
 # 有密碼保護的系列：只收標題，不收內文
-GATED = ('echocardiography/', 'fasava-2026/', 'lu-ming-ortho/', 'wu-yingchen-bacteria/', 'excellence-neuro/', 'excellence-surg-onc/', 'excellence-kidney/', 'alex-hsieh-ct/', 'kooistra-endocrine-2026/', 'ophtho-workshop-2026/', 'ophthalmology-study/feline-iris-hyperpigmentation')
+GATED = ('echocardiography/', 'case-discussions/', 'fasava-2026/', 'lu-ming-ortho/', 'wu-yingchen-bacteria/', 'excellence-neuro/', 'excellence-surg-onc/', 'excellence-kidney/', 'alex-hsieh-ct/', 'kooistra-endocrine-2026/', 'ophtho-workshop-2026/', 'ophthalmology-study/feline-iris-hyperpigmentation')
 
 SKIP_TAGS = {'head', 'title', 'script', 'style', 'noscript', 'svg', 'template'}
 HEADINGS = {'h1', 'h2', 'h3'}
